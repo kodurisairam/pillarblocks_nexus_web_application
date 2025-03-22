@@ -1,0 +1,80 @@
+.icon {
+  width: 24px; 
+  height: 24px; 
+  /* filter: invert(34%) sepia(100%) saturate(1096%) hue-rotate(168deg) brightness(120%) contrast(89%); */
+  filter: invert(34%) sepia(200%) saturate(2096%) hue-rotate(168deg) brightness(150%) contrast(89%);
+  /* filter: invert(34%) sepia(200%) saturate(3096%) hue-rotate(168deg) brightness(60%) contrast(89%); */
+
+
+}
+
+/* Example CSS */
+/* .submenu-list {
+list-style-type: none;
+padding-left: 0px;
+}
+
+.submenu-item {
+padding: 5px 0;
+}
+
+.submenu-item .nav-link {
+font-size: 0.9em; 
+} */
+
+.nav-item.active > .submenu-list {
+display: block;
+}
+
+.nav-item .submenu-list {
+display: none;
+}
+
+.icon-chevron-down::before {
+content: '\25BC'; 
+}
+
+.icon-chevron-up::before {
+content: '\25B2'; 
+}
+
+.nav-item .submenu-list {
+padding-left: 5px; 
+}
+
+.submenu-list .nav-item .nav-link {
+background-color: #007bff;
+color: #ffffffcc; 
+text-decoration: none;
+font: 16px Roboto;
+
+}
+
+.hover-black:hover {
+color: black !important;
+}
+
+
+.submenu-list .nav-item .nav-link:hover {
+background-color: white;
+color: black; 
+}
+#submenuItems {
+background-color: #007bff;
+color: #ffffffcc; 
+text-decoration: none;
+font: 16px Roboto;
+
+}
+#submenuItems:hover{
+background-color: white;
+color: black; 
+
+}
+.submenu-list {
+display: none;
+}
+
+.submenu-list.open {
+display: block;
+}

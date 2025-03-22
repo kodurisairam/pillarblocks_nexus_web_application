@@ -1,0 +1,213 @@
+<div class="row" *ngIf="!isMobileLayout">
+    <div class="col-xl-12 col-lg-12">
+        <div class="all-leads mt-5">
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <form>
+                            <h3 class="d-inline-block mr-3 mb-0">
+                              All Leads <span class="badge badge-pill badge-secondary">{{leadsCount}}</span>
+                            </h3>
+                            <div class="custom-control custom-control-inline">
+                              <select class="form-control" [(ngModel)]="selectedModule" id="moduleSelect" (change)="changeMainModule($event.target.value)">
+                                <option value="properties">Properties</option>
+                                <option value="projects">Projects</option>
+                                <option value="pg/hostels">PG/Hostels</option>
+                              </select>
+                            </div>
+                          
+                            <div class="custom-control custom-radio custom-control-inline">
+                              <input type="radio" id="leadsRadio" name="leads" value="leads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                              Leads
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                              <input type="radio" id="dealLeadsRadio" name="leads" value="dealLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                              Deal Leads
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                              <input type="radio" id="siteVisitLeadsRadio" name="leads" value="siteVisitLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                              Site Visit Leads
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                              <input type="radio" id="emiLeadsRadio" name="leads" value="emiLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                              EMI Leads
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                              <input type="radio" id="emiLeadsRadio" name="leads" value="videoCall" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                              Video Call
+                            </div>
+                        
+                          </form>
+                          <input type="text" class="form-control d-inline-block" style="width: 100px;" placeholder="Search">
+                            <!-- <select class="form-control d-inline-block ml-2" style="width: 150px;">
+                                <option>Monthly</option>
+                                <option>Weekly</option>
+                                <option>Daily</option>
+                            </select> -->
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-responsive agent-table">
+                        <thead class="">
+                            <tr>
+                             
+                                <th>S.No</th>
+                                <th>Client Name</th>
+                                <th>Mobile Number</th>
+                                <th>Email ID</th>
+                                <th>Date Added</th>
+                                <th>Follow up Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr  *ngFor="let lead of tableRecords;let i=index"> 
+                                <td>{{i+1}}</td>
+                                <td>{{lead.personalDetails?.firstName?lead.personalDetails?.firstName : lead?.customerName  }}</td>
+                                <td>{{lead.personalDetails?.mobile ? lead.personalDetails?.mobile : lead?.cmobile}}</td>
+                                <td>{{lead.personalDetails?.email ? lead.personalDetails?.email : lead?.cemail }}</td>
+                                <td>{{lead.createdAt}}</td>
+                                <td>{{lead.createdAt}}</td>
+                               
+                                <td><input type="text" style="text-align: center;width:100px"  class="text text-success"  value="Success"  readonly></td>
+
+                                
+                            </tr>
+                           
+                        </tbody>
+                        </table>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="mb-dashboard" *ngIf="isMobileLayout">
+  <div class="container">
+      <div class="row">
+          <div class="col-xl-12 col-lg-12">
+              <div class="all-leads">
+                  <div class="card shadow mb-4">
+                      <div class="card-body">
+                          <h3 class="d-inline-block mr-3 mb-0">All Leads <span class="badge badge-pill badge-secondary">{{leadsCount}}</span></h3>
+
+                          <div class="mb-3">
+                              <form>
+                                <div class="custom-control custom-control-inline">
+                                  <!-- <select class="form-control" [(ngModel)]="selectedModule" id="moduleSelect" (change)="changeMainModule($event.target.value)">
+                                    <option [value]="properties">Properties</option>
+                                    <option value="projects">Projects</option>
+                                    <option value="pg/hostels">PG/Hostels</option>
+                                  </select> -->
+                                  <div class="dropdown-wrapper">
+                                    <select 
+                                      class="form-control mt-2 mb-3" style="width: 270px;" 
+                                      [(ngModel)]="selectedModule" 
+                                      id="moduleSelect" 
+                                      (change)="changeMainModule($event.target.value)">
+                                      <option value="properties">Properties</option>
+                                      <option value="projects">Projects</option>
+                                      <option value="pg/hostels">PG/Hostels</option>
+                                    </select>
+                                    <i class="ri-arrow-down-s-line dropdown-icon"></i>
+                                  </div>
+                                  
+                                </div>
+                                  <ng-container>
+                               
+                                      <div>
+                                        <input type="radio"  name="leads" value="leads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                                          <label class="mr-2">Leads</label>
+                                          <input type="radio" id="dealLeadsRadio" name="leads" value="dealLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                                          <label class="mr-2">Deal Leads</label>
+                                          <input type="radio" id="siteVisitLeadsRadio" name="leads" value="siteVisitLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                                          <label class="mr-2">Site Visit Leads</label>
+                                          <input type="radio" id="emiLeadsRadio" name="leads" value="emiLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                                          <label class="mr-2">EMI Leads</label>
+                                          <input type="radio" id="emiLeadsRadio" name="leads" value="videoCall" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                                          <label class="mr-2"> Video Call</label>
+                                        </div>
+                                        
+                                   
+                                  </ng-container>
+                                  
+                                  
+                                  
+                              </form>
+                              <div class="right-search">
+                                  <input type="text" class="form-control mb-3 rounded-4" placeholder="Search">
+                                  <label for="Sort by:">Sort by:</label>
+                                  <select class="form-control  rounded-4 mt-1">
+                                      <option>Monthly</option>
+                                      <option>Weekly</option>
+                                      <option>Daily</option>
+                                  </select>
+                              </div>
+                          </div>
+                          
+                              <table class="table table-striped">
+                                  <thead class="table-dark">
+                                    <tr>
+                                      <th>Client Name</th>
+                                      <th>Mobile Number</th>
+                                      <th>Email ID</th>
+                                      <th>Date Added</th>
+                                      <th>Follow up Date</th>
+                                      <th>Status</th>
+                                  </tr>
+                                  </thead>
+                                  <tbody>
+                                      <tr  *ngFor="let lead of tableRecords">
+                                        <td>{{lead.personalDetails?.firstName?lead.personalDetails?.firstName : lead?.customerName  }}</td>
+                                        <td>{{lead.personalDetails?.mobile ? lead.personalDetails?.mobile : lead?.cmobile}}</td>
+                                        <td>{{lead.personalDetails?.email ? lead.personalDetails?.email : lead?.cemail }}</td>
+                                        <td>{{lead.createdAt}}</td>
+                                        <td>{{lead.createdAt}}</td>
+                                       
+                                        <td><input type="text" style="text-align: center;width:100px"  class="text text-success"  value="Success"  readonly></td>
+        
+                                        </tr>
+                                  </tbody>
+                              </table>
+                          
+
+
+                          
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="container">
+      <div class="row">
+          <div class="col-lg-12 pb-4 text-center">
+              <small class="copy-right-text">All trademarks, logos and names are properties of their respective
+                  owners. Copyright © 2024 - All rights reserved.</small>
+          </div>
+      </div>
+
+  </div>
+
+  <!-- <footer>
+      <nav class="navbar fixed-bottom bg-secondary">
+          <div class="container-fluid">
+              <ul class="nav justify-content-center">
+                  <li class="nav-item">
+                      <a class="nav-link text-white" href="#">Terms & Conditions </a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link text-white" href="#">Policy</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link text-white" href="#">Home</a>
+                  </li>
+              </ul>
+          </div>
+      </nav>                            
+  </footer> -->
+</div>

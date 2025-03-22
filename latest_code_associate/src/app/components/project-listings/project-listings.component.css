@@ -1,0 +1,91 @@
+.btn-success {
+    background-color: #25D366;
+    border-color: #25D366; 
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #128C7E; 
+    border-color: #128C7E;
+}
+.white-button {
+    margin-left: 30px;
+    padding: 2px 15px;
+    background-color: white;
+    color: #333;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.white-button:hover {
+    background-color: #f0f0f0; 
+    color: #000; 
+}
+.btn-success {
+    background-color: #25D366;
+    border-color: #25D366; 
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #128C7E; 
+    border-color: #128C7E;
+}
+.white-button {
+    margin-left: 30px;
+    padding: 2px 15px;
+    background-color: white;
+    color: #333;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.white-button:hover {
+    background-color: #f0f0f0; 
+    color: #000; 
+}
+.fixed-header {
+    position: fixed;
+    top:2px;
+    margin-left:5px; 
+    width: 100%;
+    z-index: 1000; 
+    padding: 0px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+    margin-bottom: 10px;
+    height: 60px;
+}
+
+
+  .btn-label {
+	position: relative;
+	left: -5px;
+	display: inline-block;
+	padding: 4px 2px;
+	border-radius: 3px 0 0 3px;
+}
+
+.btn-labeled {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.btn {
+	margin-bottom: 10px;
+}
+
+
+
+  
+
+
+
+
+
+
+
+
+
+

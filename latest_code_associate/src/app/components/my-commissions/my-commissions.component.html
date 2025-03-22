@@ -1,0 +1,114 @@
+<div class="row" *ngIf="!isMobileLayout">
+    <div class="col-xl-12 col-lg-12">
+        <div class="all-leads mt-5">
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <input type="text" class="form-control d-inline-block" style="width: 100px;"
+                            placeholder="Search">
+                        <!-- <select class="form-control d-inline-block ml-2" style="width: 150px;">
+                                <option>Monthly</option>
+                                <option>Weekly</option>
+                                <option>Daily</option>
+                            </select> -->
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-responsive agent-table">
+                            <thead class="">
+                                <tr>
+
+                                    <th>S.No</th>
+                                    <th>Property Name</th>
+                                    <th>Commision</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let commision of commisions;let i=index">
+                                    <td>{{i+1}}</td>
+                                    <td>{{commision.listings && commision.listings.length ?
+                                        commision.listings[0].propertyTitle : commision.pgHostels.length ?
+                                        commision.pgHostels[0].pgName : commision.projects.length ?
+                                        commision.projects[0].projectName : ''}}</td>
+                                    <td>{{commision.commision}}</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="mb-dashboard" *ngIf="isMobileLayout">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12 col-lg-12">
+                <div class="all-leads">
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <h3 class="d-inline-block mr-3 mb-0">My Declarations <span
+                                    class="badge badge-pill badge-secondary">{{commisions.length}}</span></h3>
+
+                            <table class="table table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Property Name</th>
+                                        <th>Commision</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let commision of commisions;let i=index">
+                                        <td>{{i+1}}</td>
+                                        <td>{{commision.listings && commision.listings.length ?
+                                            commision.listings[0].propertyTitle : commision.pgHostels.length ?
+                                            commision.pgHostels[0].pgName : commision.projects.length ?
+                                            commision.projects[0].projectName : ''}}</td>
+                                        <td>{{commision.commision}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 pb-4 text-center">
+                <small class="copy-right-text">All trademarks, logos and names are properties of their respective
+                    owners. Copyright © 2024 - All rights reserved.</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- <footer>
+      <nav class="navbar fixed-bottom bg-secondary">
+          <div class="container-fluid">
+              <ul class="nav justify-content-center">
+                  <li class="nav-item">
+                      <a class="nav-link text-white" href="#">Terms & Conditions </a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link text-white" href="#">Policy</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link text-white" href="#">Home</a>
+                  </li>
+              </ul>
+          </div>
+      </nav>                            
+  </footer> -->
+</div>

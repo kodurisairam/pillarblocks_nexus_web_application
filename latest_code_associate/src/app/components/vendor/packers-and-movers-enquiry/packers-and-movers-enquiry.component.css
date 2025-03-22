@@ -1,0 +1,43 @@
+.dropdown-wrapper {
+    position: relative;
+    
+}
+
+.dropdown-wrapper select {
+    width: 100%;
+    appearance: none;
+    padding-right: 30px; 
+}
+
+.dropdown-wrapper .dropdown-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    width: 32px;
+    height: 32px;
+    background-image: url('/assets/img/arrow-down-s-line.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.input-with-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.input-with-icon .icon {
+    position: absolute;
+    left: 10px; /* Adjust as needed */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px; /* Icon size */
+    height: 20px;
+    pointer-events: none; /* Ensures the input is clickable */
+}
+
+.input-with-icon input {
+    padding-left: 35px; /* Adjust to make room for the icon */
+}
+
+

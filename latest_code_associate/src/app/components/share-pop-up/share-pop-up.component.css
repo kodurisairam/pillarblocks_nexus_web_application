@@ -1,0 +1,28 @@
+.container {
+    display: flex;
+    justify-content: center;
+    
+}
+
+.icon-container {
+    margin-top: 120px;
+    text-align: center; 
+    height: 300px;
+}
+
+.icon-wrapper {
+    display: inline-block; 
+    margin: 0 15px;
+}
+
+.icon {
+    width: 50px; 
+    height: auto; 
+}
+
+label {
+    display: block; 
+    margin-top: 5px; 
+}
+
+

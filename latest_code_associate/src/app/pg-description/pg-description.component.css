@@ -1,0 +1,173 @@
+agm-map{
+    width: 100%;
+    height: 350px;
+    border:0;
+}
+.property_images img{
+    height: 419px;
+    border-radius: 10px;
+}
+.m-left{
+    margin-left: -25px;
+}
+.btn-round{
+    border-radius: 50px; 
+    margin: 3px;
+}
+.more_details .more_list {
+    width: 33.3%;
+}
+.description {
+    font-size: 11px;
+}
+.slider-image {
+    max-width: 800px; 
+    width: 100%;
+    max-height: 550px;
+    height: 100%;
+}
+.prop_details .samar-slider .carousel-item {
+    min-height: 550px;
+    height: 550px;
+}
+.owl-carousel {
+    margin-top: 10px;
+}
+.owl-carousel .owl-stage{
+    display: flex !important;
+}
+.owl-carousel .owl-item {
+    border: 1px solid #d9d9d9 !important;
+    border-radius: 8px !important;
+}
+.hide {
+    display: none !important;
+}
+.amenities .amenities_list.food ul li p {
+    display: block;
+}
+.amenities .amenities_list.food ul li p i {
+    border: none;
+    border-radius: 5px;
+}
+/* .food div i{
+    color: green;
+} */
+.amenities .moreamenities_list ul li div {
+    display: inline-block;
+}
+.lineHeight{
+    line-height: 1.4;
+}
+.text-gray{
+    color: dimgray;
+}
+
+.amenities .moreamenities_list ul li div i {
+    width: 55px;
+    height: 55px;
+    border-radius: 100%;
+    background-color: #ffffff;
+    border: 1px solid #6f6f6f;
+    display: inline-block;
+    text-align: center;
+    font-size: 1.875rem;
+    color: #6f6f6f;
+    margin-right: 10px;
+    line-height: 55px;
+}
+.amenities .moreamenities_list ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.amenities .moreamenities_list ul li {
+    border-radius: 4px;
+    background: #d1e5e0;
+    padding: 12px 20px;
+    flex: 1 1 30%;
+}
+.help_details .pb_listimage .tag {
+    position: absolute;
+    border-radius: 0px 4px 4px 0px;
+    padding: 5px;
+    font-size: 0.875rem;
+    color: #ffffff;
+    font-family: "OpenSans-SemiBold";
+    text-transform: uppercase;
+    top: 10px;
+    left: 7px;
+    overflow: hidden;
+    width: 75px;
+    height: 75px;
+}
+.pb_listimage .tag span {
+    transform: none;
+    left: unset;
+    width: unset;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    background: #622bd7;
+}
+.help_details{
+    background: none;
+    border: 1px solid #e1e1e1;
+}
+.help_tool .help_details .help_text {
+    padding: 10px;
+}
+.food li.list-inline-item ,.amenities_list li.list-inline-item{
+    width: 31%;
+    flex: none !important;
+}
+
+.menu-container.scrolled {
+    top: 0%;
+}
+agm-map{
+    width: 100%;
+    height: 350px;
+    border:0;
+}
+.description {
+    font-size: 11px;
+}
+.slider-image {
+    max-width: 800px; 
+    width: 100%;
+    max-height: 550px;
+    height: 100%;
+}
+.prop_details .samar-slider .carousel-item {
+    min-height: 550px;
+    height: 550px;
+}
+.owl-carousel {
+    margin-top: 10px;
+}
+.owl-carousel .owl-stage{
+    display: flex !important;
+}
+.owl-carousel .owl-item {
+    border: 1px solid #d9d9d9 !important;
+    border-radius: 8px !important;
+}
+.hide {
+    display: none !important;
+}
+.amenities .amenities_list.food ul li p {
+    display: block;
+}
+.amenities .amenities_list.food ul li p i {
+    border: none;
+    border-radius: 5px;
+}
+.food div i{
+    color: green;
+}
+.food li.list-inline-item {
+    width: 31%;
+    flex: none !important;
+}

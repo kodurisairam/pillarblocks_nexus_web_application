@@ -1,0 +1,8 @@
+.btn-gray {
+    background-color: #cccccc; /* Gray background color */
+    color: #ffffff; /* Text color */
+    border: 1px solid #999999; /* Border color */
+    /* Additional styling such as padding, font-size, etc. can be added here */
+    /* Example padding: 10px; */
+    /* Example border-radius: 5px; */
+}

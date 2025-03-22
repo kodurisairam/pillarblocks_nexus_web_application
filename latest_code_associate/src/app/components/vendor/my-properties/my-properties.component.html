@@ -1,0 +1,66 @@
+<div class="container-fluid" *ngIf="!isMobileLayout">
+    <div class="pb-wrapper bg-white p-4">
+        <div class="row">
+            <div class="col-xl-12 col-lg-12">
+                <div class="all-leads mt-5">
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <form>
+                                    <h3 class="d-inline-block mr-3 mb-0">My Properties <span class="badge badge-pill badge-secondary">{{leadsCount}}</span></h3>
+                                    <ng-container *ngFor="let module of moduleList; let i = index">
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" class="custom-control-input" [id]="'module_' + i" [checked]="module.selected === true" [name]="'moduleRadio'" value="{{module.moduleId}}" (change)="changeMainModule(module)">
+                                            <label class="custom-control-label" [for]="'module_' + i">{{ module.moduleName }}</label>
+                                        </div>
+                                    </ng-container>
+                                    
+                                    
+                                    
+                                </form>
+                                <div class="right-search">
+                                  <input type="text" class="form-control d-inline-block" style="width: 200px;" placeholder="Search">
+                                   
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive"  *ngIf="selectedMainModuleId[0].moduleName.toUpperCase().includes('SALE')">
+                                <table class="table table-hover">
+                                    <thead class="">
+                                        <tr>
+                                            <th>S.NO</th>
+                                            <th scope="col">Property Id</th>
+                                            <th scope="col">Property Name</th>
+                                            <!-- <th scope="col">Action</th> -->
+
+                                            <th scope="col">Date Added</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let listings of allListings; let i =index">
+                                            <td>{{i+1}}</td>
+                                            <td>{{listings.listingId}}</td>
+                                            <td>{{listings.propertyTitle}}</td>
+                                            <!-- <td>
+                                                <button (click)="EditProperty(listings)">Edit</button>
+                                                </td> -->
+                                            <td>{{ listings.createdAt | date: 'dd/MM/yyyy' }}</td>
+                                          
+
+                                            <!-- <td><button class="btn btn-success btn-sm">Edit</button></td> -->
+                                        </tr>
+                            
+                                    </tbody>
+                                </table>
+                            </div>
+                            <app-rent-table-list [allListings]="allListings" *ngIf="selectedMainModuleId[0].moduleName.toUpperCase().includes('RENT')"></app-rent-table-list>
+                            <app-pg-hostel-list  [allListings]="allListings" *ngIf="selectedMainModuleId[0].moduleName.toUpperCase().includes('PG/HOSTELS')"></app-pg-hostel-list>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-mb-my-properties *ngIf="isMobileLayout"></app-mb-my-properties>

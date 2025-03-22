@@ -1,0 +1,19 @@
+.module-container {
+    display: inline-block;
+    margin-right: 40px; /* Adjust spacing between buttons */
+    text-align: center;
+}
+
+.module-button {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.module-name {
+    margin-top: 5px; /* Adjust spacing between image and text */
+    font-size: 14px; /* Adjust the font size if needed */
+}

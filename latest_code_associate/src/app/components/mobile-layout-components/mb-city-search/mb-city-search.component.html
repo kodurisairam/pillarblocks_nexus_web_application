@@ -1,0 +1,49 @@
+<div class="mb-dashboard"></div>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12 my-3">
+            <div class="mb_gb_search">
+                <div class="mb_gb_pop" style="display:block">
+                    <div class="mb_gb_pop_content">
+                        <div class="tab-content">
+                            <div class="tab-pane container active" id="Buy">
+                                <!-- <div class="row mb-2">
+                                    <table>
+                                        <tr>
+                                            <td style="width:70%;padding-left: 2%;font-size: 14px;"><i class="bi bi-arrow-left" (click)="backToLocalitySearch()"></i></td>
+                                        </tr>
+                                    </table>
+                                </div> -->
+                                <div class="row mb-1">
+                                    <label for="">Select City</label>
+                                    <div class="searchsection">
+                                        <div class="search-box">
+                                            <button type="submit">
+                                                <i class="bi bi-search"></i>
+                                              </button>
+                                            <input type="text" id="cityInput" [formControl]="citySearch" #cityInput placeholder="Search city">
+                                          </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-3 p-2">
+                                    <span class="loc_list" *ngIf="cities.length">
+                                        <span class="loc" >
+                                            <span>{{cities[0].cityName}}</span>
+                                            <i class="bi bi-x" (click)="clearSearchEle(0)"></i>
+                                        </span>
+                                    </span>
+                                    <span *ngIf="!cities.length" class="text-danger">Please select city</span>
+                                    <button class="btn btn-info btn-sm" (click)="backToLocalitySearch()">Done</button>
+                                </div>
+                            </div>
+                          
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+

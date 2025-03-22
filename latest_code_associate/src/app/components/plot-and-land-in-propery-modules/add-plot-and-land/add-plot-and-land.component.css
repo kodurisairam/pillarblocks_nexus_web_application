@@ -1,0 +1,44 @@
+.main-content {
+    padding-bottom: 60px; /* Add padding equal to footer height */
+  }
+  
+  .footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: rgb(196, 229, 238); /* Yellow background */
+    color: rgb(5, 3, 3); /* Black text for better contrast */
+    padding: 10px 0;
+    font-size: 12px;
+    line-height: 1;
+    z-index: 1000; /* Ensure it stays above other elements */
+  }
+  
+  .footer a {
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 12px;
+  }
+  
+  .footer a:hover {
+    text-decoration: underline;
+  }
+  
+  .footer-item {
+    display: inline-block; /* Keep items in a row */
+    text-align: center; /* Center the content (image + text) */
+  }
+  
+  .footer-icon {
+    display: block;
+    width: 30px; /* Icon size */
+    height: auto;
+    margin-bottom: 5px; /* Space between the icon and the text */
+    margin-left: auto; /* Center image */
+    margin-right: auto; /* Center image */
+  }
+  
+  .footer-item span {
+    font-size: 12px; /* Consistent text size */
+  }
+  

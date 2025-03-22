@@ -1,0 +1,54 @@
+body, html {
+    height: 100%; 
+    margin: 0; 
+}
+
+.container {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100%; 
+}
+.status-badge {
+    padding: 0.5em 1em;
+    border-radius: 0.25rem;
+    font-weight: bold;
+    color: white;
+  }
+  
+  .active-badge {
+    background-color: green;
+  }
+  
+  .inactive-badge {
+    background-color: blue;
+  }
+
+  .go-to-page {
+    display: flex;
+    align-items: center;
+    margin-left: 15px; /* Adjust spacing between pagination and dropdown */
+  }
+  
+  .go-to-page label {
+    margin-right: 5px;
+  }
+  
+  #pageSelect {
+    padding: 3px 5px;
+    font-size: 14px;
+    width: 80px; /* Adjust width as needed */
+  }
+
+  .invalid-feedback {
+    color: red;
+    font-size: 0.875em;
+  }
+  
+  .is-invalid {
+    border-color: red;
+  }
+  
+  
+
+

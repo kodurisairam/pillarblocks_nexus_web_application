@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0YV1K7YW0"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-J0YV1K7YW0'); </script>
+  <!-- End Google Tag Manager -->
+   
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="PillarBlocks">
+  <meta name="author" content="PillarBlocks">
+  <title>Pillar Blocks</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" /> -->
+  <link rel="stylesheet" href="assets/mobile/vendor/bootstrap/css/bootstrap.min.css">
+  <!-- <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/mobile/css/mb-menu.css" /> -->
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <!-- <script src="assets/js/main.js"></script>
+  <script src="assets/vendor/owl_carousel/owl.carousel.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/mobile/js/mb-menu.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/mobile/js/mb-custom-menu.js"></script> -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDWb9Xof86boGQouKT9E4hv0ipuu7LyQJM&libraries=places"></script>
+
+  <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/vendor/owl_carousel/owl.carousel.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  
+
+</head>
+
+<body class="mat-typography">
+  <rsb-root></rsb-root>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+  <!-- <script src="https://unpkg.com/swiper/swiper-bundle.min.js" async></script> -->
+  <script>
+    if(window.innerWidth <= 1024){
+      document.getElementsByTagName("body")[0].className="mb-body";
+    } else{
+      document.getElementsByTagName("body")[0].className="mat-typography";
+    }
+    window.onresize = () => {
+      if(window.innerWidth <= 1024){
+      document.getElementsByTagName("body")[0].className="mb-body";
+    } else{
+      document.getElementsByTagName("body")[0].className="mat-typography";
+    }
+    }
+  </script>
+
+</body>
+<script>
+  function aos_init() {
+      AOS.init({
+        duration: 1000,
+        easing: "ease-in-out",
+        once: true,
+        mirror: false
+      });
+    }
+    window.addEventListener('load', () => {
+      aos_init();
+    });
+    
+</script>
+</html>

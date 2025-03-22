@@ -1,0 +1,25 @@
+<html>
+<head>
+    <script>
+    fetch(`https://nominatim.openstreetmap.org/search?q=${query}&format=json&addressdetails=1&limit=5`)
+    .then(response => response.json())
+    .then(data => {
+        // alert("data is"+data);
+      data.forEach(function (location) {
+        var lat = location.lat;
+        var lon = location.lon;
+        var marker = L.marker([lat, lon]).addTo(map);
+
+        // Zoom to marker
+        map.setView([lat, lon], 14);
+      });
+    });
+    </script>
+</head>
+
+<body>
+
+
+</body>
+
+</html>

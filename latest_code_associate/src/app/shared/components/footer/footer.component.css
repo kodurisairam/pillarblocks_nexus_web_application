@@ -1,0 +1,26 @@
+.socialicons  {
+    border-radius: 100%;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    font-size: 26px;
+    color: #fff;
+    display: inline-block;
+    margin-left: 10px;
+}
+ a.facebook {
+    background-color: #4268b1;
+}
+.sticky-footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    z-index: 100;
+    margin-top: auto; /* Allows the footer to stay at the bottom even when content is short */
+}
+
+.container.my-auto {
+    padding: 2px 0;
+    background-color: #ffffff;
+}
+

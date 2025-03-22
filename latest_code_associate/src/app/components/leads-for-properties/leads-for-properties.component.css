@@ -1,0 +1,22 @@
+.dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+  
+  .dropdown-wrapper select {
+    appearance: none; /* Remove default arrow */
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    padding-right: 30px; /* Add space for the icon */
+  }
+  
+  .dropdown-icon {
+    position: absolute;
+    right: 10px;
+    top: 40%;
+    font-size: 30px;
+    transform: translateY(-50%);
+    pointer-events: none; /* Prevent the icon from blocking clicks */
+  }
+  

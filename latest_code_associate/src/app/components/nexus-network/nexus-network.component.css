@@ -1,0 +1,151 @@
+.agent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3 cards per row on desktop */
+    gap: 45px;
+    padding: 40px;
+    background-color: #f9f9f9;
+  }
+  
+  .agent-card {
+    display: flex;
+    background: #fff;
+    border-radius: 8px;
+    overflow: visible;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+  }
+  
+  .agent-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .agent-photo-container {
+    position: absolute;
+    left: -40px; /* Push the image container out of the card */
+    top: 50%;
+    transform: translateY(-50%); /* Center the image vertically */
+    background-color: #f0f4f7;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    box-shadow: 0 2px 6px rgba(209, 73, 73, 0.1);
+  }
+  
+  .agent-photo {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  
+  .agent-details-container {
+    padding: 15px 15px 15px 70px; /* Adds space for the image overlap */
+    flex-grow: 1;
+    text-align: left;
+  }
+  
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .agent-contact p {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between the icon and text */
+    margin: 5px 0;
+    font-size: 14px;
+    color: #555;
+  }
+  
+  .agent-contact i {
+    color: #2196f3; /* Icon color */
+    font-size: 16px; /* Icon size */
+  }
+  
+  
+  .verified-badge,
+  .expert-badge,
+  .rera-badge {
+    font-size: 12px;
+    padding: 3px 5px;
+    border-radius: 4px;
+    color: white;
+  }
+  
+  .verified-badge {
+    background-color: #00c853;
+  }
+  
+  .expert-badge {
+    background-color: #ff6d00;
+  }
+  
+  .rera-badge {
+    background-color: #2196f3;
+  }
+  
+  .agent-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .agent-details {
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .agent-contact {
+    font-size: 13px;
+    color: #666;
+  }
+  
+  /* Mobile Layout Styles */
+  @media (max-width: 1024px) {
+    .agent-grid {
+      grid-template-columns: 1fr; /* Single column on mobile */
+    }
+  
+    .agent-card {
+      flex-direction: column; /* Stack image and details vertically */
+      align-items: center;
+      padding: 20px;
+    }
+  
+    .agent-container {
+      flex-direction: column;
+    }
+    .loading-spinner {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 16px;
+      color: #666;
+    }
+    
+  
+    .agent-photo-container {
+      position: static; /* Align photo normally in mobile layout */
+      margin-bottom: 15px; /* Add spacing between the photo and details */
+    }
+  
+    .agent-details-container {
+      padding: 0;
+      text-align: center; /* Center align details on mobile */
+    }
+  
+    .badges {
+      justify-content: center; /* Center badges */
+    }
+  }
+  

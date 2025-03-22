@@ -1,0 +1,48 @@
+agm-map {
+  height: 400px;
+  width: 100%;
+}
+
+.mobile-navigation {
+  position: fixed; /* Fix the arrows at the top */
+  top: 70px; /* Position them at the top */
+  left: 0;
+  right: 0;
+  z-index: 1000; /* Ensure the arrows appear above other content */
+  display: flex;
+  justify-content: space-between; /* Align arrows to the edges */
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff, #f8f8f8); /* Bright background */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow under the bar */
+  padding: 10px 20px; /* Add some padding for a clean look */
+}
+.arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px; /* Adjust size as needed */
+  height: 40px;
+  border-radius: 50%; /* Circle shape */
+  background-color: #f1f1f1; /* Light background */
+  color: #333; /* Icon color */
+  font-size: 20px; /* Icon size */
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(158, 29, 29, 0.1);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Optional: Adjust spacing for perfect alignment */
+.arrow.back {
+  margin-left: 0; /* No gap on the left */
+}
+
+.arrow.next {
+  margin-right: 0; /* No gap on the right */
+}
+
+.arrow:hover {
+  background-color: #7cdad2; /* Slightly darker on hover */
+}
+
+
+

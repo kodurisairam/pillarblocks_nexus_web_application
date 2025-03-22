@@ -1,0 +1,272 @@
+agm-map{
+    width: 100%;
+    height: 350px;
+    border:0;
+}
+.property_images img{
+    height: 419px;
+    border-radius: 10px;
+}
+.m-left{
+    margin-left: -25px;
+}
+.btn-round{
+    border-radius: 50px; 
+    margin: 3px;
+}
+.more_details .more_list {
+    width: 33.3%;
+}
+.description {
+    font-size: 11px;
+}
+.slider-image {
+    max-width: 800px; 
+    width: 100%;
+    max-height: 550px;
+    height: 100%;
+}
+.prop_details .samar-slider .carousel-item {
+    min-height: 550px;
+    height: 550px;
+}
+.owl-carousel {
+    margin-top: 10px;
+}
+.owl-carousel .owl-stage{
+    display: flex !important;
+}
+.owl-carousel .owl-item {
+    border: 1px solid #d9d9d9 !important;
+    border-radius: 8px !important;
+}
+.hide {
+    display: none !important;
+}
+.amenities .amenities_list.food ul li p {
+    display: block;
+}
+.amenities .amenities_list.food ul li p i {
+    border: none;
+    border-radius: 5px;
+}
+.food div i{
+    color: green;
+}
+.food li.list-inline-item {
+    width: 31%;
+    flex: none !important;
+}
+
+
+.menu-container.scrolled {
+    top: 0%;
+}
+agm-map{
+    width: 100%;
+    height: 350px;
+    border:0;
+}
+.description {
+    font-size: 11px;
+}
+.slider-image {
+    max-width: 800px; 
+    width: 100%;
+    max-height: 550px;
+    height: 100%;
+}
+.prop_details .samar-slider .carousel-item {
+    min-height: 550px;
+    height: 550px;
+}
+.owl-carousel {
+    margin-top: 10px;
+}
+.owl-carousel .owl-stage{
+    display: flex !important;
+}
+.owl-carousel .owl-item {
+    border: 1px solid #d9d9d9 !important;
+    border-radius: 8px !important;
+}
+.hide {
+    display: none !important;
+}
+.amenities .amenities_list.food ul li p {
+    display: block;
+}
+.amenities .amenities_list.food ul li p i {
+    border: none;
+    border-radius: 5px;
+}
+.food div i{
+    color: green;
+}
+.food li.list-inline-item {
+    width: 31%;
+    flex: none !important;
+}
+
+
+
+
+
+
+
+.custom-swiper {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+  }
+  
+  .custom-swiper-wrapper {
+    display: flex;
+    gap: 15px; /* Adjust spacing between slides */
+  }
+  
+  .custom-swiper-slide {
+    flex: 0 0 auto;
+    min-width: 150px; /* Adjust width as needed */
+    padding: 10px;
+    background: #f8f9fa; /* Light background */
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .custom-swiper-slide:hover {
+    transform: scale(1.05);
+  }
+  
+  .icon-spacing {
+    margin-right: 5px;
+    font-size: 18px; /* Adjust icon size */
+  }
+  .carousel img {
+    height: 250px; /* Adjust height as per mobile layout */
+    object-fit: cover;
+  }
+
+
+
+
+
+  .main-image {
+    height: 300px;
+    object-fit: cover;
+  }
+  
+  .thumbnail-container {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  
+  .thumbnail {
+    width: 50px;
+    height: 40px; /* Reduced height */
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+  }
+  
+  .thumbnail.active,
+  .thumbnail:hover {
+    border: 2px solid #007bff;
+  }
+
+  /* for banks slides */
+
+  .bank_wrapper {
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+  
+  .bank_slider {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .bank_slide {
+    flex: 0 0 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    position: absolute;
+    width: 100%;
+  }
+  
+  .bank_slide.active {
+    opacity: 1;
+    position: relative;
+  }
+  
+  /* Dots Container */
+  .dots-container {
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  .dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
+    background-color: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .dot.active {
+    background-color: yellow;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* for helpfull tools */
+
+  .help_details {
+    text-align: center;
+  }
+  
+  .help_details img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  
+  .help_text h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  
+  .help_text p {
+    font-size: 14px;
+    color: #666;
+  }
+  .ratingsec i {
+    color: gold;
+}
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  

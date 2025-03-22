@@ -1,0 +1,396 @@
+<section class="Property_search" *ngIf="!isMobileLayout">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-12 property_leftlist">
+        <div style="text-align: center; display: flex;">
+          <!-- <button class="btn btn-primary m-2" (click)="favoriteListing()"><i class="ri-heart-3-line"></i> Favorite Properties</button>
+            <button class="btn btn-success m-2" (click)="favoriteProjects()"><i class="ri-heart-3-line"></i> Favorite Projects</button>
+            <button class="btn btn-primary m-2" (click)=" favoritePgHostels()"><i class="ri-heart-3-line"></i> Favorite PG/Hostels</button>
+ -->
+          <div class="form-group">
+            <div class="form-check form-check-inline">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="favCategory" value="Favorite Properties"
+                  (change)="selectedFavCategory($event)">
+                Favorite Properties
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="favCategory" value="Favorite Projects"
+                  (change)="selectedFavCategory($event)" checked>
+                Favorite Projects
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="favCategory" value="Favorite Pg"
+                  (change)="selectedFavCategory($event)">
+                Favorite Pg
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <div *ngIf="selectedProp" [ngClass]="{'fixed-header': isFixed}" class="fixed-header">
+          <p
+            style="background-color: white; width: 70%; display: flex; justify-content: space-between; align-items: center; padding: 10px;">
+            <span>You have selected <b style="font-size: 20px;color: brown;"> {{ selectedPropCount
+                }}</b>&nbsp;properties!</span>
+            <span>
+              <i class="ri-links-line" (click)="copyLink()" style="font-size: 18px; margin-left: 30px;"></i>
+              {{copyMessage}}
+              <i class="ri-share-forward-line" (click)="sharePopUp()" style="font-size: 18px; margin-left: 30px;"></i>
+              <i class="ri-delete-bin-6-line" (click)="cancelSelection()"
+                style="font-size: 18px; margin-left: 30px;"></i>
+              <button class="white-button" (click)="cancelSelection()">Cancel</button>
+            </span>
+          </p>
+        </div>
+        <ng-container *ngIf="listings.length > 0">
+          <div class="pb_listItems" *ngFor="let property of listings; let propIndex = index;">
+            <div class="row">
+              <div class="col-sm-9 col-lg-9 morder-2">
+                <div class="ps-wrap">
+                  <div class="pb_listimage">
+                    <a (click)="openProperty(property)">
+                      <img
+                        [src]="property.propertyPreviewImage ? property.propertyPreviewImage : (property.images && property.images.length ? property.images[0] : 'assets/img/property_search_image1.png')"
+                        alt="" />
+                      <!-- <p class="tag"><span><i class="ri-shield-star-line"></i> Premium</span></p> -->
+                    </a>
+                  </div>
+                  <div class="ps-content">
+                    <div class="d-flex justify-content-between">
+                      <div class="list_price"></div>
+                      <div class="shareicons">
+                        <ul class="list-inline">
+                          <li class="list-inline-item">
+                            <input type="checkbox" [(ngModel)]="property.selected"
+                              (change)="selectedCheckProp(property)" style="width: 20px; height: 20px;">
+                          </li>
+                          <ng-container *ngIf="!getPlanId">
+                            <li class="list-inline-item">
+                              <button class="btn btn-primary" (click)="choosePlanForShare(property)"> SHARE <i
+                                  class="bi bi-share-fill"></i></button>
+                            </li>
+                          </ng-container>
+                          <ng-container *ngIf="getPlanId">
+
+
+
+                            <li class="list-inline-item">
+                              <button class="btn btn-primary" (click)="shareSingleProp(property)"> SHARE <i
+                                  class="bi bi-share-fill"></i></button>
+                            </li>
+                          </ng-container>
+                        </ul>
+                      </div>
+                    </div>
+                    <h4 class="ps-heading" style="cursor: pointer;" (click)="openProperty(property)">
+                      {{property.projectName}}</h4>
+                    <div class="sqft_details">
+                      <ul class="list-group list-group-horizontal">
+                        <li class="list-group-item"
+                          *ngFor="let group of property.groupedAttributes | keyvalue | slice:0:5;">
+                          <p>{{ group.key}}</p>
+                          <h6>
+                            <ng-container *ngFor="let property of group.value.properties; index as ind;">
+                              {{property.attributePropertyName}}<span *ngIf="ind!=group.value.properties.length-1">,
+                              </span>
+                            </ng-container>
+                          </h6>
+                        </li>
+                        <li class="list-group-item">
+                          <p>Property Size</p>
+                          <h6>{{property.propertySizeMin}}{{property.measurementName}} -
+                            {{property.propertySizeMax}}{{property.measurementName}}</h6>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <ng-container
+                        *ngIf="!showFullContent[propIndex] && property.projectDescription.length > 100; else shortContent">
+                        <p style="font-size: 12px;">{{ property.projectDescription | slice:0:78 }}...<a
+                            (click)="toggleContent(propIndex)" style="font-size: 11px;">Read More</a>
+                        </p>
+                      </ng-container>
+                      <ng-template #shortContent>
+                        <p style="font-size: 12px;">{{ property.projectDescription }} <a
+                            *ngIf="showFullContent[propIndex]" (click)="toggleContent(propIndex)"
+                            style="font-size: 11px;">Show Less</a>
+                        </p>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bottomDiv morder-last nearby"
+                  *ngIf="property.locationHighlights && getLocationLength(property.locationHighlights) > 0">
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <p><img src="assets/img/location.svg" alt="places">
+                        {{getLocationLength(property.locationHighlights)}}
+                        nearby places:</p>
+                    </li>
+                    <ng-container *ngFor="let item of property.locationHighlights | keyvalue">
+                      <ng-container *ngIf="item.value && item.value !== null && item.key!=='aboutLocality'">
+                        <li class="list-inline-item">
+                          <p class="bgpink">
+                            <img *ngIf="getIcon(item.key)" [src]="getIcon(item.key)" alt="places">{{ item.value }}
+                          </p>
+                        </li>
+                      </ng-container>
+                    </ng-container>
+
+
+                  </ul>
+
+                </div>
+              </div>
+              <div class="col-sm-3 col-lg-3">
+                <div class="ps-rightside">
+                  <div class="list_price text-center">
+                    <h2>{{property.priceMin | rsbcurrency : property.priceType ? property.priceType : 'INR' }} -
+                      {{property.priceMax | rsbcurrency : property.priceType ? property.priceType : 'INR' }}<span
+                        class="emi">(EMI starts at ₹58k)</span></h2>
+                    <!-- <h2>{{property.priceMin | amountToText }} - {{property.priceMax | amountToText }}<span class="emi">(EMI starts at ₹58k)</span></h2> -->
+                  </div>
+                  <ul class="dowloadbrocher list-inline text-center">
+                    <!-- <li class="list-inline-item">
+                                <button class="btnbrocher">Download Brochure</button>
+                              </li> -->
+                    <li class="list-inline-item">
+                      <button class="btnbrocher" (click)="contactOwner(property)">Contact Sellers</button>
+                    </li>
+
+                    <li class="list-inline-item">
+                      <button class="reqvisitbtn" style="display: flex; align-items: center; width: 100%;">
+                        <span (click)="requestSiteVisit(property)" style="flex-grow: 1; text-align: left;">
+                          Schedule Site Visit
+                        </span>
+                        <span style="display: flex; align-items: center;">
+                          <img src="assets/img/calender-icon.png" style="width: 25px; height: auto; margin-left: 5px;"
+                            alt="Calendar Icon">
+                        </span>
+                      </button>
+                    </li>
+                    <li class="list-inline-item">
+                      <button class="btn btn-danger text-white" (click)="EMI(property)">2 Months EMI <span
+                          class="label-warning">Free</span></button>
+                    </li>
+
+                    <!-- <li class="list-inline-item">
+                      <button class="reqvideobtn" (click)="contactOwner(property)">Request Video Call</button>
+                    </li> -->
+                  </ul>
+                  <!-- <div class="buliderName" *ngIf="property.company && property.company.length">
+                    <div class="propertyname">
+                      <p>{{property.company[0].companyName}} </p>
+                    </div>
+          
+                  </div>
+                  <div class="buliderName" *ngIf="property.vendorDetails && property.vendorDetails.name">
+                    <div class="propertyname">
+                      <p>Builder :{{property.vendorDetails.name}} </p>
+                    </div>
+          
+                  </div> -->
+                </div>
+              </div>
+              <!-- <div class="col-sm-3 col-lg-3 morder-1">
+                <div class="ps-rightside">
+                  <div class="list_price text-center">
+                    <h2>₹ 10,00,000 <span class="emi">(EMI starts at ₹58k)</span></h2>
+                  </div>
+                  <ul class="dowloadbrocher list-inline text-center">
+                    <li class="list-inline-item">
+                      <button class="btnbrocher">Get Deal</button>
+                    </li>
+                    <li class="list-inline-item">
+                      <button class="reqvisitbtn">Request Site Visit</button>
+                    </li>
+                    <li class="list-inline-item">
+                      <button class="btn btn-danger text-white">2 Months EMI <span
+                          class="label-warning">Free</span></button>
+                    </li>
+                  </ul>
+                </div>
+              </div> -->
+            </div>
+          </div> <!---Pb_listItems-->
+        </ng-container>
+      </div> <!--end  of col-9-->
+
+    </div>
+  </div>
+</section>
+<section *ngIf="isMobileLayout">
+  <div class="mb-dashboard">
+    <div class="container">
+  
+    <div id="mb_products" class="row">
+      <div class="form-group">
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="favCategory" value="Favorite Properties"
+              (change)="selectedFavCategory($event)">
+            Favorite Properties
+          </label>
+        </div>
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="favCategory" value="Favorite Projects"
+              (change)="selectedFavCategory($event)" checked>
+            Favorite Projects
+          </label>
+        </div>
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+            <input type="radio" class="form-check-input" name="favCategory" value="Favorite Pg"
+              (change)="selectedFavCategory($event)">
+            Favorite Pg
+          </label>
+        </div>
+      </div>
+      <ng-container *ngIf="listings.length > 0">
+      <div class="mb_item col-6 col-lg-4 mb_list_group_item" *ngFor="let property of listings; let propIndex = index;">
+        <div class="card">
+          <div class="thumbnail ">
+            <div class="img-event">
+              <img class="group list-group-image img-fluid" [src]="property.propertyPreviewImage ? property.propertyPreviewImage : (property.images && property.images.length ? property.images[0] : 'assets/img/property_search_image1.png')" alt="" />
+            </div>
+            <div class="caption card-body">
+              <div class="mb_capHeader d-flex justify-content-between">
+                <div class="mb_capPrice">
+                  <h2><span>&#8377;</span> {{property.priceMin | rsbcurrency : property.priceType ? property.priceType : 'INR' }} -
+                      {{property.priceMax | rsbcurrency : property.priceType ? property.priceType : 'INR' }}</h2>
+                </div>
+                <div class="mb_share">
+                  <ul class="list-inline">
+                    <ng-container *ngIf="!getPlanId">
+                    <a (click)="choosePlanForShare(property)"><li class="list-inline-item"><i class="ri-heart-line fav"></i></li></a>
+                   <a (click)="choosePlanForShare(property)"> <li class="list-inline-item"><i class="ri-share-forward-line share"></i></li></a>
+                      </ng-container>
+                      <ng-container *ngIf="getPlanId">
+                        <li class="list-inline-item" *ngIf="!favoriteStates[property.projectId]"><a (click)="favoriteSingleProp(property)"><i class="ri-heart-line fav"></i></a></li>
+                        <li class="list-inline-item" *ngIf="favoriteStates[property.projectId]"><a><i class="ri-heart-line fav"></i></a></li>
+                        
+                        <li class="list-inline-item"><a (click)="shareSingleProp(property)"><i class="ri-share-forward-line share"></i></a></li>
+                          </ng-container>
+                     
+                  </ul>
+                </div>
+              </div>
+              <h4 class="group card-title inner list-group-item-heading"> {{property.projectName}}</h4>
+              <!-- <p class="mb_captionDes mb-0"><small> 2 BHK Independent House for Rent at OAKLAND MIRACLES The School,
+                  Bachupally, Hyderabad </small></p> -->
+            </div>
+          </div> <!--end thumbnail div-->
+          <ng-container *ngIf="property.locationHighlights && getLocationLength(property.locationHighlightsNew) > 0">
+            <ng-container *ngIf="getHighlightElements(property.locationHighlightsNew)">
+
+          <ul class="list-inline mb_nearby">
+            <li class="list-inline-item">
+              <p>
+                <img src="img/location.svg" alt="">
+                <small>nearby places:</small>
+              </p>
+            </li>
+            <li class="list-inline-item">
+              <p>
+                <img src="img/Food.svg" alt="">
+                <small>{{ property.highlightElements }}</small>
+              </p>
+            </li>
+            <li class="list-inline-item">
+              <p class="mb_noBg" (click)="morePopup(property)">More...</p>
+            </li>
+          </ul>
+          </ng-container>
+          </ng-container>
+          <ul class="mb_prop_details list-inline">
+            <li class="list-inline-item">
+              <p class="mb-0">Sizes (SQ.FT)</p>
+              <h6>{{property.propertySizeMin}}{{property.measurementName}} -
+                {{property.propertySizeMax}}{{property.measurementName}}</h6>
+            </li>
+            <li class="list-inline-item" *ngFor="let group of property.groupedAttributes | keyvalue | slice:0:2;">
+              <p class="mb-0">{{group.key}}</p>
+              <h6><ng-container *ngFor="let property of group.value.properties; index as ind;">
+                {{property.attributePropertyName}}<span *ngIf="ind!=group.value.properties.length-1">,
+                </span>
+              </ng-container></h6>
+            </li>
+           
+          </ul>
+          <!-- places popup -->
+          <div class="mb_popup" [ngStyle]="{ 'display': mobilePopup ? 'block' : 'none' }" *ngIf="mobilePopup">
+            <div class="popup-content">
+              <a (click)="morePopup()"><span id="closePopup" class="close-btn">&times;</span></a>
+              <h4>Project Near by</h4>
+              <ng-container *ngIf="property.locationHighlights && getLocationLength(property.locationHighlightsNew) > 0">
+              <ul class="list-inline mb_amenities">
+                <ng-container *ngFor="let item of morePropertyListing.locationHighlightsNew | keyvalue">
+                  <ng-container *ngIf="item.value && item.value !== null">
+                <li>
+                  <img *ngIf="getIcon(item.key)" [src]="getIcon(item.key)" alt="places">
+                  <p> {{item.value}}</p>
+                </li>
+                </ng-container>
+                </ng-container>
+              </ul>
+              </ng-container>
+              <h4 class="mt-4 mb_sft_details">Project Details</h4>
+              <ul class="mb_sft_details list-inline">
+                <li>
+                  <p class="mb-0">Sizes</p>
+                  <h6>{{property.propertySizeMin}}{{property.measurementName}} -
+                    {{property.propertySizeMax}}{{property.measurementName}}</h6>
+                </li>
+                <li  *ngFor="let group of property.groupedAttributes | keyvalue">
+                  <p class="mb-0">{{group.key}}</p>
+                  <h6><ng-container *ngFor="let property of group.value.properties; index as ind;">
+                    {{property.attributePropertyName}}<span *ngIf="ind!=group.value.properties.length-1">,
+                    </span>
+                  </ng-container></h6>
+                </li>
+              </ul>
+              <div class="mb_projectDetail">
+                <h4>About Project</h4>
+                <p>{{property.projectDescription}}</p>
+              </div>
+            </div>
+          </div>
+          <!-- bottom buttons -->
+          <div class="mb_btmbuttons">
+            <button class="btn btn-primary mb_deal" (click)="contactOwner(property)">Get Deal</button>
+            <button class="btn btn-primary mb_site" (click)="requestSiteVisit(property)">Request Site Visit</button>
+            <button class="btn btn-primary mb_emi" (click)="EMI(property)">2 Months EMI <span>Free</span></button>
+          </div>
+         
+        </div> <!--end card-->
+      </div> <!--end mb_item-->
+      </ng-container>
+    </div>
+  </div>
+  </div>
+  <!-- 
+  <footer>
+    <nav class="navbar fixed-bottom bg-secondary">
+      <div class="container-fluid">
+        <ul class="nav justify-content-center">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Terms & Conditions </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Policy</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Home</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </footer> -->
+</section>

@@ -1,0 +1,64 @@
+.drag-area {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+  }
+  
+  .pan-preview {
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  .img-thumbnail {
+    border-radius: 5px;
+    object-fit: cover;
+  }
+  .fade-in {
+    opacity: 0;
+    transition: opacity 1s ease-in; /* Duration and easing of fade-in effect */
+  }
+  
+  .fade-in.ng-enter-active {
+    opacity: 1;
+  }
+
+  .fade-in {
+  opacity: 0;
+  transition: opacity 3s ease-in; /* Slow fade-in effect with a 3-second duration */
+}
+
+.fade-in.ng-enter-active {
+  opacity: 1;
+}
+
+.pan-preview {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.img-thumbnail {
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.fade-in-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out; /* Duration and easing of fade effect */
+    visibility: hidden; /* Initially hidden */
+  }
+  
+  .fade-in-out.ng-enter-active {
+    opacity: 1; /* Fade-in effect */
+    visibility: visible; /* Make it visible */
+  }
+  
+  .fade-in-out.ng-leave-active {
+    opacity: 0; /* Fade-out effect */
+    visibility: hidden; /* Hide it after fade-out */
+  }
+  
+
+
+  
+  

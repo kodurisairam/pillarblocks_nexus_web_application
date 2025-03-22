@@ -1,0 +1,109 @@
+.custom-select-wrapper {
+    position: relative;
+  }
+  
+  .custom-select-icon {
+    appearance: none;  /* Removes default arrow in most browsers */
+    -webkit-appearance: none;  /* Chrome and Safari */
+    -moz-appearance: none;  /* Firefox */
+    padding-right: 30px;  /* Add space for the icon */
+  }
+  
+  .custom-select-wrapper::after {
+    content: '\25BC'; /* Unicode for down arrow */
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none; /* Make sure the icon doesn’t interfere with interaction */
+    color: #333;  /* Change arrow color */
+    font-size: 16px;
+  }
+  .radio-group label {
+    display: inline-block;  /* Keeps items in a row */
+    margin-right: 20px;     /* Adds space between each radio button and its label */
+    padding: 5px 0;         /* Optional padding for top and bottom */
+  }
+  /* for swal alert */
+  .small-text {
+    font-size: 14px;
+
+  }
+  
+  .custom-swal {
+    font-family: Arial, sans-serif; /* Optional customization */
+  }
+
+
+
+
+
+
+
+
+
+  .slider-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: auto;
+    overflow: hidden;
+  }
+  
+  .slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  .prev {
+    left: 10px;
+  }
+  
+  .next {
+    right: 10px;
+  }
+  
+  /* .my-slider img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  
+  @media (max-width: 768px) {
+    .my-slider img {
+      border-radius: 5px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .my-slider img {
+      border-radius: 3px;
+    }
+  } */
+  .my-slider img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+  }/* Brighter & Smoother Outline Wave Animation */
+
+  
+  
+
+
+  
+  

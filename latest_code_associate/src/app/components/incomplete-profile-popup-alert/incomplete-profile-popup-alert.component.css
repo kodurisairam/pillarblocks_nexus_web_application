@@ -1,0 +1,39 @@
+/* Modal Dialog */
+.custom-dialog {
+    max-width: 800px; /* Compact width */
+    margin: auto;
+  }
+  
+  /* Modal Content - No Border */
+  .custom-content {
+    border: none; /* No border */
+    box-shadow: none; /* No shadow */
+    padding: 15px; /* Padding for content */
+    border-radius: 10px; /* Smooth rounded corners */
+  }
+  
+  /* Button */
+  .custom-button {
+    padding: 8px 15px;
+    font-size: 12px;
+    background: linear-gradient(to right, #ff6a00, #ee0979);
+    border: none;
+    color: white;
+  }
+  
+  /* Image */
+  img {
+    width: 60px;
+    height: auto;
+  }
+  
+  /* Small Text */
+  .small-text {
+    font-size: 20px;
+  }
+  
+  /* Text Purple */
+  .text-purple {
+    color: #6f42c1;
+  }
+  

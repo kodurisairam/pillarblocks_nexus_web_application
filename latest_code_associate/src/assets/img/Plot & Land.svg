@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1080" height="1080" viewBox="0 0 1080 1080" xml:space="preserve">
+<desc>Created with Fabric.js 5.2.4</desc>
+<defs>
+</defs>
+<g transform="matrix(1 0 0 1 540 540)" id="512cb53a-85b0-468e-b1ad-29d9dde15489"  >
+</g>
+<g transform="matrix(1 0 0 1 540 540)" id="52607026-3b85-4068-9c28-5df348eb0c5f"  >
+<rect style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1; visibility: hidden;" vector-effect="non-scaling-stroke"  x="-540" y="-540" rx="0" ry="0" width="1080" height="1080" />
+</g>
+<g transform="matrix(37.24 0 0 37.24 539.98 539.98)"  >
+<g style=""   >
+		<g transform="matrix(1 0 0 1 0 8.23)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-14.5, -22.73)" d="M 14.5 28.5 C 14.3638 28.5 14.2275 28.4621 14.1076 28.3868 L 0.844546 20.036 C 0.630117 19.9012 0.500114 19.6656 0.500114 19.4123 C 0.500114 19.159 0.630117 18.9235 0.844546 18.7887 L 3.57554 17.0699 C 3.91949 16.8536 4.37474 16.9562 4.59157 17.3011 C 4.8084 17.6456 4.70478 18.1003 4.36035 18.3172 L 2.61996 19.4123 L 14.5 26.8925 L 26.38 19.4123 L 24.6396 18.3172 C 24.2952 18.1003 24.1916 17.6456 24.4084 17.3011 C 24.6253 16.9562 25.081 16.8536 25.4245 17.0699 L 28.1554 18.7887 C 28.3699 18.9235 28.4999 19.159 28.4999 19.4123 C 28.4999 19.6656 28.3699 19.9012 28.1554 20.036 L 14.8924 28.3868 C 14.7725 28.4621 14.6362 28.5 14.5 28.5 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0 -0.28)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-14.5, -14.22)" d="M 14.5 21.6228 C 14.3638 21.6228 14.2275 21.585 14.1076 21.5096 L 0.844546 13.1588 C 0.630117 13.024 0.500114 12.7885 0.500114 12.5352 C 0.500114 12.2819 0.630117 12.0469 0.844069 11.9116 L 8.76745 6.92067 C 9.11284 6.70384 9.56713 6.80746 9.78396 7.15141 C 10.0008 7.49584 9.89717 7.95109 9.55322 8.16792 L 2.61948 12.5352 L 14.5 20.0153 L 26.3805 12.5352 L 21.9667 9.75528 C 21.6227 9.53845 21.5191 9.08321 21.736 8.73877 C 21.9533 8.39482 22.4071 8.29168 22.7525 8.50803 L 28.1559 11.9116 C 28.3699 12.0469 28.4999 12.2819 28.4999 12.5352 C 28.4999 12.7885 28.3699 13.024 28.1555 13.1588 L 14.8924 21.5096 C 14.7725 21.5849 14.6362 21.6228 14.5 21.6228 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0 4.79)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-14.5, -19.29)" d="M 14.5 25.061 C 14.3638 25.061 14.2275 25.0231 14.1076 24.9477 L 0.844546 16.5969 C 0.630117 16.4621 0.500114 16.2266 0.500114 15.9733 C 0.500114 15.72 0.630117 15.4845 0.844546 15.3497 L 3.57554 13.6309 C 3.91949 13.4145 4.37474 13.5177 4.59157 13.8621 C 4.8084 14.2065 4.70478 14.6613 4.36035 14.8781 L 2.61996 15.9733 L 14.5 23.4534 L 26.38 15.9733 L 24.6396 14.8781 C 24.2952 14.6613 24.1916 14.2065 24.4084 13.8621 C 24.6253 13.5177 25.081 13.4145 25.4245 13.6309 L 28.1554 15.3497 C 28.3699 15.4845 28.4999 15.72 28.4999 15.9733 C 28.4999 16.2266 28.3699 16.4621 28.1554 16.5969 L 14.8924 24.9477 C 14.7725 25.0231 14.6362 25.061 14.5 25.061 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 1.36 7.25)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-15.87, -21.74)" d="M 17.2305 23.3417 C 17.0962 23.3417 16.9604 23.3052 16.8386 23.2284 L 14.1076 21.5087 C 13.7632 21.2918 13.6595 20.8366 13.8764 20.4927 C 14.0937 20.1477 14.5489 20.0451 14.8924 20.2614 L 17.6234 21.9812 C 17.9678 22.198 18.0714 22.6533 17.8546 22.9972 C 17.7145 23.2198 17.4752 23.3417 17.2305 23.3417 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 4.87 5.04)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-19.38, -19.53)" d="M 20.741 21.1312 C 20.6067 21.1312 20.471 21.0947 20.3491 21.018 L 17.6181 19.2982 C 17.2737 19.0814 17.1701 18.6261 17.3869 18.2822 C 17.6037 17.9373 18.059 17.8341 18.4029 18.051 L 21.1339 19.7707 C 21.4784 19.9875 21.582 20.4428 21.3651 20.7867 C 21.2251 21.0093 20.9857 21.1312 20.741 21.1312 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 8.38 2.83)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-22.89, -17.32)" d="M 24.252 18.9206 C 24.1177 18.9206 23.982 18.8842 23.8601 18.8074 L 21.1291 17.0877 C 20.7847 16.8708 20.6811 16.4156 20.8979 16.0716 C 21.1147 15.7267 21.57 15.6241 21.9139 15.8404 L 24.6449 17.5602 C 24.9894 17.777 25.093 18.2322 24.8761 18.5762 C 24.7361 18.7988 24.4967 18.9206 24.252 18.9206 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -1.37 7.25)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-13.13, -21.74)" d="M 11.7695 23.3417 C 11.5248 23.3417 11.2855 23.2198 11.1454 22.9972 C 10.9286 22.6533 11.0322 22.198 11.3766 21.9812 L 14.1076 20.2614 C 14.4516 20.0451 14.9063 20.1477 15.1236 20.4927 C 15.3405 20.8366 15.2368 21.2918 14.8924 21.5087 L 12.1614 23.2284 C 12.0396 23.3052 11.9038 23.3417 11.7695 23.3417 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -4.88 5.04)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-9.62, -19.53)" d="M 8.25896 21.1312 C 8.01431 21.1312 7.77494 21.0093 7.63486 20.7867 C 7.41803 20.4428 7.52164 19.9875 7.86608 19.7707 L 10.5971 18.051 C 10.941 17.8341 11.3963 17.9373 11.6131 18.2822 C 11.8299 18.6261 11.7263 19.0814 11.3819 19.2982 L 8.65089 21.018 C 8.52904 21.0947 8.39328 21.1312 8.25896 21.1312 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -8.39 2.83)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-6.11, -17.32)" d="M 4.74796 18.9206 C 4.5033 18.9206 4.26393 18.7988 4.12385 18.5762 C 3.90702 18.2322 4.01064 17.777 4.35507 17.5602 L 7.08607 15.8404 C 7.42954 15.6241 7.88526 15.7267 8.10209 16.0716 C 8.31892 16.4156 8.21531 16.8708 7.87087 17.0877 L 5.13988 18.8074 C 5.01803 18.8842 4.88228 18.9206 4.74796 18.9206 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0 -7.12)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-14.5, -7.38)" d="M 19.8392 14.2545 L 9.16079 14.2545 C 8.754 14.2545 8.42395 13.9245 8.42395 13.5177 L 8.42395 3.70375 C 8.42395 3.4164 8.59089 3.15544 8.85185 3.03503 L 14.191 0.56836 C 14.3868 0.477213 14.6132 0.477213 14.8089 0.56836 L 20.1481 3.03503 C 20.409 3.15544 20.576 3.4164 20.576 3.70375 L 20.576 13.5177 C 20.576 13.9245 20.2459 14.2545 19.8392 14.2545 Z M 9.89763 12.7808 L 19.1023 12.7808 L 19.1023 4.17483 L 14.5 2.04875 L 9.89763 4.17483 L 9.89763 12.7808 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0 -11.66)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-14.5, -2.84)" d="M 21.4409 5.17742 C 21.3378 5.17742 21.2332 5.15583 21.1334 5.11026 L 14.5 2.04875 L 7.86656 5.11026 C 7.4967 5.27864 7.05921 5.11841 6.88891 4.74856 C 6.71909 4.3787 6.88124 3.94121 7.25061 3.77091 L 14.1911 0.56836 C 14.3868 0.477213 14.6132 0.477213 14.8089 0.56836 L 21.7494 3.77091 C 22.1188 3.94121 22.2809 4.3787 22.1111 4.74856 C 21.9869 5.01863 21.7197 5.17742 21.4409 5.17742 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0 -3.19)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(95,95,95); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-14.5, -11.31)" d="M 16.7105 14.2545 C 16.3037 14.2545 15.9736 13.9244 15.9736 13.5177 L 15.9736 9.83347 L 13.0263 9.83347 L 13.0263 13.5177 C 13.0263 13.9244 12.6963 14.2545 12.2895 14.2545 C 11.8827 14.2545 11.5526 13.9244 11.5526 13.5177 L 11.5526 9.09664 C 11.5526 8.68985 11.8827 8.3598 12.2895 8.3598 L 16.7105 8.3598 C 17.1173 8.3598 17.4473 8.68985 17.4473 9.09664 L 17.4473 13.5177 C 17.4473 13.9244 17.1173 14.2545 16.7105 14.2545 Z" stroke-linecap="round" />
+</g>
+</g>
+</g>
+</svg>

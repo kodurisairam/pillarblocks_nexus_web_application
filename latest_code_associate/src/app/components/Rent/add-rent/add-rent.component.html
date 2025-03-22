@@ -1,0 +1,113 @@
+<div class="container-fluid">
+    <div class="pb-wrapper">
+        <div class="tab-content" *ngIf="showPropertyFlag">
+
+            <ng-container [ngSwitch]="propertyView">
+                <app-rent-post-location *ngSwitchCase="1" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-post-location>
+                <app-rent-post-details *ngSwitchCase="2" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-post-details>
+                <app-rent-post-features *ngSwitchCase="3" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-post-features>
+                <app-rent-post-gallery *ngSwitchCase="4" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-post-gallery>
+                    <app-rent-post-video *ngSwitchCase="5" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-post-video>
+                <!-- <app-floorplan *ngSwitchCase="5" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-floorplan> -->
+                <app-rent-property-highlights *ngSwitchCase="6" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-property-highlights>
+                <app-rent-property-location-highlights *ngSwitchCase="7" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-property-location-highlights>
+                <!-- <app-specifications *ngSwitchCase="8" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-specifications> -->
+                <app-rent-post-publish *ngSwitchCase="9" (formChange)="changeFormStatus($event)"
+                    (showNextPage)="openPage($event)"></app-rent-post-publish>
+            </ng-container>
+        </div>
+    </div>
+</div>
+  
+  <!-- <footer *ngIf="isMobileLayout">
+    <div
+      class="mb-bottoms-menu fixed-bottom bg-white rounded d-flex justify-content-around py-2"
+      *ngIf="bottomNav"
+    >
+      <a class="toggle position-relative" (click)="openSidebar()">
+        <img
+          src="assets/img/icon/menu-line.png"
+          class="img-fluid d-block"
+          alt="menu-icon"
+        />
+        Menu
+      </a>
+      <a (click)="navigateToSearchProp()">
+        <img
+          src="assets/img/icon/search-property-icon.png"
+          class="img-fluid d-block"
+          alt="search property"
+        />
+        Search Property
+      </a>
+      <a (click)="navigateToPostProp()">
+        <img
+          src="assets/img/icon/add-property.png"
+          class="img-fluid d-block"
+          alt="Add property"
+        />
+        Add Property
+      </a>
+      <a (click)="navigateToLeads()">
+        <img
+          src="assets/img/icon/leads.png"
+          class="img-fluid d-block"
+          alt="Leads"
+        />
+        Leads
+      </a>
+      <a (click)="navigateToFavourite()">
+        <img
+          src="assets/img/icon/favourite.png"
+          class="img-fluid d-block"
+          alt="Favourite"
+        />
+        Favourite
+      </a>
+    </div>
+  </footer> -->
+  <div class="main-content">
+    <!-- Your page content goes here -->
+  </div>
+  
+  <footer class="footer text-white text-center" *ngIf="isMobileLayout">
+    <div class="container">
+      <nav>
+        <a (click)="openMenu()" class="text-black mx-1">
+          <div class="footer-item">
+            <img src="assets/img/icon/menu-line.png" alt="menu-icon" class="footer-icon" />
+            <span>Menu</span>
+          </div>
+        </a>
+        <a class="text-black mx-1" (click)="navigateToSearchProp()">
+          <div class="footer-item">
+            <img src="assets/img/icon/search-property-icon.png" alt="search property" class="footer-icon" />
+            <span>Search property</span>
+          </div>
+        </a>
+        <a class="text-black mx-2">
+          <div class="footer-item">
+            <img src="assets/img/icon/add-property.png" alt="Add property" class="footer-icon" />
+            <span>Add Property</span>
+          </div>
+        </a>
+        <a class="text-black mx-1">
+          <div class="footer-item">
+            <img src="assets/img/icon/leads.png" alt="Leads" class="footer-icon" />
+            <span>Leads</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+  </footer>
+  
+  

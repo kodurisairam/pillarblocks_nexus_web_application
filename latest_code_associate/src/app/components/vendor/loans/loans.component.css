@@ -1,0 +1,6 @@
+.invalid-radio-group {
+    border: 2px solid red;
+    padding: 10px; /* Optional: adds some spacing inside the border */
+    border-radius: 5px; /* Optional: rounds the corners */
+  }
+  

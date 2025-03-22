@@ -1,0 +1,21 @@
+.header-box {
+    background-color: #007bff;
+    color: white;
+    padding: 8px;
+    font-size: 1.2em;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.btn-file-upload {
+    background-color: #343a40;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-file-upload input {
+    display: none;
+}

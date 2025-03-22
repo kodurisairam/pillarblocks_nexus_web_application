@@ -1,0 +1,38 @@
+<div class="agent-grid">
+  <div class="agent-card" *ngFor="let agent of agents">
+    <div class="agent-container">
+      <div class="agent-photo-container">
+        <img  [src]="agent.personalDetails.profilePic || 'assets/img/noImage.png'" 
+        [alt]="agent.personalDetails.firstName || 'Agent'"  class="agent-photo" />
+      </div>
+      <div class="agent-details-container">
+        <div class="badges">
+          <span *ngIf="agent.verified" class="verified-badge">✔ VERIFIED</span>
+          <span *ngIf="agent.expert" class="expert-badge">Expert Pro Agent</span>
+          <span *ngIf="agent.reraRegistered" class="rera-badge">✔ RERA REGISTERED</span>
+        </div>
+        <h3 class="agent-name">{{ agent.personalDetails.firstName || 'N/A' }}</h3>
+        <div class="agent-details">
+          <!-- <span class="agent-rating">⭐ {{ agent.rating }}</span> -->
+          <span class="agent-experience">Exp:{{ agent.personalDetails.experience || 'N/A' }}</span>
+        </div>
+        <div class="agent-contact">
+          <p>
+            <img src="assets/img/cell-phone.png" style="width: 14px; height: auto;"> {{ agent.personalDetails?.mobile }}
+          </p>
+          <p>
+            <img src="assets/img/gmail.png" style="width: 14px; height: auto;">  {{ agent.personalDetails.email || 'N/A'  }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll Anchor -->
+<div class="scroll-anchor" style="height: 1px;"></div>
+
+<!-- Loading Spinner -->
+<div *ngIf="loading" class="loading-spinner">
+  <!-- <p>Loading more agents...</p> -->
+</div>

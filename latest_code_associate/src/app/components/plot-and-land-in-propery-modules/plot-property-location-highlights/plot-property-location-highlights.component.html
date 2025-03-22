@@ -1,0 +1,110 @@
+<div class="card padding-card t-align-l no-radius border">
+    <form [formGroup]="propertyForm" (ngSubmit)="submit(propertyForm.getRawValue())" #propform="ngForm">
+        <div *ngIf="isMobileLayout" class="mobile-navigation">
+            <!-- <div class="arrow back" (click)="back()">
+              <i class="ri-arrow-left-line"></i>
+            </div> -->
+               <button type="button" class="arrow back" (click)="back()">
+                <i class="ri-arrow-left-line"></i>
+            </button>
+              <button type="submit" class="btn btn-outline-primary btn-sm">Skip</button>
+            <button type="submit" class="arrow next">
+                <i class="ri-arrow-right-line"></i>
+              </button>
+          </div>
+        <div class="card-body" style="margin-top:65px">
+        <h5 class="card-title mb-4">Property Location Highlights
+            <!-- <button type="submit" *ngIf="isMobileLayout" class="btn btn-primary btn-sm mb-2 float-right mr-2">Next</button>
+            <button type="button" *ngIf="isMobileLayout" class="btn btn-primary btn-sm mb-2 float-right mr-2" (click)="back()">Back</button>
+         -->
+        </h5>
+        <div class="row" [ngStyle]="isMobileLayout?{'display':'block'}:{'display':'flex'}">
+            <div class="form-group col-md-12">
+                <label for="location">About Locality</label>
+                <div class="input-group">
+                    <textarea rows="10" cols="100" class="form-control" id="aboutMe" name="aboutLocality"
+                    formControlName="aboutLocality"></textarea>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Education Institutions</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Education Institutions" id="location" formControlName="location" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Hospitals</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Hospitals" id="location" formControlName="hospitals" >
+                </div>
+          
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Transport</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Transport" id="location" formControlName="transport" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Colleges</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Colleges" id="location" formControlName="colleges" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Shopping Centers</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Shopping Centers" id="location" formControlName="shoppingCenter" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Mall & Multiplex</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Mall & Multiplex" id="location" formControlName="mallsMultiplex" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Hotels & Resorts</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Hotels & Resorts " id="location" formControlName="hotelResorts" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Near By Locality </label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Near By Locality" id="location" formControlName="nearByLocality" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Banks</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Banks" id="location" formControlName="banks" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Commercial Hubs </label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Commercial Hubs " id="location" formControlName="commercialHubs" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Residential Complexes</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Residential Complexes " id="location" formControlName="ResidentialComplex" >
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="location">Tourist Spots</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Enter Tourist Spots" id="location" formControlName="touristSpots" >
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div *ngIf="!isMobileLayout">
+    <button type="submit" class="btn btn-primary btn-lg mb-2 float-right mr-2">Next</button>
+    <button type="button" class="btn btn-primary btn-lg mb-2 float-right mr-2" (click)="back()">Back</button>
+    </div>
+</form>
+</div>

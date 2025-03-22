@@ -1,0 +1,51 @@
+.container h4 {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+  }
+  
+  .container h4 i {
+    font-size: 1.5rem;
+    margin-right: 8px;
+  }
+  
+  .text-danger {
+    color: #dc3545;
+  }
+  
+  .text-primary {
+    color: #007bff;
+  }
+  
+  .mt-3 {
+    margin-top: 1rem;
+  }
+  
+  .mt-4 {
+    margin-top: 1.5rem;
+  }
+  
+  .ml-2 {
+    margin-left: 0.5rem;
+  }
+  
+  .img-fluid {
+    max-width: 80%;
+    height: auto;
+  }
+  /* Background container for the image */
+.image-background {
+    background-color: #000; /* Solid black background */
+    padding: 20px; /* Adjust padding as needed */
+    border-radius: 8px; /* Optional: Adds rounded corners */
+    display: inline-block; /* Ensures the background wraps around the content */
+  }
+  
+  /* Styling for the Image */
+  .image-background img {
+    display: block;
+    max-width: 100%; /* Ensures image stays within the black background */
+    height: auto;
+  }
+  
+  

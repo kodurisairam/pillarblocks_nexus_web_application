@@ -1,0 +1,24 @@
+.project-button {
+    position: fixed;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+  }
+  
+  .project-button button {
+    background-color: #e00000;
+    color: white;
+    padding: 10px 60px; /* Increased padding for wider button */
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    width: 270px; /* Set fixed width for the button */
+    text-align: center; /* Center the text inside the button */
+  }
+  
+  .project-button button:hover {
+    background-color: #cc0000;
+  }
+  

@@ -1,0 +1,114 @@
+<div class="container-fluid" *ngIf="!isMobileLayout">
+  <div class="pb-wrapper bg-white p-4">
+    <form #agentForm="ngForm" class="agent-profile" (ngSubmit)="onSubmit(agentForm)">
+      <div class="form-row mb-5">
+        <div class="col">
+          <input type="text" name="name" class="form-control" placeholder="Name" [(ngModel)]="member.name" required>
+        </div>
+        <!-- <div class="col">
+          <input type="text" name="mobileNumber" class="form-control" placeholder="Mobile Number"
+            [(ngModel)]="member.mobileNumber" required>
+        </div> -->
+        <div class="col">
+          <input type="text" 
+                 name="mobileNumber" 
+                 class="form-control" 
+                 placeholder="Mobile Number"
+                 [(ngModel)]="member.mobileNumber" 
+                 required 
+                 #mobile="ngModel" 
+                 [ngClass]="{'is-invalid': mobile.invalid && mobile.touched}" 
+                 pattern="^[0-9]{10}$"
+                 (blur)="validateMobileNumber()">
+                 
+          <!-- Validation message for mobile number -->
+          <div *ngIf="mobile.invalid && mobile.touched" class="invalid-feedback">
+            <div *ngIf="mobile.errors?.required">Mobile number is required.</div>
+            <div *ngIf="mobile.errors?.pattern">Mobile number must be exactly 10 digits.</div>
+          </div>
+
+        </div>
+        
+        
+        
+        
+        <div class="col">
+          <button type="submit" class="btn btn-primary" [disabled]="!agentForm.valid">Add Member</button>
+        </div>
+      </div>
+    </form>
+
+
+
+    <div class="row">
+      <div class="col-xl-12 col-lg-12">
+        <div class="all-leads mt-5">
+          <div class="card shadow mb-4">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="d-inline-block mr-3 mb-0" style="color: rgb(177, 128, 128);">Team Members</h3>
+                <span>
+                  Search:
+                  <input type="text" placeholder="Search Members" [(ngModel)]="searchText"
+                    (ngModelChange)="onSearchChange()">
+                </span>
+                <button class="btn btn-success mt-3" (click)="exportToExcel()">Export to Excel</button>
+
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover agent-table">
+                  <thead>
+                    <tr>
+                      <th>S.NO</th>
+                      <th>Name</th>
+                      <th>Mobile Number</th>
+                      <th>Email ID</th>
+                      <th>Date Added</th>
+                      <th>City</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="let member of filteredMembers | paginate: { itemsPerPage: itemsPerPage, currentPage: p };let i=index">
+                      <td>{{ (p - 1) * itemsPerPage + i + 1 }}</td>
+                      <td>{{ member.personalDetails.firstName }}</td>
+                      <td>{{ member.personalDetails.mobile || 'N/A' }}</td>
+                      <td>{{ member.personalDetails.email || 'N/A' }}</td>
+                      <td>{{ member.createdAt }}</td>
+                      <td>{{ member.personalDetails.city || 'N/A' }}</td>
+                      <td>
+                        <span class="badge" [ngClass]="
+                        member.personalDetails.planId ? 'bg-success' :
+                        member.loginLogs && member.loginLogs.length ? 'bg-warning' :
+                        'bg-danger'">
+                          {{ member.personalDetails.planId ? 'Active' : member.loginLogs && member.loginLogs.length ?
+                          'Pending':'In-Active' }}
+                        </span>
+
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <!-- Pagination controls -->
+                <pagination-controls (pageChange)="p = $event"></pagination-controls>
+
+                <!-- "Go to page" dropdown -->
+                <div class="go-to-page">
+                  <label for="pageSelect">Go to page:</label>
+                  <select id="pageSelect" (change)="goToPage($event.target.value)">
+                    <option *ngFor="let page of totalPagesArray" [value]="page">{{ page }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-mb-my-team *ngIf="isMobileLayout"></app-mb-my-team>
