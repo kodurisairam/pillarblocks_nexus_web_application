@@ -42,7 +42,7 @@ export class DataService {
     }));
   }
 
-  callPostAPI(operation: IServiceMethodParams, args: any): Observable<any> {
+  callPostAPI(operation: IServiceMethodParams, args: any , resonseType?:string): Observable<any> {
     const httpHeaders = new HttpHeaders(
       {
         'Access-Control-Allow-Origin': '*',
@@ -61,7 +61,13 @@ export class DataService {
       loadText: operation.message ? operation.message : ''
     };
     this.messageService.sendMessage(new Message(BUS_EVENTS.SPINNER_LOAD, openSpinnerValue));
-    return this.http.post(url, args, { headers: httpHeaders }).pipe(tap((resp) => {
+    let reqObj = {}
+    if(resonseType && resonseType === 'blob') {
+     reqObj = { headers: httpHeaders, responseType: 'blob'  }
+    } else {
+      reqObj = { headers: httpHeaders }
+    }
+    return this.http.post(url, args, reqObj).pipe(tap((resp) => {
       this.messageService.sendMessage(new Message(BUS_EVENTS.SPINNER_LOAD, closeSpinnerValue));
     }, (err: HttpErrorResponse) => {
       if (err.status === 401) {

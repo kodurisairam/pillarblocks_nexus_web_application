@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -7,7 +7,11 @@ import { RsbService } from 'src/app/service/rsb.service';
 import { UploadProgressComponent } from 'src/app/shared/components/upload-progress/upload-progress.component';
 import { MessageService, BUS_EVENTS } from 'src/app/common/events/message.service';
 import { Message } from 'src/app/common/events/message';
+
 declare var Razorpay: any;
+
+
+
 @Component({
   selector: 'app-choose-plan',
   templateUrl: './choose-plan.component.html',
@@ -15,7 +19,7 @@ declare var Razorpay: any;
 })
 export class ChoosePlanComponent implements OnInit {
   razorPayOptions = {
-    key: 'rzp_live_0MqlEEtj9IVeKy',
+    key: 'rzp_live_TRWUkWkp6Cnhw7',
     // key: 'rzp_test_LHeG5ETncPB4Pv',
     amount: 0,
     currency: 'INR',
@@ -29,8 +33,26 @@ export class ChoosePlanComponent implements OnInit {
     },
     prefill: {},
     modal: {}
+    
   }
   isMobileLayout:boolean=false;
+  associateId:any;
+  profession: string = '';
+
+selectedProfession: string = '';
+activePlans: any[] = [];
+selectedTab: 'monthly' | 'yearly' = 'monthly';
+currentPlanId: string | null = null;
+currentPlanName: string = 'No Plan';
+hasPaidPlan: boolean = false;
+currentPlanExpiryDate: string = 'N/A';
+
+@ViewChild('professionModal') professionModal!: TemplateRef<any>;
+
+professionForm = this.fb.group({
+  profession: ['', Validators.required]
+});
+  
 
   constructor(
     private fb: FormBuilder,
@@ -44,16 +66,196 @@ export class ChoosePlanComponent implements OnInit {
   ngOnInit(): void {
     this.isMobileLayout = window.innerWidth <= 1024;
     window.onresize = () => this.isMobileLayout = window.innerWidth <= 1024;
+
+this.getActivePlans();
+
+
+  }
+  getActivePlans(): void {
+  this.rsbService.activeWithAssociateProfile().subscribe(
+    (res) => {
+      console.log('Active Plans Response:', res);
+
+      // Get all available plans dynamically
+      this.activePlans = res?.contents?.activePlans || [];
+
+      console.log('Active Plans:', this.activePlans);
+
+      // Get current selected/paid plan
+      const selectedPlan = res?.contents?.selectedActivePlan;
+
+      if (
+        selectedPlan &&
+        selectedPlan.hasPaidPlan === true &&
+        selectedPlan.isExpired === false
+      ) {
+        this.currentPlanId = selectedPlan.planId;
+        this.currentPlanName = selectedPlan.planName;
+        this.hasPaidPlan = true;
+
+        if (selectedPlan.expiryDate) {
+          const date = new Date(selectedPlan.expiryDate);
+
+          this.currentPlanExpiryDate =
+            date.toLocaleDateString('en-IN', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            });
+        }
+      } else {
+        // User has no active paid plan
+        this.currentPlanId = null;
+        this.currentPlanName = 'No Plan';
+        this.hasPaidPlan = false;
+        this.currentPlanExpiryDate = 'N/A';
+      }
+
+      console.log('Current Plan ID:', this.currentPlanId);
+      console.log('Current Plan Name:', this.currentPlanName);
+      console.log('Has Paid Plan:', this.hasPaidPlan);
+      console.log('Current Plan Expiry:', this.currentPlanExpiryDate);
+
+      // Get profession
+      const personalDetails =
+        res?.contents?.associateProfileInfo?.[0]?.personalDetails;
+
+      this.profession = personalDetails?.profession;
+
+      console.log('Profession:', this.profession);
+
+      // Show profession popup only when profession is missing
+      if (!this.profession) {
+        this.openProfessionPopup();
+      }
+    },
+    (error) => {
+      console.error('Active Plans API error:', error);
+    }
+  );
+}
+//  getActivePlans(): void {
+//   this.rsbService.activeWithAssociateProfile().subscribe((res) => {
+//       console.log('Active Plans Response:', res);
+
+//       const personalDetails =
+//         res?.contents?.associateProfileInfo?.[0]?.personalDetails;
+
+//       this.profession = personalDetails?.profession;
+
+//       console.log('Profession:', this.profession);
+
+//       if (!this.profession) {
+//         this.openProfessionPopup();
+//       }
+//     },
+//     (error) => {
+//       console.error('Active Plans API error:', error);
+//     }
+//   );
+// }
+
+openProfessionPopup(): void {
+  this.professionForm.reset();
+
+  this.modalService.open(this.professionModal, {
+    centered: true,
+    backdrop: 'static',
+    keyboard: false
+  });
+}
+
+onProfessionChange(event: any): void {
+  const profession = event.target.value;
+
+  this.professionForm.patchValue({
+    profession: profession
+  });
+
+  console.log('Selected profession:', profession);
+}
+
+saveProfession(modal: any): void {
+  const profession = this.professionForm.get('profession')?.value;
+
+  if (!profession) {
+    return;
   }
 
-  buyPlan(agentPlanId: string, amount:any,days:any,minutes:any): void {
+  console.log('Saving profession:', profession);
+
+  this.rsbService.updateProfessionalInfo(profession).subscribe(
+    (res) => {
+      console.log('Update profession response:', res);
+
+      if (res.statusCode === 0) {
+        // Update local value
+        this.profession = profession;
+
+        // Close popup only after successful update
+        modal.close();
+      }
+    },
+    (error) => {
+      console.error('Update profession API error:', error);
+      // Keep popup open if update fails
+    }
+  );
+}
+
+// getDiscount(plan: any): number {
+//   if (
+//     !plan.planActualCost ||
+//     !plan.planCurrentCost ||
+//     plan.planActualCost <= plan.planCurrentCost
+//   ) {
+//     return 0;
+//   }
+
+//   return Math.round(
+//     ((plan.planActualCost - plan.planCurrentCost) /
+//       plan.planActualCost) * 100
+//   );
+// }
+
+getPlanPrice(plan: any): number {
+  if (!plan) {
+    return 0;
+  }
+
+  if (this.selectedTab === 'monthly') {
+    return plan.planCurrentCost * (plan.monthlyPaymentPercentage / 100);
+  }
+
+  // Yearly price after annual concession/discount
+  return plan.planCurrentCost *
+    (1 - plan.annualConcessionPercentage / 100);
+}
+
+getPlanDiscount(plan: any): number {
+  if (!plan) {
+    return 0;
+  }
+
+  if (this.selectedTab === 'yearly') {
+    return plan.annualConcessionPercentage || 0;
+  }
+
+  return 0;
+}
+isCurrentPlan(plan: any): boolean {
+  return this.hasPaidPlan && plan?.planId === this.currentPlanId;
+}
+  
+    
+
+  buyPlan(agentPlanId: string, amount:any): void {
 
     const args = {
       planId: agentPlanId,
       type: 1,
-      amount: amount,
-      totalDays: days,
-      minutes: minutes
+      amount: amount
+      
     }
 
     this.lookupModel.setPaymentArguments(args)
@@ -171,7 +373,7 @@ export class ChoosePlanComponent implements OnInit {
   }
 
   verifySignature(orderId: string, paymentId: string, signature: string): boolean {
-    const key = '4oIJx0ToK2dJD0zQ3IO4O4Ac';
+    const key = 'DDJ3qdUDaP6WyqgYeqDEdWys';
     //  const generatedSignature = Base64.stringify(hmacSHA512(orderId + "|" + paymentId, key));
     //console.log(generatedSignature);
     // return generatedSignature === signature;

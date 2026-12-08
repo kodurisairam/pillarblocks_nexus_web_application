@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { io } from 'socket.io-client';
 import { IServiceMethodMap, DataService } from '../common/services/data.service';
 import { RsbLookupModel } from '../common/model/rsb-lookup.model';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, generate, Observable } from 'rxjs';
 import { MessageService, BUS_EVENTS } from '../common/events/message.service';
 import { tap } from 'rxjs/operators';
 import { Message } from '../common/events/message';
@@ -13,6 +13,7 @@ export const SRV_OPS: IServiceMethodMap = {
 
   sendMobileOtp: {
     method: 'otp/sendMobileOtp',
+
   },
   resendMobileOtp: {
     method: 'otp/resendMobileOtp'
@@ -79,14 +80,14 @@ export const SRV_OPS: IServiceMethodMap = {
   myTeamMembers: {
     method: 'associate/addTeamMembers'
   },
-  
+
   addFranchise: {
     method: 'franchise/addFranchise'
   },
   myFranchiseMembers: {
     method: 'franchise/myFranchiseMembers'
   },
-  
+
   isMobileExist: {
     method: 'associate/isMobileExists'
   },
@@ -102,7 +103,7 @@ export const SRV_OPS: IServiceMethodMap = {
   updateAssociateAddress: {
     method: 'associate/updateAssociatedAddress'
   },
-  partOfProfile:{
+  partOfProfile: {
     method: 'associate/partOfProfile'
 
   },
@@ -121,7 +122,7 @@ export const SRV_OPS: IServiceMethodMap = {
   updateAttachments: {
     method: 'sales/updateAttachments'
   },
-  
+
   getAllListings: {
     method: 'getAllListings'
   },
@@ -140,7 +141,7 @@ export const SRV_OPS: IServiceMethodMap = {
   getMainLeadsOfAssociate: {
     method: 'associate/getMainLeadsOfAssociate'
   },
-  
+
   addListingsFavourite: {
     method: 'associate/addListingsFavourite'
   },
@@ -148,26 +149,26 @@ export const SRV_OPS: IServiceMethodMap = {
   getLeadsForHostels: {
     method: 'associate/getLeadsForHostels'
   },
-  
-  getLeadsForSiteVisitProperties:{
-  method:'associate/getLeadsForSiteVisitProperties'
+
+  getLeadsForSiteVisitProperties: {
+    method: 'associate/getLeadsForSiteVisitProperties'
   },
-  getLeadsForEmiProperties:{
-    method:'associate/getLeadsForEmiProperties'
+  getLeadsForEmiProperties: {
+    method: 'associate/getLeadsForEmiProperties'
   },
-  getLeadsForVideocall:{
-    method:'associate/getVideoCallListings'
+  getLeadsForVideocall: {
+    method: 'associate/getVideoCallListings'
   },
-  getLeadsForProjects:{
-    method:'associate/getLeadsForProjects'
+  getLeadsForProjects: {
+    method: 'associate/getLeadsForProjects'
   },
-  getLeadsForSiteVisitProjects:{
-    method:'associate/getLeadsForSiteVisitProjects'
+  getLeadsForSiteVisitProjects: {
+    method: 'associate/getLeadsForSiteVisitProjects'
   },
-  getLeadsForEmiProjects:{
-    method:'associate/getLeadsForEmiProjects'
+  getLeadsForEmiProjects: {
+    method: 'associate/getLeadsForEmiProjects'
   },
-  
+
   getAllListingsForPg: {
     method: 'pgHostels/getHostelsOfCustomer'
   },
@@ -210,20 +211,20 @@ export const SRV_OPS: IServiceMethodMap = {
   postPublishForAssociate: {
     method: 'associate/postPublishForAssociate'
   },
-  
-  sendMobileOtpForForgotPassword:{
+
+  sendMobileOtpForForgotPassword: {
     method: 'otp/sendMobileOtpForAssociateForgotPassword',
   },
-  sendDelarationMobileOtp:{
+  sendDelarationMobileOtp: {
     method: 'otp/sendDelarationMobileOtp',
   },
-  resendDelarationMobileOtp:{
+  resendDelarationMobileOtp: {
     method: 'otp/resendDelarationMobileOtp',
   },
-  verifyDelarationMobileOtp:{
+  verifyDelarationMobileOtp: {
     method: 'otp/verifyDelarationMobileOtp',
   },
-  
+
   forgotPwdVerifyMobileOtp: {
     method: 'otp/associateForgotPwdVerifyMobileOtp'
   },
@@ -245,16 +246,16 @@ export const SRV_OPS: IServiceMethodMap = {
   queryForSupport: {
     method: 'associate/queryForSupport'
   },
-  getSupport:{
-    method:'associate/getSupport'
+  getSupport: {
+    method: 'associate/getSupport'
   },
-  getAllLogsForAssociate:{
-    method:'associate/getAllLogsForAssociate'
+  getAllLogsForAssociate: {
+    method: 'associate/getAllLogsForAssociate'
   },
-  getSales:{
-    method:'sales/getSales'
+  getSales: {
+    method: 'sales/getSales'
   },
-  
+
   myLeads: {
     method: 'getLeadInfo'
   },
@@ -340,36 +341,36 @@ export const SRV_OPS: IServiceMethodMap = {
   enquiryForFurniture: {
     method: 'enquire/enquiryForFurniture'
   },
-  
-  
+
+
 
   enquiryForHomeAutomation: {
     method: 'enquire/enquiryForHomeAutomation'
   },
   getHomeAutomation: {
-    method:'enquire/getHomeAutomation'
+    method: 'enquire/getHomeAutomation'
   },
   requestForPropertyInsurance: {
     method: 'enquire/enquiryForPropertyInsurance'
   },
   getPropertyInsurance: {
-    method:'enquire/getPropertyInsurance'
+    method: 'enquire/getPropertyInsurance'
   },
-  
+
   prefabHomesAndProperties: {
     method: 'enquire/enquiryForPrefabHomesAndProperties'
   },
   getprefabHomesAndProperties: {
-    method:'enquire/getPrefabHomesAndProperties'
+    method: 'enquire/getPrefabHomesAndProperties'
   },
-  
+
   enquiryForDrones: {
     method: 'enquire/enquiryForDrones'
   },
   getDrones: {
-    method:'enquire/getDrones'
+    method: 'enquire/getDrones'
   },
-  
+
   enquiryForCcTv: {
     method: 'enquire/enquiryForCcTv'
   },
@@ -385,11 +386,11 @@ export const SRV_OPS: IServiceMethodMap = {
   applyForCreditCard: {
     method: 'enquire/enquiryForCreditCard'
   },
-  
-  getCibilScore:{
-    method:'enquire/getCibilRequest'
+
+  getCibilScore: {
+    method: 'enquire/getCibilRequest'
   },
- 
+
   addProjectToAccount: {
     method: 'addProjectToAccount'
   },
@@ -456,54 +457,67 @@ export const SRV_OPS: IServiceMethodMap = {
     method: 'associate/feedbackValue'
   },
   getSolar: {
-    method:'enquire/getSolarEnquire'
+    method: 'enquire/getSolarEnquire'
   },
   getPackers: {
-    method:'enquire/getPackers'
+    method: 'enquire/getPackers'
   },
   getInteriorDesign: {
-    method:'enquire/getInteriorDesign'
+    method: 'enquire/getInteriorDesign'
   },
   getFurniture: {
-    method:'enquire/getFurniture'
+    method: 'enquire/getFurniture'
   },
   getCctv: {
-    method:'enquire/getCctvEnquire'
+    method: 'enquire/getCctvEnquire'
   },
-  getLandSurvey:{
-    method:'enquire/getLandSurvey'
+  getLandSurvey: {
+    method: 'enquire/getLandSurvey'
   },
   getLandFencing: {
-    method:'enquire/getLandFencing'
+    method: 'enquire/getLandFencing'
   },
   getProjectFinance: {
-    method:'enquire/getProjectFinance'
+    method: 'enquire/getProjectFinance'
   },
   getLoanRequest: {
-    method:'enquire/getLoanRequest'
+    method: 'enquire/getLoanRequest'
   },
   getCreditCardRequest: {
-    method:'enquire/getCreditCard'
+    method: 'enquire/getCreditCard'
   },
-  
+
   fetchNearByLocations: {
     method: 'fetchNearByLocations'
   },
   sendAssociateMobileOtp: {
-    method:'otp/sendAssociateMobileOtp'
+    method: 'otp/sendAssociateMobileOtp'
   },
   verifyAssociateMobileOtp: {
-    method:'otp/verifyAssociateMobileOtp'
+    method: 'otp/verifyAssociateMobileOtp'
   },
 
   getAllCommisions: {
-    method:'associate/getAllDeclarations'
+    method: 'associate/getAllDeclarations'
   },
   getAllAssociatesExceptAssociate: {
-    method:'associate/getAllAssociatesExceptAssociate'
-  }
-  
- 
+    method: 'associate/getAllAssociatesExceptAssociate'
+  },
+  activeWithAssociateProfile: {
+    method: 'nexus-plans/activeWithAssociateProfile'
+  },
+ updateProfessionalInfo: {
+  method: 'associate/updateProfessionalInfo'
+},
+getMyBills:{
+  method:'associate/getMyBills'
+},
+ generateInvoice:{
+  method:'associate/generateInvoice'
+ },
+ referralUser:{
+  method:'associate/referralUser'
+ }
 
 }
 
@@ -520,7 +534,7 @@ export class RsbService {
   currentImage = this.imageSource.asObservable();
   private lastLoginKey = 'lastLoginTime';
 
- 
+
 
   private sidebarStatus = new Subject<string>();
 
@@ -529,21 +543,21 @@ export class RsbService {
   // private postPropertyfooterMenu = new Subject<string>();
   // postPropertyfooterMenu$ = this.postPropertyfooterMenu.asObservable();
 
-  private bottomNavOpen=new Subject<string>();
-  bottomNavOpen$=this.bottomNavOpen.asObservable();
+  private bottomNavOpen = new Subject<string>();
+  bottomNavOpen$ = this.bottomNavOpen.asObservable();
 
   // private activeTypeOptions=new Subject<string>();
   // activeTypeOptions$=this.activeTypeOptions.asObservable();
 
 
 
-  
+
   constructor(
     private lookupModel: RsbLookupModel,
     private dataService: DataService,
     private messageService: MessageService
   ) {
-   }
+  }
   //  postProperty(property: any) {
   //   this.socket.emit('postProperty', property);
   // }
@@ -554,11 +568,12 @@ export class RsbService {
   // }
 
 
+
   sendSidebarMessage(message: string) {
     // alert(message)
-    this.sidebarStatus.next(message); 
+    this.sidebarStatus.next(message);
   }
-  setBottomNavOpen(openBottomNav:string){
+  setBottomNavOpen(openBottomNav: string) {
     this.bottomNavOpen.next(openBottomNav);
   }
 
@@ -569,8 +584,8 @@ export class RsbService {
   // postPropertyfooter(message: string) {
   //   this.postPropertyfooterMenu.next(message); 
   // }
- 
-  
+
+
 
   // setassProfilePic(getAssProfilePic:string){
   //   this.assProfilePic.next(getAssProfilePic);
@@ -647,14 +662,14 @@ export class RsbService {
     return this.dataService.callPostAPI(SRV_OPS.myFranchiseMembers, args);
   }
   isMobileExist(customers): Observable<any> {
-    const args={
-      mobile:customers.mobileNumber
+    const args = {
+      mobile: customers.mobileNumber
     }
     return this.dataService.callPostAPI(SRV_OPS.isMobileExist, args);
   }
   addFranchise(customers): Observable<any> {
-    const args={
-      mobile:customers.mobileNumber
+    const args = {
+      mobile: customers.mobileNumber
     }
     return this.dataService.callPostAPI(SRV_OPS.addFranchise, args);
   }
@@ -676,7 +691,7 @@ export class RsbService {
     return this.dataService.callPostAPI(SRV_OPS.getAllCommisions, args);
   }
 
-  getAllAssociatesExceptAssociate(args:any): Observable<any> {
+  getAllAssociatesExceptAssociate(args: any): Observable<any> {
     return this.dataService.callPostAPI(SRV_OPS.getAllAssociatesExceptAssociate, args);
   }
 
@@ -714,17 +729,17 @@ export class RsbService {
     }
     return this.dataService.callPostAPI(SRV_OPS.resendDelarationMobileOtp, args);
   }
-  verifyDelarationMobileOtp(mobile: string,otp:number): Observable<any> {
+  verifyDelarationMobileOtp(mobile: string, otp: number): Observable<any> {
     const args = {
       mobile: mobile,
-      countryCode:"91",
+      countryCode: "91",
       moduleStatus: 3,
-      otp:otp
+      otp: otp
     };
     return this.dataService.callPostAPI(SRV_OPS.verifyDelarationMobileOtp, args);
   }
-  
-  
+
+
 
   resendMobileOtp(mobile: string, countryCode: string): Observable<any> {
     const args = {
@@ -742,20 +757,20 @@ export class RsbService {
     };
     return this.dataService.callPostAPI(SRV_OPS.sendMobileOtpForForgotPassword, args);
   }
-  forgotPwdVerifyMobileOtp(otp: string, pwd: string,confirmPwd:string, dialCode?: number, mobile?: string, twoDigitCode?: string): Observable<any> {
+  forgotPwdVerifyMobileOtp(otp: string, pwd: string, confirmPwd: string, dialCode?: number, mobile?: string, twoDigitCode?: string): Observable<any> {
     const args = {
       otp: otp,
       moduleStatus: 2,
       password: pwd,
-      confirmPwd:confirmPwd,
+      confirmPwd: confirmPwd,
       countryCode: dialCode,
       mobile: mobile,
       twoDigitCountryCode: twoDigitCode,
-      
+
       ip: this.lookupModel.getUuid()
     };
     return this.dataService.callPostAPI(SRV_OPS.forgotPwdVerifyMobileOtp, args);
-    
+
   }
   addPgListingsToAccount(args: any): Observable<any> {
     args.customerId = this.lookupModel.getCustomerId();
@@ -778,16 +793,65 @@ export class RsbService {
 
 
   }
+  activeWithAssociateProfile(): Observable<any> {
+    const args = {
+      associateId: this.lookupModel.getLoggedUser().associateId
+    }
+    return this.dataService.callPostAPI(SRV_OPS.activeWithAssociateProfile, args);
+  }
+  getMyBills(paymentStatus:any):Observable<any>{
+    const args={
+      associatedId:this.lookupModel.getLoggedUser().associateId,
+      paymentStatus:paymentStatus
+    }
+    return this.dataService.callPostAPI(SRV_OPS.getMyBills,args);
+  }
+ generateInvoice(paymentId: string, amount: number): Observable<any> {
+  const args = {
+    associateId: this.lookupModel.getLoggedUser().associateId,
+    paymentId: paymentId,
+    amount: amount
+  };
 
+  return this.dataService.callPostAPI(
+    SRV_OPS.generateInvoice,
+    args,
+    'blob'
+    
+  );
+}
+referralUser():Observable<any>{
+  const args={
+    associateId:this.lookupModel.getLoggedUser().associatedId
+  };
+  return this.dataService.callPostAPI(SRV_OPS.referralUser,args);
 
+}
+
+updateProfessionalInfo(profession: string): Observable<any> {
+
+  const args = {
+    associateId: this.lookupModel.getLoggedUser().associateId,
+    profession: profession
+  };
+
+  console.log('Update profession payload:', args);
+
+  return this.dataService.callPostAPI(
+    SRV_OPS.updateProfessionalInfo,
+    args
+  );
+}
   updatePlan(args: any): Observable<any> {
     args.associateId = this.lookupModel.getLoggedUser().associateId;
     return this.dataService.callPostAPI(SRV_OPS.updatePlan, args);
   }
-  feedbackValue(val:any): Observable<any> {
-    const args={
-      associateId:this.lookupModel.getLoggedUser().associateId,
-      feedbackVal:val
+
+
+  feedbackValue(val: any): Observable<any> {
+    const args = {
+      associateId: this.lookupModel.getLoggedUser().associateId,
+      feedbackVal: val
 
     }
     return this.dataService.callPostAPI(SRV_OPS.feedbackValue, args);
@@ -812,7 +876,7 @@ export class RsbService {
     };
     return this.dataService.callPostAPI(SRV_OPS.verifyAssociateMobileOtp, args).pipe(tap((rsp) => {
       if (rsp.statusCode === 0) {
-        localStorage.setItem("associateId",rsp.contents[0].associateId)
+        localStorage.setItem("associateId", rsp.contents[0].associateId)
         this.lookupModel.setLoggedUser(rsp.contents[0]);
         this.lookupModel.setToken(rsp.customerToken);
         this.messageService.sendMessage(new Message(BUS_EVENTS.LOGIN, true));
@@ -861,14 +925,14 @@ export class RsbService {
       }
     }));
   }
-  addListingsFavourite(customerId: any, listingId: string, date?: string,emi?:boolean): Observable<any> {
+  addListingsFavourite(customerId: any, listingId: string, date?: string, emi?: boolean): Observable<any> {
     // alert("getting Api")
     const args = {
       associateId: this.lookupModel.getLoggedUser().associateId,
       customerId: customerId,
       listingId: listingId,
       date: date,
-      emi:emi,
+      emi: emi,
       ip: this.lookupModel.getUuid()
     };
     return this.dataService.callPostAPI(SRV_OPS.addListingsFavourite, args).pipe(tap((rsp) => {
@@ -878,14 +942,14 @@ export class RsbService {
       }
     }));
   }
-  addInitiateVideoCall(customerId: any, listingId: string, date?: string,emi?:boolean): Observable<any> {
+  addInitiateVideoCall(customerId: any, listingId: string, date?: string, emi?: boolean): Observable<any> {
     // alert("getting Api")
     const args = {
       associateId: this.lookupModel.getLoggedUser().associateId,
       customerId: customerId,
       listingId: listingId,
       date: date,
-      emi:emi,
+      emi: emi,
       ip: this.lookupModel.getUuid()
     };
     return this.dataService.callPostAPI(SRV_OPS.addInitiateVideoCall, args).pipe(tap((rsp) => {
@@ -895,13 +959,13 @@ export class RsbService {
       }
     }));
   }
-  addProjectsFavourite(customerId: any, projectId: string, date?: string,emi?:Boolean): Observable<any> {
+  addProjectsFavourite(customerId: any, projectId: string, date?: string, emi?: Boolean): Observable<any> {
     const args = {
       associateId: this.lookupModel.getLoggedUser().associateId,
       customerId: customerId,
       projectId: projectId,
       date: date,
-      emi:emi,
+      emi: emi,
       ip: this.lookupModel.getUuid()
     };
     return this.dataService.callPostAPI(SRV_OPS.addProjectsFavourite, args).pipe(tap((rsp) => {
@@ -1027,7 +1091,7 @@ export class RsbService {
     return this.dataService.callPostAPI(SRV_OPS.associateCustomerLogin, args).pipe(tap((rsp) => {
 
       if (rsp.statusCode === 0 && rsp.contents) {
-        localStorage.setItem("associateId",rsp.contents[0].associateId)
+        localStorage.setItem("associateId", rsp.contents[0].associateId)
         this.lookupModel.setLoggedUser(rsp.contents[0]);
         this.lookupModel.setToken(rsp.customerToken);
         this.messageService.sendMessage(new Message(BUS_EVENTS.LOGIN, true));
@@ -1044,10 +1108,10 @@ export class RsbService {
     return this.dataService.callPostAPI(SRV_OPS.updateAssociatePersonalDetails, args);
   }
   updateAssociateAddress(args: any): Observable<any> {
-     args.associateId = this.lookupModel.getLoggedUser().associateId;
+    args.associateId = this.lookupModel.getLoggedUser().associateId;
     return this.dataService.callPostAPI(SRV_OPS.updateAssociateAddress, args);
   }
-  partOfProfile(args:any): Observable<any>{
+  partOfProfile(args: any): Observable<any> {
     args.associateId = this.lookupModel.getLoggedUser().associateId;
     return this.dataService.callPostAPI(SRV_OPS.partOfProfile, args);
   }
@@ -1065,10 +1129,10 @@ export class RsbService {
   }
   updateAttachments(args: any): Observable<any> {
     args.customerId = this.lookupModel.getLoggedUser().associateId;
-    args.salesId= this.lookupModel.getLoggedUser().getSaleId;
+    args.salesId = this.lookupModel.getLoggedUser().getSaleId;
     return this.dataService.callPostAPI(SRV_OPS.updateAttachments, args);
   }
-  
+
 
 
   getUserListings(mainModule: any): Observable<any> {
@@ -1117,8 +1181,8 @@ export class RsbService {
   }
   moreNexusNetworkData(arg): Observable<any> {
     const args = {
-           skip:arg.skip,
-           limit:arg.limit
+      skip: arg.skip,
+      limit: arg.limit
     }
 
     return this.dataService.callPostAPI(SRV_OPS.moreNexusNetworkData, args);
@@ -1263,7 +1327,7 @@ export class RsbService {
     return this.dataService.callPostAPI(SRV_OPS.getActiveModulesForPostProperty, args);
   }
 
-  getActiveCategories(moduleId:String): Observable<any> {
+  getActiveCategories(moduleId: String): Observable<any> {
     const args = {
       status: 1,
       moduleId: [moduleId]
@@ -1328,7 +1392,7 @@ export class RsbService {
       associateId: this.lookupModel.getLoggedUser().associateId
     };
     return this.dataService.callPostAPI(SRV_OPS.getLeadsForProjects, args);
-  }  
+  }
   getLeadsForHostels(): Observable<any> {
     const args = {
       associateId: this.lookupModel.getLoggedUser().associateId
@@ -1365,9 +1429,9 @@ export class RsbService {
     };
     return this.dataService.callPostAPI(SRV_OPS.getLeadsForEmiProjects, args);
   }
-  
-  
-  
+
+
+
 
 
   getAllPropertiesForCategories(categoryId: string, subCatId: string, moduleId: string): Observable<any> {
@@ -1447,8 +1511,8 @@ export class RsbService {
     args.customerId = this.lookupModel.getLoggedUser().associateId;
     return this.dataService.callPostAPI(SRV_OPS.enquiryForFurniture, args);
   }
-  
-  
+
+
   // 123
   enquiryForHomeAutomation(args: any): Observable<any> {
     args.customerId = this.lookupModel.getLoggedUser().associateId;
@@ -1466,7 +1530,7 @@ export class RsbService {
     args.customerId = this.lookupModel.getLoggedUser().associateId;
     return this.dataService.callPostAPI(SRV_OPS.enquiryForDrones, args);
   }
-  
+
   enquiryForCcTv(args: any): Observable<any> {
     args.customerId = this.lookupModel.getLoggedUser().associateId;
     return this.dataService.callPostAPI(SRV_OPS.enquiryForCcTv, args);
@@ -1481,112 +1545,112 @@ export class RsbService {
   }
   applyForLoan(args: any): Observable<any> {
     args.customerId = this.lookupModel.getLoggedUser().associateId;
-    return this.dataService.callPostAPI(SRV_OPS. applyForLoan, args);
+    return this.dataService.callPostAPI(SRV_OPS.applyForLoan, args);
   }
   applyForCreditCard(args: any): Observable<any> {
     args.customerId = this.lookupModel.getLoggedUser().associateId;
-    return this.dataService.callPostAPI(SRV_OPS. applyForCreditCard, args);
+    return this.dataService.callPostAPI(SRV_OPS.applyForCreditCard, args);
   }
- 
+
   getCibilRequest(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getCibilScore, args);
   }
   getSupport(): Observable<any> {
     const args = {
-      associateId:this.lookupModel.getLoggedUser().associateId
+      associateId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getSupport, args);
   }
   getAllLogsForAssociate(): Observable<any> {
     const args = {
-      associateId:this.lookupModel.getLoggedUser().associateId
+      associateId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getAllLogsForAssociate, args);
   }
   getSales(): Observable<any> {
     const args = {
-      associateId:this.lookupModel.getLoggedUser().associateId
+      associateId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getSales, args);
   }
-  
-  
+
+
 
   getSolar(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getSolar, args);
   }
   getPackers(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getPackers, args);
   }
   getFurniture(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getFurniture, args);
   }
-  
+
   getInteriorDesign(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getInteriorDesign, args);
   }
-  
-  
-   
+
+
+
   getHomeAutomation(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getHomeAutomation, args);
   }
   getPropertyInsurance(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getPropertyInsurance, args);
   }
   getprefabHomesAndProperties(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getprefabHomesAndProperties, args);
   }
   getDrones(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getDrones, args);
   }
-  
+
 
 
   getCctv(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getCctv, args);
   }
 
   getLandSurvey(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getLandSurvey, args);
   }
   getProjectFinance(): Observable<any> {
     // alert("getting getprojectfinance"+this.getProjectFinance)
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getProjectFinance, args);
 
@@ -1595,19 +1659,19 @@ export class RsbService {
 
   getLandFencing(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getLandFencing, args);
   }
   getLoanRequest(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getLoanRequest, args);
   }
   getCreditCardRequest(): Observable<any> {
     const args = {
-      customerId:this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     }
     return this.dataService.callPostAPI(SRV_OPS.getCreditCardRequest, args);
   }
@@ -1617,7 +1681,7 @@ export class RsbService {
     const args = {
       status: 1,
       listingId: this.lookupModel.getVendorProperty().listingId,
-      customerId : this.lookupModel.getLoggedUser().associateId
+      customerId: this.lookupModel.getLoggedUser().associateId
     };
     return this.dataService.callPostAPI(SRV_OPS.publishPlan, args);
   }
@@ -1626,9 +1690,9 @@ export class RsbService {
     const args = {
       status: 1,
       listingId: this.lookupModel.getVendorProperty().listingId,
-      customerId : this.lookupModel.getLoggedUser().associateId,
-      allowMarketing:arg.allowMarketing,
-      commissionPercentage:arg.commissionPercentage? arg.commissionPercentage:''
+      customerId: this.lookupModel.getLoggedUser().associateId,
+      allowMarketing: arg.allowMarketing,
+      commissionPercentage: arg.commissionPercentage ? arg.commissionPercentage : ''
 
     };
     return this.dataService.callPostAPI(SRV_OPS.postPublishForAssociate, args);
@@ -1640,15 +1704,15 @@ export class RsbService {
     const args = {
       status: 1,
       listingId: this.lookupModel.getVendorProperty().hostelId,
-      customerId : this.lookupModel.getLoggedUser().associateId,
-      allowMarketing:arg.allowMarketing,
-      commissionPercentage:arg.commissionPercentage? arg.commissionPercentage:''
+      customerId: this.lookupModel.getLoggedUser().associateId,
+      allowMarketing: arg.allowMarketing,
+      commissionPercentage: arg.commissionPercentage ? arg.commissionPercentage : ''
 
     };
     return this.dataService.callPostAPI(SRV_OPS.postPublishForAssociate, args);
   }
- 
-  addProjectFinance(prjFinanceArgs:any): Observable<any> {
+
+  addProjectFinance(prjFinanceArgs: any): Observable<any> {
     const args = {
       ...prjFinanceArgs
     };
@@ -1662,9 +1726,9 @@ export class RsbService {
     }));
   }
   queryForSupport(comment: string): Observable<any> {
-    const args={
-      associateId:this.lookupModel.getLoggedUser().associateId,
-      comment:comment
+    const args = {
+      associateId: this.lookupModel.getLoggedUser().associateId,
+      comment: comment
     }
     return this.dataService.callPostAPI(SRV_OPS.queryForSupport, args);
   }

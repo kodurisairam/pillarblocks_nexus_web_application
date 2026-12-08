@@ -1,0 +1,76 @@
+<div class="row">
+  <div class="col-xl-12 col-lg-12">
+
+    <div class="all-leads mt-5">
+
+      <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h3 class="d-inline-block mr-3 mb-0">
+              Successful Payments
+            </h3>
+
+          </div>
+
+          <div class="table-responsive">
+
+            <table class="table table-hover table-responsive agent-table">
+
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Amount</th>
+                  <th>Payment ID</th>
+                  <th>Created At</th>
+                  <th>Download Invoice</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr *ngFor="let payment of successfulPayments; let i = index">
+
+                  <td>{{ i + 1 }}</td>
+
+                  <td>
+                    ₹{{ payment.amount || '000'  }}
+                  </td>
+
+                  <td>
+                    {{ payment.razorPayOrderId }}
+                  </td>
+
+                  <td>
+                    {{ payment.createdAt }}
+                  </td>
+                  <td><button
+  type="button"
+  (click)="getInvoice(payment.paymentId, payment.amount)">
+  Download
+</button></td>
+
+                </tr>
+
+                <tr *ngIf="successfulPayments.length === 0">
+                  <td colspan="4" class="text-center">
+                    No successful payments found.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -27,43 +27,76 @@
             </ng-container>
         
     </ng-container> -->
-    <ng-container *ngFor="let menu of menuOptions">
-        <li class="nav-item" [ngClass]="{'active': menu.active}">
-          <a class="nav-link" (click)="openMenuItem(menu)">
-            <img class="icon icon-small" [src]="menu.sideMenuicon" alt="">&nbsp;
-            <span 
-            [ngStyle]="{'color': menu.label === 'Nexus Ad-On' && menu.active ? 'white' : 'white'}"
-            *ngIf="menu.label === 'Nexus Ad-On'; else otherMenu"
-            (click)="collapse()">
-            {{ menu.label.split(' ')[0] }} <span class="addon">{{ menu.label.split(' ')[1] }}</span>
-          </span>
-          
-          <ng-template #otherMenu>
-            <span 
-              [ngClass]="{'hover-black': true}" 
-              [ngStyle]="{'color': menu.active ? 'black' : 'white'}"  (click)="closeCollapse()">
-              {{menu.label}}
-            </span>
-          </ng-template>
-          
-            <span *ngIf="menu.label === 'Nexus Ad-On'">
-              <i [ngClass]="{'icon-chevron-down': !isNexusAddonOpen, 'icon-chevron-up': isNexusAddonOpen}" (click)="collapse()"></i>
-            </span>
-          </a>
-      
-          <ul *ngIf="subMenuLabelColl">
-           
-            <li *ngFor="let submenu of menu.submenuList" class="nav-item" [ngClass]="{'active': submenu.active}"  id="submenuItems">
-              <a class="nav-link" style="background-color: #007bff;color: #ffffffcc;"  (click)="openSubmenuItem(menu, submenu)">
-                <img style="width: 25px; height: auto;" [src]="submenu.sideSubMenuicon" alt="">&nbsp;
-                {{submenu.label}}
-              </a>
-            </li>
-       
-          </ul>
-      
-        </li>
-      </ng-container>
+ <ng-container *ngFor="let menu of menuOptions">
+
+  <li class="nav-item" [ngClass]="{'active': menu.active}">
+
+    <!-- Main menu -->
+    <a class="nav-link"
+       (click)="openMenuItem(menu)">
+
+      <img
+        class="icon icon-small"
+        [src]="menu.sideMenuicon"
+        alt=""
+      >
+
+      &nbsp;
+
+      <span>
+        {{ menu.label }}
+      </span>
+
+      <!-- Arrow only for menus having submenu -->
+      <span *ngIf="menu.submenuList?.length">
+        <i
+          [ngClass]="{
+            'icon-chevron-down': !menu.active,
+            'icon-chevron-up': menu.active
+          }">
+        </i>
+      </span>
+
+    </a>
+
+
+    <!-- Submenu -->
+    <ul
+      *ngIf="menu.submenuList?.length && menu.active"
+      class="submenu"
+    >
+
+      <li
+        *ngFor="let submenu of menu.submenuList"
+        class="nav-item"
+        [ngClass]="{'active': submenu.active}"
+      >
+
+        <a
+          class="nav-link"
+          style="background-color: #007bff; color: #ffffffcc;"
+          (click)="openSubmenuItem(menu, submenu); $event.stopPropagation()"
+        >
+
+          <img
+            style="width: 25px; height: auto;"
+            [src]="submenu.sideSubMenuicon"
+            alt=""
+          >
+
+          &nbsp;
+
+          {{ submenu.label }}
+
+        </a>
+
+      </li>
+
+    </ul>
+
+  </li>
+
+</ng-container>
       
 
 

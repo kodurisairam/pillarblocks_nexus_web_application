@@ -1,109 +1,1960 @@
+/* ==========================================================================
+   1. CUSTOM FORM UTILITIES (SELECTS & RADIOS)
+   ========================================================================== */
 .custom-select-wrapper {
+  position: relative;
+}
+
+.custom-select-icon {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 30px;
+}
+
+.custom-select-wrapper::after {
+  content: '\25BC';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.radio-group label {
+  display: inline-block;
+  margin-right: 20px;
+  padding: 5px 0;
+}
+
+/* ==========================================================================
+   2. THIRD-PARTY ALERTS & POPUPS (SWEETALERT / SWAL)
+   ========================================================================== */
+.small-text {
+  font-size: 14px;
+}
+
+.custom-swal {
+  font-family: Arial, sans-serif;
+}
+
+/* ==========================================================================
+   3. BANK ADVERTISING MEDIA PROMO RUNNERS
+   ========================================================================== */
+.slider-container {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider-container button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+.my-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   4. FIXED LAYOUT: EARN COMMISSION CONTAINER & REFER BUTTON
+   ========================================================================== */
+.earn-commission-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.earn-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.earn-header-line .section-title {
+  font-size: 1.45rem;
+  color: #1a202c;
+  margin: 0;
+}
+
+/* Refer Button Core Shell */
+.refer-pill-button {
+  display: flex;
+  align-items: center;
+  background-color: #231912;
+  border: none;
+  border-radius: 40px;
+  padding: 6px 16px 6px 6px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  position: relative !important;
+  overflow: visible !important;
+  /* Critical: Allows ripple waves to expand outward */
+  z-index: 5;
+}
+
+.refer-pill-button:hover {
+  opacity: 0.9;
+}
+
+.currency-badge {
+  background-color: #f36c07;
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-right: 12px;
+}
+
+.button-label {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   5. REFERRAL WAVE PULSING ANIMATIONS
+   ========================================================================== */
+.ripple-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 40px;
+  pointer-events: none;
+  z-index: -1;
+  box-shadow: 0 0 0 0px rgba(243, 108, 7, 0.6);
+}
+
+.wave-1 {
+  animation: outwardRipplePulse 2.4s infinite cubic-bezier(0.25, 0, 0, 1);
+}
+
+.wave-2 {
+  animation: outwardRipplePulse 2.4s infinite cubic-bezier(0.25, 0, 0, 1);
+  animation-delay: 1.2s;
+}
+
+@keyframes outwardRipplePulse {
+  0% {
+    box-shadow: 0 0 0 0px rgba(243, 108, 7, 0.7);
+    opacity: 1;
+  }
+
+  100% {
+    box-shadow: 0 0 0 20px rgba(243, 108, 7, 0);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   6. LAST 24 HOURS COMPACT METRIC CARDS
+   ========================================================================== */
+.metric-24h-card {
+  background-color: #ffffff;
+  border: 1px solid #f0f2f5;
+  border-radius: 20px;
+  padding: 16px 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100px;
+}
+
+.card-top-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.metric-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: block;
+}
+
+.metric-value {
+  font-size: 1.6rem;
+  color: #1a202c;
+  margin-top: 2px;
+}
+
+.icon-circle-window {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.circle-rent {
+  background-color: #eef9f5;
+  color: #2bb384;
+}
+
+.circle-sale {
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+
+.card-bottom-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.status-label {
+  font-size: 0.8rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+/* Live Status Pulsing Wave Points */
+.live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-rent {
+  background-color: #2bb384;
+}
+
+.dot-sale {
+  background-color: #4f46e5;
+}
+
+.ping-ring {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: liveStatusPing 2s infinite ease-out;
+}
+
+.dot-rent .ping-ring {
+  border: 2px solid #2bb384;
+}
+
+.dot-sale .ping-ring {
+  border: 2px solid #4f46e5;
+}
+
+@keyframes liveStatusPing {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+
+/* ==========================================================================
+   7. 4 COMPACT SIDE-BY-SIDE COMMISSION STATIC CARDS (ENLARGED & HOVER BRIGHT)
+   ========================================================================== */
+.compact-commission-item {
+  background-color: #fcfdfe !important;
+  /* Brighter neutral canvas base background */
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  padding: 16px 20px !important;
+  /* Increased cell padding parameters for larger default sizing */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02) !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 75px !important;
+  /* Slightly larger vertical structural height floor */
+  cursor: pointer;
+
+  /* Smooth hardware-accelerated transitions for seamless enlargement scales */
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease !important;
+  will-change: transform, box-shadow;
+}
+
+.item-inner-content {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px !important;
+  /* Extra spacing padding between elements */
+  width: 100% !important;
+}
+
+.small-circle-box {
+  width: 46px !important;
+  /* Slightly enlarged circle dimension profiles */
+  height: 46px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.3s ease !important;
+}
+
+/* Badge Layout Custom Variations */
+.circle-buy {
+  background-color: #fef3c7 !important;
+}
+
+.circle-rent {
+  background-color: #d1fae5 !important;
+}
+
+.circle-plot {
+  background-color: #e0f2fe !important;
+}
+
+.circle-commercial {
+  background-color: #fce7f3 !important;
+}
+
+.item-text-details {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.item-label {
+  font-size: 0.82rem !important;
+  /* Highly readable labels */
+  font-weight: 600 !important;
+}
+
+.item-status {
+  font-size: 0.98rem !important;
+  color: #1a202c !important;
+}
+
+/* ==========================================================================
+   INTERACTIVE HOVER HIGHLIGHT EFFECT: ENLARGE AND BRIGHTEN
+   ========================================================================== */
+.compact-commission-item:hover {
+  transform: scale(1.08) translateY(-4px) !important;
+  /* Scales card size outwards by 8% */
+  background-color: #ffffff !important;
+  /* Shifts to absolute crisp white */
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+  /* Casts a wider profile shadow */
+}
+
+/* Card categorical border accents glow dynamically on focus */
+.compact-commission-item:hover .small-circle-box {
+  transform: scale(1.05);
+  /* Extra internal element expansion bounce */
+}
+
+.compact-commission-item:hover.border-buy {
+  border-color: #d97706 !important;
+}
+
+.compact-commission-item:hover.border-rent {
+  border-color: #059669 !important;
+}
+
+.compact-commission-item:hover.border-plot {
+  border-color: #0284c7 !important;
+}
+
+.compact-commission-item:hover.border-commercial {
+  border-color: #db2777 !important;
+}
+
+/* ==========================================================================
+   8. COMPACT MAIN ANALYTIC BLOCKS (REDUCED SIZE + MORE CURVED)
+   ========================================================================== */
+.compact-analytic-card {
+  padding: 18px 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  color: #ffffff;
+  min-height: 105px;
+}
+
+.curved-edges-lg {
+  border-radius: 20px !important;
+}
+
+.analytic-card-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.analytic-icon-box {
+  font-size: 2rem;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analytic-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-label-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  opacity: 0.9;
+}
+
+.card-amount-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 2px 0;
+}
+
+.card-subtext-trend {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Color Brand Asset Gradient Backgrounds */
+.bg-purple-gradient {
+  background: linear-gradient(135deg, #7928ca, #4a0e4e);
+}
+
+.bg-teal-gradient {
+  background: linear-gradient(135deg, #02aab0, #00cdac);
+}
+
+.bg-orange-gradient {
+  background: linear-gradient(135deg, #ff4e50, #f9d423);
+}
+
+/* ==========================================================================
+   9. MY COMMISSION OVERLAPPING 3D-STACKED DECK LAYOUT
+   ========================================================================== */
+.my-commission-stack-section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.commission-deck-container {
+  position: relative;
+  height: 160px;
+  width: 100%;
+}
+
+.commission-deck-card {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 96px;
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  color: #ffffff;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+}
+
+.active-card-layer {
+  background: linear-gradient(135deg, #ff7e15, #f36c07);
+  top: 48px;
+  z-index: 3;
+  box-shadow: 0 10px 25px rgba(243, 108, 7, 0.25);
+}
+
+.card-layer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.left-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-indicator-pill {
+  background-color: rgba(255, 255, 255, 0.25);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.commission-value-display {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.middle-card-layer {
+  background: linear-gradient(135deg, #0dcaf0, #0aa2c0);
+  top: 24px;
+  z-index: 2;
+  transform: scale(0.975);
+  box-shadow: 0 6px 15px rgba(13, 202, 240, 0.15);
+}
+
+.bottom-card-layer {
+  background: linear-gradient(135deg, #6610f2, #520dc2);
+  top: 0px;
+  z-index: 1;
+  transform: scale(0.95);
+  box-shadow: 0 4px 12px rgba(102, 16, 242, 0.1);
+}
+
+.card-layer-inline-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.layer-title-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.layer-value-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.trend-arrow-flat {
+  color: #94a3b8 !important;
+  /* Soft gray neutral indicator color block */
+  margin-right: 4px !important;
+}
+
+.font-weight-black {
+  font-weight: 900 !important;
+}
+
+/* =========================================
+   ANDROID STYLE MOBILE BOTTOM NAVIGATION
+   ========================================= */
+
+@media screen and (max-width: 1024px) {
+
+  .android-bottom-nav {
+    position: fixed;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 28px);
+    max-width: 600px;
+    min-height: 100px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr 1fr 1fr;
+    align-items: center;
+
+    padding: 10px 6px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 32px;
+
+    box-shadow: 0 8px 22px rgba(26, 47, 68, 0.22);
+
+    z-index: 1000;
+  }
+
+  .android-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+    min-width: 0;
+
+    border: none;
+    background: transparent;
+    padding: 4px 0;
+
+    font-size: 11px;
+    font-weight: 500;
+    color: #145080;
+
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .android-nav-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #f6f7fa;
+  }
+
+  .android-nav-icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+
+  /* Elevated center button */
+
+  .android-property-btn {
+    width: 78px;
+    height: 78px;
+
+    justify-self: center;
+    transform: translateY(-14px);
+
+    background: #ffffff;
+    border: 1px solid #d2dce5;
+    border-radius: 50%;
+
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.18);
+
+    color: #ed8200;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .android-property-btn .android-nav-icon {
+    width: 36px;
+    height: 36px;
+    background: #eaf1fa;
+  }
+
+  /* Refer friend icon */
+
+  .android-refer-btn .android-nav-icon {
+    background: #fff5dc;
+    border: 1px solid #efca76;
+    color: #b87508;
+  }
+
+  .android-refer-btn i {
+    font-size: 26px;
+  }
+
+  /* Prevent content hiding behind navigation */
+
+  .mb-bg-body {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  }
+
+}
+
+
+
+/* Android Style Recent Listings */
+
+@media screen and (max-width: 1024px) {
+
+  .android-recent-listings {
+    padding: 32px 18px 24px;
+    background: #f4f5fb;
+  }
+
+  .recent-listings-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .recent-title {
     position: relative;
+    font-size: 19px;
+    font-weight: 500;
+    color: #111;
   }
-  
-  .custom-select-icon {
-    appearance: none;  /* Removes default arrow in most browsers */
-    -webkit-appearance: none;  /* Chrome and Safari */
-    -moz-appearance: none;  /* Firefox */
-    padding-right: 30px;  /* Add space for the icon */
-  }
-  
-  .custom-select-wrapper::after {
-    content: '\25BC'; /* Unicode for down arrow */
+
+  .recent-new-badge {
     position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none; /* Make sure the icon doesn’t interfere with interaction */
-    color: #333;  /* Change arrow color */
+    top: -15px;
+    right: -22px;
+    background: #00b99c;
+    color: #fff;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+
+  .recent-see-all {
+    border: none;
+    background: transparent;
+    color: #006ba6;
     font-size: 16px;
-  }
-  .radio-group label {
-    display: inline-block;  /* Keeps items in a row */
-    margin-right: 20px;     /* Adds space between each radio button and its label */
-    padding: 5px 0;         /* Optional padding for top and bottom */
-  }
-  /* for swal alert */
-  .small-text {
-    font-size: 14px;
-
-  }
-  
-  .custom-swal {
-    font-family: Arial, sans-serif; /* Optional customization */
+    cursor: pointer;
+    padding: 0;
   }
 
+  .recent-listings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
 
-
-
-
-
-
-
-
-  .slider-container {
+  .recent-property-card {
     position: relative;
-    width: 300px;
-    height: 200px;
-    margin: auto;
+    aspect-ratio: 0.89;
+    border-radius: 20px;
     overflow: hidden;
+    background: #d2e3ed;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
   }
-  
-  .slider img {
+
+  .recent-property-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
-  
-  button {
+
+  .recent-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #52758c;
+    font-size: 65px;
+  }
+
+  .recent-property-label {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 13px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .recent-slider-dots {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  .recent-slider-dots span {
+    flex-shrink: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .recent-slider-dots span.active {
+    width: 12px;
+    background: #fff;
+  }
+
+}
+
+
+@media screen and (max-width: 1024px) {
+
+  .mobile-membership-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #0c3047;
     color: white;
+    padding: 14px 10px;
+    min-height: 58px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-membership-banner i {
+    font-size: 22px;
+    color: #c4dff4;
+  }
+
+  .membership-banner-text {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .membership-buy-btn {
     border: none;
-    padding: 10px;
+    background: transparent;
+    color: #c4dff4;
+    font-size: 13px;
+    padding: 5px;
     cursor: pointer;
   }
-  
-  .prev {
-    left: 10px;
+
+}
+
+/* Android Style Referral Banner */
+
+@media screen and (max-width: 1024px) {
+
+  .android-referral-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 16px 20px;
+    padding: 16px 12px;
+    background: #fff4dc;
+    border: 1px solid #f2dca7;
+    border-radius: 18px;
+    box-sizing: border-box;
   }
-  
-  .next {
-    right: 10px;
+
+  .android-referral-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffe5a6;
+    color: #b87508;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
   }
-  
-  /* .my-slider img {
-    width: 100%;
-    height: auto;
+
+  .android-referral-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .android-referral-content h5 {
+    font-size: 14px;
+    color: #583b20;
+    margin: 0 0 4px;
+  }
+
+  .android-referral-content h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #9a5b0b;
+    margin: 0 0 4px;
+  }
+
+  .android-referral-content p {
+    font-size: 12px;
+    color: #806647;
+    margin: 0;
+  }
+
+  .android-referral-button {
+    border: none;
+    border-radius: 10px;
+    background: #9a5b0b;
+    color: white;
+    padding: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+}
+
+@media screen and (max-width: 1024px) {
+
+  .android-referral-banner {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 24px 16px 20px;
+    padding: 16px;
+    background: #eaf5ff;
+    border: 1px solid #cbdfea;
+    border-radius: 18px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  }
+
+  .android-referral-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #006da5;
+    color: #ffffff;
+    border-radius: 13px;
+    font-size: 24px;
+  }
+
+  .android-referral-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .android-referral-content h5 {
+    color: #0c3048;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 22px 8px 0;
+  }
+
+  .android-referral-content p {
+    color: #526779;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+  }
+
+  .android-referral-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .android-referral-later {
+    background: transparent;
+    border: none;
+    color: #526779;
+    font-size: 13px;
+  }
+
+  .android-referral-button {
+    background: #006da5;
+    color: #ffffff;
+    border: none;
     border-radius: 8px;
-    object-fit: cover;
+    padding: 9px 12px;
+    font-size: 13px;
+    cursor: pointer;
   }
-  
-  @media (max-width: 768px) {
-    .my-slider img {
-      border-radius: 5px;
-    }
+
+  .android-referral-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: #526779;
+    font-size: 23px;
+    cursor: pointer;
   }
-  
-  @media (max-width: 480px) {
-    .my-slider img {
-      border-radius: 3px;
-    }
-  } */
-  .my-slider img {
+
+}
+
+@media screen and (max-width: 1024px) {
+
+  .android-referral-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 6px 0 12px;
+  }
+
+  .android-referral-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: #c7dbe8;
+    cursor: pointer;
+    transition: width 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .android-referral-dot.active {
+    width: 19px;
+    background: #006da5;
+  }
+
+  .android-referral-content p {
+    min-height: 60px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+}
+
+/* ===================================
+   MOBILE EARN COMMISSION CAROUSEL
+=================================== */
+
+@media screen and (max-width: 1024px) {
+
+  .mobile-earn-commission {
+    background: #ffffff;
+    border-radius: 22px;
+    margin: 16px 16px 24px;
+    padding: 18px 16px;
+    box-sizing: border-box;
+  }
+
+  .mobile-commission-heading {
+    font-size: 20px;
+    font-weight: 500;
+    color: #111111;
+    margin: 0 0 22px;
+  }
+
+  .mobile-commission-card {
+    position: relative;
+    background: #edfaf4;
+    border: 1px solid #cde8db;
+    border-radius: 17px;
+    padding: 20px 14px 10px;
+    box-sizing: border-box;
+  }
+
+  .mobile-commission-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+  }
+
+  .mobile-commission-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-commission-icon-inner {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #263b4a;
+    background: #eaf0f8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-commission-icon-inner i {
+    font-size: 22px;
+    color: #263b4a;
+  }
+
+  .mobile-commission-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mobile-commission-content h5 {
+    color: #526779;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0 0 4px;
+  }
+
+  .mobile-commission-content h4 {
+    color: #007453;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 4px;
+  }
+
+  .mobile-commission-content p {
+    font-size: 11px;
+    color: #526779;
+    margin: 0;
+  }
+
+  .mobile-commission-dots {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .mobile-commission-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: #9bbfae;
+    cursor: pointer;
+
+    transition: width 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .mobile-commission-dot.active {
+    width: 19px;
+    background: #008352;
+  }
+
+}
+
+/* ==================================
+   ANDROID STYLE NEXUS ELITE
+================================== */
+
+@media screen and (max-width: 1024px) {
+
+  .android-nexus-elite {
+    background: #ffffff;
+    border-radius: 20px;
+    margin: 28px 18px;
+    padding: 18px 16px;
+    box-sizing: border-box;
+  }
+
+  .android-section-heading {
+    color: #111111;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0 0 4px;
+    text-transform: none;
+  }
+
+  .android-elite-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .android-elite-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
     width: 100%;
-    height: auto;
-    border-radius: 8px;
+    min-height: 86px;
+    padding: 12px 6px;
+
+    background: #fbd5d5;
+    border: none;
+    border-radius: 12px;
+
+    color: #111111;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  .android-elite-item img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+  }
+
+}
+
+/* ==================================
+   ANDROID STYLE NEXUS PRIME
+================================== */
+
+@media screen and (max-width: 1024px) {
+
+  .android-nexus-prime {
+    background: #ffffff;
+    border-radius: 20px;
+    margin: 28px 18px;
+    padding: 18px 16px 10px;
+    box-sizing: border-box;
+  }
+
+  /* Heading and collapse arrow */
+
+  .android-prime-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 0;
+    margin: 0 0 16px;
+
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .android-prime-header h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 400;
+    color: #111111;
+  }
+
+  .android-prime-header i {
+    font-size: 28px;
+    color: #111111;
+    line-height: 1;
+  }
+
+  /* Three-column service grid */
+
+  .android-prime-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 12px;
+  }
+
+  /* Individual service card */
+
+  .android-prime-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100px;
+    aspect-ratio: 1 / 1;
+
+    padding: 10px 4px;
+    gap: 5px;
+
+    background: #cce6ed;
+    border: none;
+    border-radius: 12px;
+
+    color: #111111;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+
+  /* Service images */
+
+  .android-prime-item img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .android-prime-item span {
+    display: block;
+    width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Muted Pest Control appearance */
+
+  .android-prime-item.prime-muted {
+    background: #e5f1f6;
+    color: #829097;
+  }
+
+  .android-prime-item.prime-muted img {
+    opacity: 0.45;
+  }
+
+  /* Show More / Show Less */
+
+  .android-prime-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  .android-prime-toggle {
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+
+    color: #008dc4;
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+  }
+
+}
+
+/* Smaller mobile screens */
+
+@media screen and (max-width: 360px) {
+
+  .android-prime-grid {
+    column-gap: 9px;
+    row-gap: 10px;
+  }
+
+  .android-prime-item {
+    font-size: 12px;
+    min-height: 90px;
+  }
+
+  .android-prime-item img {
+    width: 40px;
+    height: 40px;
+  }
+
+}
+
+/* =====================================
+   ANDROID RECENTLY ADDED PROPERTIES
+===================================== */
+
+@media screen and (max-width: 1024px) {
+
+  /* Outer white container */
+
+  .android-recent-properties {
+    background: #ffffff;
+    border-radius: 20px;
+    margin: 28px 18px;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  /* Orange heading */
+
+  .android-recent-properties-heading {
+    display: inline-block;
+    background: #fcf1dc;
+    color: #ed7900;
+
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    padding: 6px 14px;
+    margin: 0 0 24px;
+
+    border-radius: 30px;
+  }
+
+  /* Vertical list */
+
+  .android-recent-properties-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Horizontal property card */
+
+  .android-recent-property-card {
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+    min-height: 116px;
+
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 18px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Left side image */
+
+  .android-property-image {
+    position: relative;
+    flex: 0 0 37%;
+    min-width: 0;
+    min-height: 116px;
+    background: #edf1f5;
+  }
+
+  .android-property-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
     object-fit: cover;
     display: block;
-  }/* Brighter & Smoother Outline Wave Animation */
+  }
 
-  
-  
+  /* Red commission badge */
+
+  .android-property-commission {
+    position: absolute;
+    top: 9px;
+    left: 0;
+
+    background: #ff1732;
+    color: #ffffff;
+
+    padding: 5px 10px;
+    border-radius: 0 10px 10px 0;
+
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 1;
+  }
+
+  /* Right side information */
+
+  .android-property-details {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 12px 10px 12px 13px;
+    box-sizing: border-box;
+  }
+
+  /* Price and action buttons */
+
+  .android-property-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+
+  .android-property-price {
+    color: #00669d;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .android-property-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Circular buttons */
+
+  .android-property-action {
+    width: 31px;
+    height: 31px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4f5fb;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+  }
+
+  .android-property-action i {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .android-property-action.share-action {
+    color: #006da5;
+  }
+
+  .android-property-action.favorite-action {
+    color: #e84d5d;
+  }
+
+  /* Property title */
+
+  .android-property-title {
+    color: #111111;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    margin: 0 0 5px;
+  }
+
+  /* Property location */
+
+  .android-property-location {
+    color: #858585;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    margin: 0;
+  }
+
+}
+
+/* Smaller mobile devices */
+
+@media screen and (max-width: 420px) {
+
+  .android-property-top-row {
+    flex-wrap: wrap;
+  }
+
+  .android-recent-properties {
+    margin-left: 14px;
+    margin-right: 14px;
+    padding: 12px;
+  }
+
+  .android-recent-properties-heading {
+    font-size: 17px;
+  }
+
+  .android-property-price {
+    font-size: 13px;
+  }
+
+  .android-property-title {
+    font-size: 13px;
+  }
+
+  .android-property-location {
+    font-size: 12px;
+  }
+
+  .android-property-action {
+    width: 27px;
+    height: 27px;
+  }
+
+  .android-property-action i {
+    font-size: 16px;
+  }
+
+}
 
 
-  
-  
+/* ==================================
+   REFER FRIEND GIFT ANIMATION
+================================== */
+
+@media screen and (max-width: 1024px) {
+
+  .android-gift-animation {
+
+    transform-origin: center;
+
+    animation: androidGiftShake 3s ease-in-out infinite;
+
+  }
+
+  @keyframes androidGiftShake {
+
+    0%,
+    65%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    72% {
+      transform: rotate(-12deg);
+    }
+
+    80% {
+      transform: rotate(12deg);
+    }
+
+    88% {
+      transform: rotate(-7deg);
+    }
+
+    95% {
+      transform: rotate(0deg);
+    }
+
+  }
+
+}
+
+/* ==================================
+   REFER FRIEND / EARN 500 TEXT
+================================== */
+
+@media screen and (max-width: 1024px) {
+
+  .android-refer-labels {
+
+    position: relative;
+    width: 100%;
+    height: 17px;
+
+    overflow: hidden;
+    text-align: center;
+
+  }
+
+  .android-refer-text,
+  .android-earn-text {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    font-size: 11px;
+    line-height: 17px;
+    white-space: nowrap;
+
+    animation: androidReferText 6s ease-in-out infinite;
+
+  }
+
+  .android-refer-text {
+    color: #145080;
+  }
+
+  .android-earn-text {
+
+    color: #b87508;
+    font-weight: 600;
+
+    opacity: 0;
+    animation-delay: 3s;
+
+  }
+
+  @keyframes androidReferText {
+
+    0%,
+    44% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    50%,
+    94% {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    95% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .android-property-btn,
+  .android-property-btn::before,
+  .android-property-btn::after,
+  .android-gift-animation,
+  .android-refer-text,
+  .android-earn-text {
+
+    animation: none !important;
+
+  }
+
+  .android-property-btn::before,
+  .android-property-btn::after,
+  .android-earn-text {
+    display: none;
+  }
+
+  .android-refer-text {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+/* =====================================
+   CORRECTED ADD PROPERTY ANIMATION
+===================================== */
+
+@media screen and (max-width: 1024px) {
+
+  /* Main white circular button */
+
+  .android-property-btn {
+
+    position: relative;
+
+    width: 86px;
+    height: 86px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+    padding: 0;
+
+    background: #ffffff;
+    border: 1px solid #cbd5df;
+    border-radius: 50%;
+
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.18);
+
+    transform: translateY(-8px);
+
+    animation: none;
+    overflow: visible;
+  }
+
+  /* Remove old outer ripple */
+
+  .android-property-btn::before,
+  .android-property-btn::after {
+    content: none;
+    animation: none;
+  }
+
+  /* Inner circular logo */
+
+  .android-property-btn .android-add-logo {
+
+    position: relative;
+    isolation: isolate;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf1fa;
+    border-radius: 50%;
+  }
+
+  .android-add-logo img {
+
+    position: relative;
+    z-index: 1;
+
+    width: 26px;
+    height: 26px;
+
+    object-fit: contain;
+  }
+
+  /* Ripple around the inner logo */
+
+  .android-add-logo::before,
+  .android-add-logo::after {
+
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background: #b8d4ee;
+    border-radius: 50%;
+
+    z-index: -1;
+    pointer-events: none;
+
+    animation: androidLogoRipple 2.8s ease-out infinite;
+  }
+
+  .android-add-logo::after {
+    animation-delay: 1.4s;
+    opacity: 0;
+  }
+
+  @keyframes androidLogoRipple {
+
+    0% {
+      transform: scale(0.8);
+      opacity: 0.6;
+    }
+
+    85%,
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+
+  }
+
+  /* Add and Property label container */
+
+  .android-add-labels {
+
+    position: relative;
+
+    width: 100%;
+    height: 20px;
+
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .android-add-text,
+  .android-property-text {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+
+    white-space: nowrap;
+
+    animation: androidAddLabel 4s ease-in-out infinite;
+  }
+
+  /* Blue Add text */
+
+  .android-add-text {
+    color: #176b9c;
+  }
+
+  /* Orange Property text */
+
+  .android-property-text {
+
+    color: #ed8200;
+
+    opacity: 0;
+    animation-delay: 2s;
+  }
+
+  /* Alternate between the two labels */
+
+  @keyframes androidAddLabel {
+
+    0%,
+    45% {
+      opacity: 1;
+    }
+
+    50%,
+    95% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .android-add-logo::before,
+  .android-add-logo::after,
+  .android-add-text,
+  .android-property-text {
+    animation: none !important;
+  }
+
+  .android-add-logo::before,
+  .android-add-logo::after,
+  .android-property-text {
+    display: none;
+  }
+
+  .android-add-text {
+    opacity: 1;
+  }
+
+}
+
+@media screen and (max-width: 1024px) {
+  .android-bottom-nav {
+    z-index: 1202;
+  }
+}

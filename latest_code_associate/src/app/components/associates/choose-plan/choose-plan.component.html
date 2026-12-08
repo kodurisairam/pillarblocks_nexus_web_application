@@ -1,62 +1,122 @@
+<!-- Main Content -->
+<div id="content" class="content bg-white" *ngIf="!isMobileLayout">
+    <div *ngIf="!hasPaidPlan" class="alert alert-warning text-center">
 
-    <!-- Content Wrapper -->
-        <!-- Main Content -->
-        <div id="content" class="content bg-white"  *ngIf="!isMobileLayout">
-            <!-- Topbar -->
-             <h2 class="headerClass"><b>Choose your <span class="text-danger">Business Plan</span></b></h2>
-           <div class="text-center mrg">
-            <div class="box">
+        <strong>No plan selected.</strong>
+        Please choose a plan to continue.
+
+    </div>
+    <div class="billing-tabs">
+        <button [class.active]="selectedTab === 'monthly'" (click)="selectedTab = 'monthly'">
+            Monthly
+        </button>
+
+        <button [class.active]="selectedTab === 'yearly'" (click)="selectedTab = 'yearly'">
+            Yearly
+        </button>
+    </div>
+    <h2 class="headerClass"><b>Choose your <span class="text-danger">Business Plan</span></b></h2>
+    <div class="text-center mrg">
+
+        <div class="box" *ngFor="let plan of activePlans; let i = index" [class.active]="plan.planTag">
+
+            <!-- Dynamic tag -->
+            <div class="boxHeder" *ngIf="plan.planTag">
+                {{ plan.planTag }}
+            </div>
+
             <div class="box-in">
-              <p class="boxHead">Business Starter</p>
-              <p><span class="fnt" style="font-weight: bold;font-size: 40px;color:black;"><b>₹499/-</b></span></p>
-              <p class="font-weight-bold"><b style="color: black;">( incl 18% GST )</b></p>
-              <p><small>per user / Month</small></p>
-              <button class="btn btn-outline-primary" (click)="buyPlan('starter','499','30','43800')" ><b>Pay Now</b></button>
-              <p class="boxfooter"><small><i class="ri-shining-fill text-primary"></i> <b><span class="text-danger">Nexus</span> add-on available</b></small></p>
-            </div>
-            </div>
-            <div class="box active">
-              <div class="boxHeder">MOST POPULAR</div>
-              <div class="box-in">
-                <p class="boxHead">Business Standard</p>
-                <p class="price"><span class="currency">₹</span><span class="fnt" style="font-size: 40px;">1349/-</span></p>
-                <span class="badge no-radius" style="background-color: rgb(71, 165, 71);">10% OFF</span>
-              
-                <p class="font-weight-bold"><b style="color: black;">( incl 18% GST )</b></p>
-              
-                <p><small>per user / <b class="text-danger">3 Month</b></small></p>
-                <button class="btn btn-primary" (click)="buyPlan('standard','1349','90','129600')"><b>Pay Now</b></button>
-                <p class="boxfooter"><small><i class="ri-shining-fill text-primary"></i> <b><span class="text-danger">Nexus</span>
-                      add-on available</b></small></p>
-              </div>
-            </div>
-            <div class="box">
-              <div class="box-in">
-                <p class="boxHead">Business Plus</p>
-                <p class="price"><span class="currency">₹</span><span class="fnt" style="font-size: 40px;">2399/-</span></p>
-                <span class="badge no-radius"style="background-color: orangered">20% OFF</span>
-                <p class="font-weight-bold"><b style="color: black;">( incl 18% GST )</b></p>
+                <!-- Plan Name -->
+                <p class="boxHead">
+                    {{ plan.planName }}
+                </p>
 
-                <p><small>per user / <b style="color: brown;">6 Month</b></small></p>
-                <button class="btn btn-outline-primary" (click)="buyPlan('plus','2399','180','262800')"><b>Pay Now</b></button>
-                <p class="boxfooter"><small><i class="ri-shining-fill text-primary"></i> <b><span class="text-danger">Nexus</span> add-on available</b></small></p>
-              </div>
-            </div>
-            <div class="box">
-              <div class="box-in">
-                <p class="boxHead">Enterprise</p>
-                <p class="price"><span class="currency">₹</span><span class="fnt" style="font-size: 40px;">4199/-</span></p>
-                <span class="badge badge-danger no-radius">30% OFF</span>
-                <p class="font-weight-bold"><b style="color: black;">( incl 18% GST )</b></p>
+                <!-- Price -->
+                <p class="price">
+                    <span class="currency">₹</span>
 
-                <p><small>per user / <b style="color: hotpink;">12 Month</b></small></p>
-                <button class="btn btn-outline-primary" (click)="buyPlan('Enterprise','4199','360','525601')"><b>Pay Now</b></button>
-                <p class="boxfooter"><small><i class="ri-shining-fill text-primary"></i> <b><span class="text-danger">Nexus</span> add-on available</b></small></p>
-              </div>
+                    <span class="fnt" style="font-size: 40px;">
+                        {{ getPlanPrice(plan) | number:'1.0-2' }}/-
+                    </span>
+                </p>
+
+                <!-- Discount -->
+                <span class="badge no-radius" *ngIf="selectedTab === 'yearly' && plan.annualConcessionPercentage > 0">
+
+                    {{ plan.annualConcessionPercentage }}% OFF
+                </span>
+
+                <p class="font-weight-bold">
+                    <b style="color: black;">
+                        ( incl 18% GST )
+                    </b>
+                </p>
+
+                <!-- Shares -->
+                <p>
+                    <small>
+                        <b>{{ plan.totalShares }}</b> Shares
+                    </small>
+                </p>
+
+                <!-- Buy -->
+                <button class="btn" [ngClass]="plan.planTag ? 'btn-primary' : 'btn-outline-primary'"
+                    [disabled]="isCurrentPlan(plan)" (click)="buyPlan(plan.planId, getPlanPrice(plan))">
+
+                    <b>
+                        {{ isCurrentPlan(plan) ? 'Current Plan' : 'Pay Now' }}
+                    </b>
+
+                </button>
+
+                <p class="boxfooter">
+                    <small>
+                        <i class="ri-shining-fill text-primary"></i>
+                        <b>
+                            <span class="text-danger">Nexus</span> add-on available
+                        </b>
+                    </small>
+                </p>
             </div>
-          </div>
         </div>
-        <!-- End of Main Content -->
-        <app-mb-choose-plans *ngIf="isMobileLayout"></app-mb-choose-plans>
+    </div>
+</div>
+<!-- End of Main Content -->
 
+<!-- Passing data downstream and capturing mobile user purchase actions -->
+<app-mb-choose-plans *ngIf="isMobileLayout" [plans]="activePlans" (onBuyPlan)="buyPlan($event.id, $event.cost)">
+</app-mb-choose-plans>
 
+<!-- Profession Modal Section Layout remains here -->
+<ng-template #professionModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Select Your Profession</h4>
+    </div>
+
+    <form [formGroup]="professionForm">
+        <div class="modal-body">
+            <label for="profession">Profession</label>
+            <select id="profession" class="form-control" formControlName="profession"
+                (change)="onProfessionChange($event)">
+                <option value="" disabled selected>Select Profession</option>
+                <option value="Engineer">Engineer</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Business">Business</option>
+                <option value="Real Estate">Real Estate</option>
+                <option value="Other">Other</option>
+            </select>
+            <div class="text-danger mt-2"
+                *ngIf="professionForm.get('profession')?.touched && professionForm.get('profession')?.invalid">
+                Please select your profession.
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" [disabled]="professionForm.invalid"
+                (click)="saveProfession(modal)">
+                Save
+            </button>
+        </div>
+    </form>
+</ng-template>

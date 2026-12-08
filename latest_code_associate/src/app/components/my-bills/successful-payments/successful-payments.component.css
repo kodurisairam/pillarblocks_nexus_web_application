@@ -1,0 +1,86 @@
+/* .payment-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin: 20px 0;
+}
+
+.payment-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.payment-header h6 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.payment-body {
+  padding: 20px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.payment-table th {
+  background-color: #f0f0f0;
+  color: #333333;
+  font-weight: 600;
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #dddddd;
+}
+
+.payment-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eeeeee;
+  color: #444444;
+}
+
+.payment-table tbody tr:hover {
+  background-color: #f8f8f8;
+}
+
+.payment-table th:first-child,
+.payment-table td:first-child {
+  width: 70px;
+  text-align: center;
+}
+
+.no-data {
+  text-align: center !important;
+  padding: 25px !important;
+  color: #888888 !important;
+} */
+
+/* Force the table container and table to span full width */
+.table-responsive {
+  width: 100% !important;
+}
+
+.agent-table {
+  width: 100% !important;
+  display: table !important; /* Overrides Bootstrap's inline-block from table-responsive */
+}
+
+/* Evenly space and align all 4 columns */
+.agent-table th,
+.agent-table td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+/* Optional: Set specific widths for each column */
+.agent-table th:nth-child(1), .agent-table td:nth-child(1) { width: 10%; } /* S.No */
+.agent-table th:nth-child(2), .agent-table td:nth-child(2) { width: 20%; } /* Amount */
+.agent-table th:nth-child(3), .agent-table td:nth-child(3) { width: 40%; } /* Payment ID */
+.agent-table th:nth-child(4), .agent-table td:nth-child(4) { width: 30%; } /* Created At */

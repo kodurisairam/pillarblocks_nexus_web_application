@@ -7,7 +7,7 @@
                         <div class="d-flex align-items-center my-2">
                             <img src="{{profilePicAss}}" width="50px" alt="profile image pillarBlock"
                                 class="rounded-4 p-1 bg-white me-2">
-                            <h5 style="color: azure;">{{personalDetails.firstName || 'N/A'}}</h5>
+                            <h5 style="color: azure;">{{personalDetails?.firstName || 'N/A'}}</h5>
                         </div>
                     </li>
                     <ng-container *ngFor="let menu of menuOptions">
@@ -100,92 +100,122 @@
           </div>
           </div>
     </header>
-    <nav class="hc-offcanvas-nav hc-nav-1 nav-levels-overlap nav-position-left disable-body is-ios touch-device" [class.nav-open]="navSideBar">
-        <div class="nav-container">
-     <div class="nav-wrapper nav-wrapper-0">
-        <div class="nav-content">
-            <!-- <button type="button" (click)="closeNav()">&times;</button> -->
-            <!-- <span (click)="closeNav()" style="float: right;"><img src="assets/mobile/img/closeicon.png" style="width: 25px;height: auto;"></span> -->
-                  <!-- <img src="assets/mobile/img/closeicon.png" (click)="closeNav()" style="width: 25px; height: auto;"> -->
-                  <!-- <div style="position: relative;">
-                    <span class="hide" style="position: absolute; right: 0;">
-                      <img src="assets/mobile/img/closeicon.png" style="width: 36px; height: auto;" (click)="closeNav()">
-                    </span>
-                  </div> -->
-                  
-                  <i class="ri-close-large-line"
-                  (click)="onClose(); $event.stopPropagation()"
-                  style="position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 20px; color: white; z-index: 9999;">
-               </i>
-               
-               
-                                
-              
-                  <ul class="nav">
-                    <li class="head-nav">
-                        <div class="d-flex align-items-center my-2">
-                            <img [src]="lookupModel.getLoggedUser().personalDetails.profilePic 
-                            ? lookupModel.getLoggedUser().personalDetails.profilePic 
-                            : ''" width="50px" alt="profile image pillarBlock"
-                                class="rounded-4 p-1 bg-white me-2" (click)="goToMyprofile()">
-                            <h5 style="color:azure">{{personalDetails.firstName || 'N/A'}}</h5>
-                        </div>
-                    </li>
-                    <ng-container *ngFor="let menu of menuOptions">
-                      
-                        <li class="nav-item" [ngClass]="{'active': menu.active}">
-                            <a class="nav-link nav-link-hover" (click)="openMenuItem(menu)">
-                                <img class="icon icon-small" [src]="menu.sideMenuicon" alt="">&nbsp;
-                                <span
-                                    [ngStyle]="{'color': menu.label === 'Nexus Ad-On' && menu.active ? 'white' : 'white'}"
-                                    *ngIf="menu.label === 'Nexus Ad-On'; else otherMenu"
-                                    (click)="collapse()">
-                                    {{ menu.label.split(' ')[0] }} <span class="addon">{{ menu.label.split(' ')[1] }}</span>
-                                </span>
-                                <ng-template #otherMenu>
-                                    <span
-                                      [ngClass]="{'hover-black': true}" 
-                                      [ngStyle]="{  'color': menu.active ? 'black' : 'white','background-color': menu.active ? 'white' : 'transparent','box-shadow': menu.active ? '0 10px 12px rgba(0, 0, 0, 0.8)' : 'none','padding': '5px','border-radius': '4px'}"  (click)="closeCollapse()">
-                                      {{menu.label}}
-                                    </span>
-                                  </ng-template>
-                                  <span *ngIf="menu.label === 'Nexus AddOn'">
-                                    <!-- <i [ngClass]="{'icon-chevron-down': -isNexusAddonOpen, 'icon-chevron-up': isNexusAddonOpen}" (click)="collapse()"></i> -->
-                                    <i [ngClass]="{'icon-chevron-down': !isNexusAddonOpen, 'icon-chevron-up': isNexusAddonOpen}" (click)="collapse()"></i>
-                                </span>
-                            </a>
-                      
-                            <ul *ngIf="subMenuLabelColl">
-                        
-                                <li *ngFor="let submenu of menu.submenuList" class="nav-item" [ngClass]="{'active': submenu.active}"
-                                  id="submenuItems">
-                                    <a class="nav-link" style="background-color: #007bff;color: #ffffffcc;"  (click)="openSubmenuItem(menu, submenu)">
-                                      <img style="width: 25px; height: auto;" [src]="submenu.sideSubMenuicon" alt="">
-                                      <span [ngStyle]="{  'color': submenu.active ? 'black' : 'white','background-color': submenu.active ? 'white' : 'transparent','box-shadow': submenu.active ? '0 10px 12px rgba(0, 0, 0, 0.8)' : 'none','font-weight':'bold','padding': '5px','border-radius': '4px'}" >&nbsp;
+    <!-- Android Mobile Sidebar -->
 
-                                      {{submenu.label}}
-                                      </span>
-                                    </a>
-                                  </li>
-                            </ul>
-                        </li>
-                </ng-container>
-               
-             
-                </ul>
-            <ul class="bottom-nav">
-                <li class="notification-icon"><a href="#" class="nav-item">
-                        <i class="ri-notification-2-line"></i>
-                    </a></li>
-                <li class="email-icon"><a href="#" class="nav-item">
-                        <i class="ri-question-line"></i>
-                    </a></li>
-                <li class="setting-icon"><a href="#" class="nav-item">
-                        <i class="ri-settings-3-line"></i>
-                    </a></li>
-            </ul>
-        </div>
-    </div>
+<div class="android-sidebar-overlay"
+     *ngIf="navSideBar"
+     (click)="onClose()">
 </div>
-    </nav>
+
+<aside class="android-sidebar"
+       [class.open]="navSideBar"
+       [attr.inert]="navSideBar ? null : ''">
+
+  <!-- Logo -->
+  <div class="sidebar-brand">
+    <img src="assets/img/icon/nexus-logo.png"
+         alt="Pillar Blocks Nexus">
+  </div>
+
+  <!-- User Profile -->
+  <div class="sidebar-profile" (click)="goToMyprofile()">
+
+    <div class="sidebar-avatar">
+      <img *ngIf="personalDetails?.profilePic; else defaultAvatar"
+           [src]="personalDetails.profilePic"
+           alt="Profile">
+
+      <ng-template #defaultAvatar>
+        <i class="ri-user-fill"></i>
+      </ng-template>
+    </div>
+
+    <div class="sidebar-user">
+      <h5>{{ personalDetails?.firstName }}
+          {{ personalDetails?.lastName }}</h5>
+      <p>{{ personalDetails?.email }}</p>
+      <p>{{ personalDetails?.mobileNumber }}</p>
+    </div>
+
+  </div>
+
+  <!-- Menu Items -->
+  <ul class="sidebar-menu">
+
+    <ng-container *ngFor="let menu of menuOptions">
+
+      <li *ngIf="menu.label !== 'Log Out'">
+
+        <button type="button"
+                class="sidebar-menu-item"
+                [class.active]="menu.active"
+                [class.referral-item]="menu.label === 'Refer a Friend'"
+                (click)="selectSidebarMenu(menu)">
+
+          <img [src]="menu.sideMenuicon" alt="">
+
+          <span>{{ menu.label }}</span>
+
+          <i *ngIf="menu.submenuList?.length"
+             [ngClass]="subMenuLabelColl
+               ? 'ri-arrow-up-s-line'
+               : 'ri-arrow-down-s-line'">
+          </i>
+
+          <i *ngIf="menu.label === 'Refer a Friend'"
+             class="ri-arrow-right-line">
+          </i>
+
+        </button>
+
+        <!-- Nexus Addon Submenu -->
+        <ul class="sidebar-submenu"
+            *ngIf="menu.submenuList?.length && subMenuLabelColl">
+
+          <li *ngFor="let submenu of menu.submenuList">
+
+            <button type="button"
+                    [class.active]="submenu.active"
+                    (click)="openSubmenuItem(menu, submenu)">
+
+              <img [src]="submenu.sideSubMenuicon" alt="">
+              <span>{{ submenu.label }}</span>
+
+            </button>
+
+          </li>
+
+        </ul>
+
+      </li>
+
+    </ng-container>
+
+  </ul>
+
+  <!-- Logout -->
+  <button type="button"
+        class="sidebar-logout"
+        (click)="sidebarLogout()">
+
+  <i class="ri-logout-box-r-line"></i>
+  <span>Log out</span>
+
+</button>
+  <!-- Social Media -->
+  <div class="sidebar-social">
+    <i class="ri-facebook-circle-fill"></i>
+    <i class="ri-instagram-line"></i>
+    <i class="ri-twitter-x-line"></i>
+    <i class="ri-youtube-fill"></i>
+  </div>
+
+  <!-- Company Footer -->
+  <div class="sidebar-footer">
+    A product of <strong>Pillarblocks Reality Services</strong>
+  </div>
+
+</aside>
+
+<!-- End Android Mobile Sidebar -->
 </header>

@@ -210,7 +210,7 @@ menuOptions: Array<IMenuOption> = [
   
   // },
   {
-    label: 'Nexus Ad-On',
+    label: 'Nexus AddOn',
     active: false,
     routeUrl: '',
     sideMenuicon: 'assets/img/sale.svg',
@@ -576,6 +576,28 @@ menuOptions: Array<IMenuOption> = [
 
 
   // }
+
+  selectSidebarMenu(menu: IMenuOption): void {
+  if (menu.submenuList?.length) {
+    this.subMenuLabelColl = !this.subMenuLabelColl;
+    return;
+  }
+
+  this.subMenuLabelColl = false;
+  this.openMenuItem(menu);
+  this.onClose();
+}
+
+sidebarLogout(): void {
+  const logout = this.menuOptions.find(
+    menu => menu.label === 'Log Out'
+  );
+
+  if (logout) {
+    this.openMenuItem(logout);
+    this.onClose();
+  }
+}
   getProfile() {
     this.rsbService.getAssociateProfileInfo().subscribe((rsp) => {
       if(rsp.statusCode === 0) {

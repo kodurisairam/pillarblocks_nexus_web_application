@@ -13,6 +13,9 @@
         <div *ngIf="!hideFooterForLogin; else loginContent" id="content-wrapper" class="d-flex flex-column">
             <div id="content">
                 <rsb-header *ngIf="!hideHeaderNavForSearchPropInAssociate && !hideHeaderNavForLogin"></rsb-header>
+
+                <!-- ⚡ PASTE YOUR DYNAMIC BRAND NEW TAG RIGHT HERE -->
+    <!-- <app-referral-banner *ngIf="!hideHeaderNavForLogin"></app-referral-banner> -->
                 <router-outlet></router-outlet>
             </div>
             <!-- Uncomment footer if needed -->

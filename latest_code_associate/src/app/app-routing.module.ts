@@ -5,6 +5,11 @@ import { AuthGuard } from './common/guards/auth-guard';
 import { AddAttributesCompnentComponent } from './components/PG-hostels/add-attributes-compnent/add-attributes-compnent.component';
 import { LoginAssociateComponent } from './components/login-associate/login-associate.component';
 import { NexusNetworkComponent } from './components/nexus-network/nexus-network.component';
+import { MyBillsComponent } from './components/my-bills/my-bills.component';
+import { SuccessfulPaymentsComponent } from './components/my-bills/successful-payments/successful-payments.component';
+import { FailedPaymentsComponent } from './components/my-bills/failed-payments/failed-payments.component';
+import { ReferralBannerComponent } from './components/referral-banner/referral-banner.component';
+
 
 // import { MyProjectsComponent } from './components/vendor/my-projects/my-projects.component';
 // import { AddCompanyComponent } from './components/companies/add-company/add-company.component';
@@ -105,12 +110,12 @@ const routes: Routes = [
   //   canActivate:[AuthGuard],
   //   component:MyProfileComponent
   // },
-    // {
+  // {
   //   path:'interiorDesignEnquiry',
   //   canActivate:[AuthGuard],
   //   component:InteriorDesignEnquiryComponent
   // },
-    // {
+  // {
   //   path:'leads-projects',
   //   component:LeadsForProjectsComponent
   // },{
@@ -123,7 +128,7 @@ const routes: Routes = [
   //   canActivate:[AuthGuard],
   //   component:LeadsComponent
   // },
-  
+
   // {
   //   path:'addCompany/:companyName',
   //   canActivate:[AuthGuard],
@@ -173,17 +178,17 @@ const routes: Routes = [
 
   // },
 
-  
+
   {
-    path: '', redirectTo: '/login', pathMatch: 'full' ,
+    path: '', redirectTo: '/login', pathMatch: 'full',
   },
   {
     path: 'addAttributes',
-    canActivate:[AuthGuard],
-    component:AddAttributesCompnentComponent
-  }, 
+    canActivate: [AuthGuard],
+    component: AddAttributesCompnentComponent
+  },
 
- 
+
 
 
 
@@ -229,120 +234,140 @@ const routes: Routes = [
   //   component:MbAddMoreLocationPageComponent
   // },
   {
-    path:'Nexus-Network',
-    component:NexusNetworkComponent
+    path: 'Nexus-Network',
+    component: NexusNetworkComponent
 
-  }, 
-
-  {
-    path:'sales',
-    canActivate:[AuthGuard],
-    loadChildren:()=>import('./components/staticRouting/sales-module/sales-module.module').then(m=>m.SalesModuleModule)
-
-  },  
-
-  {
-    path:'login',
-    component:LoginAssociateComponent
-  },
-  {
-    path:'myProperties',
-    canActivate:[AuthGuard],
-    loadChildren:()=>import('./components/staticRouting/my-properties-module/my-properties-module.module').then(m=>m.MyPropertiesModuleModule)
   },
 
   {
-    path:'Support&Help',
-    canActivate:[AuthGuard],
+  path: 'My-Bills',
+  component: MyBillsComponent,
+  children: [
+    {
+      path: 'successful',
+      component: SuccessfulPaymentsComponent
+    },
+    {
+      path: 'failed',
+      component: FailedPaymentsComponent
+    }
+  ]
+},
+  {
+    path: 'sales',
+    canActivate: [AuthGuard],
+    loadChildren: () => import('./components/staticRouting/sales-module/sales-module.module').then(m => m.SalesModuleModule)
+
+  },
+
+  {
+    path: 'login',
+    component: LoginAssociateComponent
+  },
+  {
+    path: 'myProperties',
+    canActivate: [AuthGuard],
+    loadChildren: () => import('./components/staticRouting/my-properties-module/my-properties-module.module').then(m => m.MyPropertiesModuleModule)
+  },
+
+  {
+    path: 'Support&Help',
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/support-module/support-module.module').then(m => m.SupportModuleModule)
   },
   {
-    path:'choosePlan',
-    canActivate:[AuthGuard],
+    path: 'choosePlan',
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/choose-plan-module/choose-plan-module.module').then(m => m.ChoosePlanModuleModule)
   },
   {
-    path:'search',
-    canActivate:[AuthGuard],
+    path: 'search',
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/search-properties-module/search-properties-module.module').then(m => m.SearchPropertiesModuleModule)
   },
   {
-    path:'descriptions',
-    canActivate:[AuthGuard],
+    path: 'descriptions',
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/search-descriptions-module/search-descriptions-module.module').then(m => m.SearchDescriptionsModuleModule)
   },
   {
-    path:'Nexus-Ad-Ons',
-    canActivate:[AuthGuard],
-    loadChildren: () =>import('./components/staticRouting/nexus-modules/nexus-modules.module').then(m=>m.NexusModulesModule)
+    path: 'Nexus-Ad-Ons',
+    canActivate: [AuthGuard],
+    loadChildren: () => import('./components/staticRouting/nexus-modules/nexus-modules.module').then(m => m.NexusModulesModule)
   },
   {
-    path:'myTeam',
-    canActivate:[AuthGuard],
+    path: 'myTeam',
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/my-team/my-team.module').then(m => m.MyTeamModule)
   },
   {
-    path:'myFranchise',
-    canActivate:[AuthGuard],
+    path: 'myFranchise',
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/my-franchise-module/my-franchise-module.module').then(m => m.MyFranchiseModuleModule)
   },
   {
-    path:'account',
-    canActivate:[AuthGuard],
+    path: 'account',
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/account-module/account-module.module').then(m => m.AccountModuleModule)
   },
   {
     path: 'dashboard',
-    canActivate:[AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/dashboard-module/dashboard-module.module').then(m => m.DashboardModuleModule)
 
   },
   {
     path: 'Post-Property',
-    canActivate:[AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/post-property-module/post-property-module.module').then(m => m.PostPropertyModuleModule)
 
   },
   {
     path: 'Edit-Post-Property',
-    canActivate:[AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/edit-post-property-module/edit-post-property-module.module').then(m => m.EditPostPropertyModuleModule)
 
   },
   {
     path: 'Post-PG-Hostels',
-    canActivate:[AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/post-pg-hostels-module/post-pg-hostels-module.module').then(m => m.PostPgHostelsModuleModule)
 
   },
   {
     path: 'Post-Plot-And-Land',
-    canActivate:[AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/post-plot-and-land-module/post-plot-and-land-module.module').then(m => m.PostPlotAndLandModuleModule)
 
   },
   {
     path: 'Post',
-    canActivate:[AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () => import('./components/staticRouting/post-homes-commercial-module/post-homes-commercial-module.module').then(m => m.PostHomesCommercialModuleModule)
 
   },
+   {
+    path: 'referrals',
+    canActivate: [AuthGuard],
+    component: ReferralBannerComponent
+  },
+
 
 
   {
-    path:'forgotpassword',
+    path: 'forgotpassword',
     // canActivate:[AuthGuard],
-    component:ForgotpasswordComponent
+    component: ForgotpasswordComponent
   },
-  { path: '**', redirectTo: '/login',pathMatch: 'full' } 
- 
+  { path: '**', redirectTo: '/login', pathMatch: 'full' }
+
 
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes, {
     initialNavigation: 'enabled'
-})],
+  })],
   exports: [RouterModule]
 })
 
