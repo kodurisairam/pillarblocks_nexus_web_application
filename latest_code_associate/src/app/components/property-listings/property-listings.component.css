@@ -1,11 +1,14 @@
+
+/* ==========================================
+   1. BUTTON STYLES (original styles retained)
+   ========================================== */
 .btn-success {
     background-color: #25D366;
-    border-color: #25D366; 
+    border-color: #25D366;
     color: white;
 }
-
 .btn-success:hover {
-    background-color: #128C7E; 
+    background-color: #128C7E;
     border-color: #128C7E;
 }
 .white-button {
@@ -17,43 +20,39 @@
     cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
 }
-
 .white-button:hover {
-    background-color: #f0f0f0; 
-    color: #000; 
+    background-color: #f0f0f0;
+    color: #000;
 }
 .fixed-header {
     position: fixed;
-    top:2px;
-    margin-left:5px; 
+    top: 2px;
+    margin-left: 5px;
     width: 100%;
-    z-index: 1000; 
+    z-index: 1000;
     padding: 0px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     margin-bottom: 10px;
     height: 60px;
 }
-
-
-  .btn-label {
-	position: relative;
-	left: -5px;
-	display: inline-block;
-	padding: 4px 2px;
-	border-radius: 3px 0 0 3px;
+.btn-label {
+    position: relative;
+    left: -5px;
+    display: inline-block;
+    padding: 4px 2px;
+    border-radius: 3px 0 0 3px;
 }
-
 .btn-labeled {
-	padding-top: 0;
-	padding-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
 }
-
 .btn {
-	margin-bottom: 10px;
+    margin-bottom: 10px;
 }
 
-
-/* Ensure the container takes up the full height of the viewport */
+/* ==========================================
+   2. DATE PICKER (original styles retained)
+   ========================================== */
 .datepicker-container {
     position: fixed;
     top: 50%;
@@ -64,24 +63,26 @@
     padding: 10px;
     border-radius: 5px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  }
+}
 
-  @keyframes wave-outline-bright {
+/* ==========================================
+   3. ANIMATED BADGE (original styles retained)
+   ========================================== */
+@keyframes wave-outline-bright {
     0% {
-      box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.9), 
-                  0 0 5px 2px rgba(0, 123, 255, 0.8);
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.9),
+                    0 0 5px 2px rgba(0, 123, 255, 0.8);
     }
     50% {
-      box-shadow: 0 0 15px 8px rgba(0, 123, 255, 0.5), 
-                  0 0 10px 5px rgba(0, 123, 255, 0.6);
+        box-shadow: 0 0 15px 8px rgba(0, 123, 255, 0.5),
+                    0 0 10px 5px rgba(0, 123, 255, 0.6);
     }
     100% {
-      box-shadow: 0 0 25px 15px rgba(0, 123, 255, 0),
-                  0 0 15px 10px rgba(0, 123, 255, 0);
+        box-shadow: 0 0 25px 15px rgba(0, 123, 255, 0),
+                    0 0 15px 10px rgba(0, 123, 255, 0);
     }
-  }
-  
-  .badge-wave-outline {
+}
+.badge-wave-outline {
     position: relative;
     background-color: transparent;
     color: blue;
@@ -90,6 +91,488 @@
     border-radius: 12px;
     font-weight: bold;
     animation: wave-outline-bright 1.5s infinite ease-in-out;
-  }
-  
-  
+}
+
+/* ==========================================
+   4. GOOGLE MAP (original styles retained)
+   ========================================== */
+.property-map-container {
+    width: 100%;
+    height: 600px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.property-map-container agm-map {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================
+   5. DESKTOP FILTERS AND SORTING
+   ========================================== */
+@media (min-width: 992px) {
+    .filter_item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .filter_item > .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .listings-toolbar-sort {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+    .listings-toolbar-sort label {
+        margin-bottom: 0;
+        white-space: nowrap;
+        font-size: 13px;
+    }
+    .listings-toolbar-sort .form-select {
+        width: 175px;
+        max-width: 100%;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   6. PILLAR NEXUS: DESKTOP SPLIT SCREEN
+   ========================================== */
+@media (min-width: 992px) {
+    /* Both columns shrink inside the available content area. */
+    .Property_search,
+    .Property_search .container-fluid,
+    .Property_search .nexus-results-row {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .Property_search .nexus-results-row {
+        margin-left: -8px;
+        margin-right: -8px;
+        align-items: flex-start;
+    }
+    .Property_search .nexus-list-panel,
+    .Property_search .nexus-map-panel {
+        min-width: 0;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    /* Scroll only the property results, not the map. */
+    .Property_search .nexus-list-panel {
+        height: calc(100vh - 365px);
+        min-height: 350px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #b8c6d6 transparent;
+    }
+    .Property_search .nexus-map-panel {
+        position: sticky;
+        top: 12px;
+        align-self: flex-start;
+    }
+    .Property_search .property-map-container {
+        height: calc(100vh - 365px);
+        min-height: 350px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .Property_search .pagination_content {
+        align-items: center;
+        justify-content: flex-start !important;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        margin-bottom: 10px;
+    }
+    .Property_search .pagination_content p {
+        font-size: 11px;
+        white-space: nowrap;
+        color: #64748b;
+    }
+    .Property_search .pagination_content .heading h1 {
+        font-size: 16px;
+        line-height: 1.4;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Cards: the outer Bootstrap columns become layout wrappers.
+       The original HTML and Angular actions remain unchanged. */
+    .Property_search .nexus-property-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 12px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+    }
+    .Property_search .nexus-property-card .nexus-card-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0;
+        gap: 6px;
+    }
+    .Property_search .nexus-property-card .nexus-card-row > .col-lg-9,
+    .Property_search .nexus-property-card .nexus-card-row > .col-lg-3 {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+        padding: 0;
+        min-width: 0;
+    }
+    .Property_search .nexus-property-card .ps-wrap {
+        display: grid;
+        grid-template-columns: minmax(125px, 38%) minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+    }
+    .Property_search .nexus-property-card .pb_listimage {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+    .Property_search .nexus-property-card .pb_listimage a {
+        display: block;
+        width: 100%;
+    }
+    .Property_search .nexus-property-card .pb_listimage img {
+        display: block;
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 9px;
+    }
+    .Property_search .nexus-property-card .ps-content {
+        min-width: 0;
+        width: 100%;
+    }
+    /* Move existing selection/favorite/share controls to a compact row. */
+    .Property_search .nexus-property-card .ps-content > .d-flex {
+        justify-content: flex-end !important;
+        margin-bottom: 4px;
+    }
+    .Property_search .nexus-property-card .ps-content > .d-flex > .list_price:empty {
+        display: none;
+    }
+    .Property_search .nexus-property-card .shareicons {
+        max-width: 100%;
+        min-width: 0;
+    }
+    .Property_search .nexus-property-card .shareicons .list-inline {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 4px;
+        padding: 0;
+        margin: 0;
+    }
+    .Property_search .nexus-property-card .shareicons .list-inline-item {
+        margin: 0;
+    }
+    .Property_search .nexus-property-card .shareicons .btn {
+        margin: 0;
+        font-size: 11px;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-labeled {
+        max-width: 120px;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-labeled b {
+        font-size: 11px;
+    }
+    .Property_search .nexus-property-card .ps-heading {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 5px 0 7px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        white-space: normal;
+    }
+    .Property_search .nexus-property-card .sqft_details,
+    .Property_search .nexus-property-card .sqft_details ul {
+        max-width: 100%;
+        min-width: 0;
+    }
+    .Property_search .nexus-property-card .sqft_details .list-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 9px;
+        border: 0;
+    }
+    .Property_search .nexus-property-card .sqft_details .list-group-item {
+        width: auto;
+        max-width: 100%;
+        min-width: 0;
+        flex: 0 1 auto;
+        padding: 0 8px 0 0;
+        border: 0;
+        border-right: 1px solid #e2e8f0;
+        background: transparent;
+    }
+    .Property_search .nexus-property-card .sqft_details .list-group-item p {
+        margin: 0;
+        font-size: 10px;
+        color: #64748b;
+    }
+    .Property_search .nexus-property-card .sqft_details .list-group-item h6 {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.35;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+    .Property_search .nexus-property-card .ps-content > div:last-child p {
+        margin: 7px 0 0;
+        color: #475569;
+        overflow-wrap: anywhere;
+    }
+    .Property_search .nexus-property-card .nearby {
+        margin-top: 9px;
+        max-width: 100%;
+        overflow: hidden;
+    }
+    .Property_search .nexus-property-card .nearby .list-inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 7px;
+        margin: 0;
+    }
+    .Property_search .nexus-property-card .nearby .list-inline-item {
+        margin: 0;
+        max-width: 100%;
+    }
+    /* Price and buttons are placed horizontally under the details. */
+    .Property_search .nexus-property-card .ps-rightside {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+        padding-top: 6px;
+        border-top: 1px solid #edf2f7;
+        background: transparent;
+    }
+    .Property_search .nexus-property-card .ps-rightside .list_price {
+        align-items: flex-start !important;
+        text-align: left !important;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+    }
+    .Property_search .nexus-property-card .ps-rightside .list_price h2 {
+        font-size: 19px;
+        font-weight: 700;
+        color: #d51c26;
+        margin: 0;
+        white-space: nowrap;
+    }
+    .Property_search .nexus-property-card .badge-wave-outline {
+        font-size: 10px;
+        padding: 3px 7px;
+        animation: none;
+        box-shadow: none;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        text-align: left !important;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher > li {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+        margin: 0 !important;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher button {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-width: 0;
+        min-height: 34px;
+        margin: 0;
+        padding: 5px 4px !important;
+        border-radius: 7px;
+        font-size: 11px;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher button span {
+        flex-grow: 0 !important;
+        text-align: center !important;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher button img {
+        width: 15px !important;
+        margin-left: 3px !important;
+    }
+}
+
+/* Narrower desktop windows: protect content from overlapping. */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .Property_search .nexus-property-card .ps-wrap {
+        grid-template-columns: minmax(110px, 34%) minmax(0, 1fr);
+        gap: 9px;
+    }
+    .Property_search .nexus-property-card .pb_listimage img {
+        height: 155px;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small screens keep the application's existing mobile layout. */
+@media (max-width: 991.98px) {
+    .property-map-container {
+        height: 360px;
+    }
+}
+
+/* ==========================================
+   8. COMPACT CARD: SHOW PRICE + ACTIONS ABOVE NEARBY
+   ========================================== */
+@media (min-width: 992px) {
+    /* All three card sections use the full available left-panel width. */
+    .Property_search .nexus-property-card {
+        padding: 9px 10px;
+        margin-bottom: 10px;
+    }
+    .Property_search .nexus-property-card .nexus-card-row {
+        gap: 5px;
+    }
+    .Property_search .nexus-property-card .ps-wrap {
+        grid-template-columns: minmax(115px, 36%) minmax(0, 1fr);
+        gap: 10px;
+    }
+    .Property_search .nexus-property-card .pb_listimage img {
+        height: 150px;
+    }
+    /* Controls remain functional but take much less vertical space. */
+    .Property_search .nexus-property-card .ps-content > .d-flex {
+        margin-bottom: 0;
+        min-height: 27px;
+    }
+    .Property_search .nexus-property-card .shareicons .list-inline {
+        flex-wrap: nowrap;
+        gap: 3px;
+    }
+    .Property_search .nexus-property-card .shareicons input[type="checkbox"] {
+        width: 15px !important;
+        height: 15px !important;
+        vertical-align: middle;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-labeled {
+        height: 27px;
+        padding: 1px 4px !important;
+        display: inline-flex;
+        align-items: center;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-labeled .btn-label {
+        left: 0;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-labeled .btn-label > div {
+        height: 21px !important;
+        margin-left: 0 !important;
+        background: transparent !important;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-labeled img {
+        width: 18px !important;
+        height: 21px !important;
+        object-fit: contain;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-labeled b {
+        font-size: 9px;
+        margin-left: 3px !important;
+    }
+    .Property_search .nexus-property-card .shareicons .btn-primary {
+        height: 27px;
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+    .Property_search .nexus-property-card .ps-heading {
+        font-size: 14px;
+        line-height: 1.25;
+        margin: 3px 0 5px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        white-space: normal;
+    }
+    .Property_search .nexus-property-card .sqft_details .list-group {
+        gap: 4px 5px;
+    }
+    .Property_search .nexus-property-card .sqft_details .list-group-item {
+        padding-right: 5px;
+    }
+    .Property_search .nexus-property-card .ps-content > div:last-child p {
+        margin-top: 3px;
+        font-size: 10px !important;
+        line-height: 1.3;
+    }
+    /* Price now appears immediately after the main image/details row. */
+    .Property_search .nexus-property-card .ps-rightside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px 10px;
+        padding-top: 5px;
+    }
+    .Property_search .nexus-property-card .ps-rightside .list_price {
+        flex: 0 0 auto;
+    }
+    .Property_search .nexus-property-card .ps-rightside .list_price h2 {
+        font-size: 17px;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher {
+        flex: 1 1 250px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+    }
+    .Property_search .nexus-property-card .dowloadbrocher button {
+        min-height: 30px;
+        padding: 3px !important;
+        font-size: 10px;
+    }
+    /* Nearby places are kept, but limited to a single tidy row. */
+    .Property_search .nexus-property-card .nearby {
+        grid-column: 1 / -1;
+        margin-top: 1px;
+        max-height: 25px;
+        overflow: hidden;
+    }
+    .Property_search .nexus-property-card .nearby .list-inline {
+        flex-wrap: nowrap;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    .Property_search .nexus-property-card .nearby .list-inline-item {
+        flex: 0 0 auto;
+    }
+    .Property_search .nexus-property-card .nearby p {
+        font-size: 10px;
+        margin: 0;
+    }
+}

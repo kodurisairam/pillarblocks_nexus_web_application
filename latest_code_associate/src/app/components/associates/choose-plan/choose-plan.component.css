@@ -69,5 +69,34 @@
   font-size: 0.9em;
   width:140px;
   margin-left: 10px;
+  
 
 }
+
+.billing-tabs {
+  display: flex;
+  width: fit-content;
+  padding: 4px;
+  background: #f1f1f1;
+  border-radius: 8px;
+  justify-content: center;
+   margin: 0 auto;
+
+}
+
+.billing-tabs button {
+  border: none;
+  background: transparent;
+  padding: 8px 150px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bolder;
+}
+
+.billing-tabs button.active {
+  background:  #007bff;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+

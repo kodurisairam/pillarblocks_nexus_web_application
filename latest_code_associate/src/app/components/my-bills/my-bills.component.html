@@ -1,0 +1,15 @@
+<router-outlet></router-outlet>
+
+<div (click)="toggleMenu('myBills')">
+  
+</div>
+
+<div *ngIf="openMenu === 'myBills'">
+  <a routerLink="/My-Bills/successful">
+    Successful Payments
+  </a>
+
+  <a routerLink="/My-Bills/failed">
+    Failed Payments
+  </a>
+</div>

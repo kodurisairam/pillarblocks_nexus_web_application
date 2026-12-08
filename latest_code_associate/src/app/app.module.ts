@@ -33,6 +33,10 @@ import { NexusNetworkComponent } from './components/nexus-network/nexus-network.
 import { EditRentSidebarComponent } from './components/EDIT-RENT-PROPERTIES/edit-rent-sidebar/edit-rent-sidebar.component';
 import { FeedbackComponent } from './components/feedback/feedback.component';
 import { MobileHeaderComponent } from './shared/components/mobile-header/mobile-header.component';
+import { MyBillsComponent } from './components/my-bills/my-bills.component';
+import { SuccessfulPaymentsComponent } from './components/my-bills/successful-payments/successful-payments.component';
+import { FailedPaymentsComponent } from './components/my-bills/failed-payments/failed-payments.component';
+import { ReferralBannerComponent } from './components/referral-banner/referral-banner.component';
 // import { SwiperModule } from 'swiper/angular';
 
 // import { SalesComponent } from './components/vendor/sales/sales.component';
@@ -128,6 +132,10 @@ import { MobileHeaderComponent } from './shared/components/mobile-header/mobile-
     NexusNetworkComponent,
     EditRentSidebarComponent,
     FeedbackComponent,
+    MyBillsComponent,
+    SuccessfulPaymentsComponent,
+    FailedPaymentsComponent,
+     ReferralBannerComponent
 
     
     // SalesComponent,

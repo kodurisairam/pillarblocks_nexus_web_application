@@ -180,9 +180,9 @@ body {
 }
 
 #wrapper #content-wrapper {
-  background-color: #eff2f5;
-  width: 100%;
-  height: 100vh;
+    background-color: #eff2f5;
+    width: calc(100% - 14rem);
+    height: 100vh;
 }
 
 #wrapper #content-wrapper-login {

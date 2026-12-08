@@ -1,4 +1,11 @@
-import { Component, OnInit, ChangeDetectorRef, Inject, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectorRef,
+  Inject,
+  PLATFORM_ID,
+  HostListener
+} from '@angular/core';
 import { RouterExtService } from './common/services/router-ext.service';
 import { RsbLookupModel } from './common/model/rsb-lookup.model';
 import { isPlatformBrowser } from '@angular/common';
@@ -71,8 +78,7 @@ export class AppComponent implements OnInit {
   }
   
   ngOnInit() {
-    this.isMobileLayout = window.innerWidth <= 1024;
-    window.onresize = () => this.isMobileLayout = window.innerWidth <= 1024;
+    this.updateLayout();
     // this.routerSubscription = this.router.events.subscribe((val) => {
     //   if (val instanceof NavigationEnd) {
     //     const myProfileIncomplete = val.url.indexOf('/myTeam');
@@ -96,6 +102,17 @@ export class AppComponent implements OnInit {
     //   }})
   
   }
+
+  @HostListener('window:resize')
+onWindowResize(): void {
+  this.updateLayout();
+}
+
+updateLayout(): void {
+  if (this.lookupModel.isBrowser) {
+    this.isMobileLayout = window.innerWidth <= 1024;
+  }
+}
   // ngOnDestroy(): void {
   //   this.clearInterval();
   // }

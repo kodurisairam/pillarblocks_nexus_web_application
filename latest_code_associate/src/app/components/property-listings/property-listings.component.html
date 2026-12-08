@@ -112,14 +112,24 @@
             </ul>
           </li>
         </ul>
+        <div class="listings-toolbar-sort">
+  <label for="propertySort">Sort by:</label>
+  <select
+    id="propertySort"
+    class="form-select"
+    (change)="sortBy('price', $event)">
+    <option value="0">Price: Low to High</option>
+    <option value="1">Price: High to Low</option>
+  </select>
+</div>
       </div>
     </div>
   </div>
 </div>
 <section class="Property_search" *ngIf="!isMobileLayout">
   <div class="container-fluid">
-    <div class="row">
-      <div class="col-lg-12 property_leftlist">
+    <div class="row nexus-results-row">
+     <div class="col-lg-6 property_leftlist nexus-list-panel">
         <div class="d-flex justify-content-between pagination_content">
           <p class="text-uppercase mb-0">Showing <span *ngIf="listings.length">1</span> - {{listings.length}} of
             {{count}}</p>
@@ -128,19 +138,6 @@
               {{selectedModule.moduleName ? selectedModule.moduleName : ''}}</h1>
           </div>
 
-          <div class="sorting">
-            <div class="row align-items-center">
-              <div class="col-auto">
-                <p class="mb-0">Sort by: </p>
-              </div>
-              <div class="col-auto">
-                <select class="form-select" (change)="sortBy('price', $event)">
-                  <option value="0">Price: Low to High</option>
-                  <option value="1">Price: High to Low</option>
-                </select>
-              </div>
-            </div>
-          </div>
         </div>
         <div *ngIf="selectedProp" [ngClass]="{'fixed-header': isFixed}" class="fixed-header">
           <p
@@ -162,9 +159,10 @@
           </p>
         </div>
 
-        <div class="pb_listItems" *ngFor="let property of listings; let propIndex = index;">
+        <div class="pb_listItems nexus-property-card"
+     *ngFor="let property of listings; let propIndex = index;">
 
-          <div class="row">
+          <div class="row nexus-card-row">
 
             <div class="col-sm-9 col-lg-9 morder-2">
 
@@ -293,28 +291,6 @@
                 </div>
               </div>
 
-              <div class="bottomDiv morder-last nearby"
-                *ngIf="property.locationHighlights && getLocationLength(property.locationHighlightsNew) > 0">
-                <ul class="list-inline">
-                  <li class="list-inline-item">
-                    <p><img src="assets/img/location.svg" alt="places">
-                      {{getLocationLength(property.locationHighlightsNew)}}
-                      nearby places:</p>
-                  </li>
-                  <ng-container *ngFor="let item of property.locationHighlightsNew | keyvalue">
-                    <ng-container *ngIf="item.value && item.value !== null">
-                      <li class="list-inline-item">
-                        <p class="bgpink">
-                          <img *ngIf="getIcon(item.key)" [src]="getIcon(item.key)" alt="places">{{ item.value }}
-                        </p>
-                      </li>
-                    </ng-container>
-                  </ng-container>
-
-
-                </ul>
-
-              </div>
             </div>
             <div class="col-sm-3 col-lg-3 morder-1">
               <div class="ps-rightside">
@@ -331,7 +307,7 @@
                       <h2 class="mb-0 me-2">
                           {{ property.price | rsbcurrency : property.priceType }}
                       </h2><div>
-                        <span class="badge badge-wave-outline">{{ property.commision }}{{ property.commision.toString().includes('%') ? '' : '%' }}</span>
+                        <span class="badge badge-wave-outline">{{ property.commision }}{{ (property.commision || '').toString().includes('%') ? '' : '%' }}</span>
 
                       </div>
                   </div>
@@ -357,8 +333,8 @@
                     <button class="btnbrocher" (click)="contactOwner(property)">Get Deal</button>
                   </li>
                   <li class="list-inline-item" style="display: flex; align-items: center;">
-                    <button class="reqvisitbtn" style="display: flex; align-items: center; width: 100%;">
-                      <span (click)="requestSiteVisit(property)" style="flex-grow: 1; text-align: left;">
+                    <button class="reqvisitbtn" style="display: flex; align-items: center; width: 100%;" (click)="requestSiteVisit(property)">
+                      <span style="flex-grow: 1; text-align: left;">
                         Schedule a Visit
                       </span>
                       <span style="display: flex; align-items: center;">
@@ -392,10 +368,42 @@
                 </ul>
               </div>
             </div>
+              <div class="bottomDiv morder-last nearby"
+                *ngIf="property.locationHighlights && getLocationLength(property.locationHighlightsNew) > 0">
+                <ul class="list-inline">
+                  <li class="list-inline-item">
+                    <p><img src="assets/img/location.svg" alt="places">
+                      {{getLocationLength(property.locationHighlightsNew)}}
+                      nearby places:</p>
+                  </li>
+                  <ng-container *ngFor="let item of property.locationHighlightsNew | keyvalue">
+                    <ng-container *ngIf="item.value && item.value !== null">
+                      <li class="list-inline-item">
+                        <p class="bgpink">
+                          <img *ngIf="getIcon(item.key)" [src]="getIcon(item.key)" alt="places">{{ item.value }}
+                        </p>
+                      </li>
+                    </ng-container>
+                  </ng-container>
+
+
+                </ul>
+
+              </div>
           </div>
         </div> <!---Pb_listItems-->
 
       </div> <!--end  of col-9-->
+      <!-- RIGHT SIDE: ADD GOOGLE MAP HERE -->
+      <div class="col-lg-6 nexus-map-panel">
+        <div class="property-map-container">
+          <agm-map
+            [latitude]="17.3850"  
+            [longitude]="78.4867"
+            [zoom]="11">
+          </agm-map>
+        </div>
+      </div>
 
     </div>
   </div>

@@ -10,8 +10,17 @@
 rsb-sidebar {
     background: #0167cc;
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;padding-top: 0;}
+html, body {
+    height: 100%;
+    max-width: 100%;
+    
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    padding-top: 0;
+}
 .addon {
     background: #ffc107;
     color: black;

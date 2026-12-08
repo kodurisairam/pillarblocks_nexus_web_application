@@ -1,847 +1,992 @@
-
-
-    <!-- Begin Page Content -->
+<!-- Begin Page Content -->
 <div class="container" style="max-width:1120px" *ngIf="!isMobileLayout">
-        <div class="d-sm-flex align-items-center justify-content-between mb-4">
-            <h2 class="mb-0">Dashboard</h2>
-            <div>
-              <span class="badge badge-wave-outline">WAVE</span>
+  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h2 class="mb-0">Dashboard</h2>
+    <div>
+      <span class="badge badge-wave-outline"></span>
+    </div>
+    <div *ngIf="lastLoginDate" style="float: right;">
+      <div>
+        <p><span style="color:green">Last Login Time:</span>{{ lastLoginDate | date: 'fullDate' }} {{ lastLoginDate |
+          date: 'shortTime' }}</p>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== FIXED LAYOUT STRUCTURE ==================== -->
+  <div class="earn-commission-container mb-4">
 
-              </div>
-            <div *ngIf="lastLoginDate" style="float: right;">
-              <div>
-                <p><span style="color:green">Last Login Time:</span>{{ lastLoginDate | date: 'fullDate' }} {{ lastLoginDate | date: 'shortTime' }}</p>
-              </div>
+
+
+    <!-- 🌟 ADDED HERE: LAST 24 HOURS METRIC CARDS (JUST ABOVE SLIDER BOX)         -->
+    <!-- ========================================================================= -->
+    <div class="row mb-3 mx-0 px-0 match-container-grid">
+
+      <!-- Rent 24h Card -->
+      <div class="col-6 pl-0 pr-2">
+        <div class="metric-24h-card pb-rent-card">
+          <div class="card-top-content">
+            <div class="metric-text-group">
+              <span class="metric-title text-muted">Rent</span>
+              <h2 class="metric-value font-weight-bold mb-0">8</h2>
             </div>
-        </div>
-        
-        <div class="row pb-top-layout">
-            <div class="col-xl-4 col-md-4 mb-4">
-                <div class="bg-purple rounded overflow-hidden">
-                    <div class="px-4 pt-4 d-flex align-items-center">
-                        <i class="ri-shopping-bag-line text-white display-3"></i>
-                        <div class="ml-4">
-                            <p class="text-white text-uppercase small mb-2">Sales</p>
-                            <h3 class="text-white h4 font-weight-bold" *ngIf="assMobile">₹ 46500000</h3>
-                            <h3 class="text-white h4 font-weight-bold" *ngIf="!assMobile">0.00</h3>
-                            <p class="text-white small" *ngIf="assMobile">3.5% Higher than last month</p>
-                            <p class="text-white small" *ngIf="!assMobile">0% higher than last month</p>
-                       
-                          </div>
-                    </div>
-                    
-                    <div class="bg-boxes">
-                        <svg width="420" height="50">
-                          <rect x="0" y="30" width="130" height="20" fill="rgba(255, 255, 255, 0.5)"></rect>
-                          <rect x="138" y="19" width="130" height="31" fill="rgba(255, 255, 255, 0.5)"></rect>
-                          <rect x="280" y="0" width="130" height="50" fill="rgba(255, 255, 255, 0.5)"></rect>
-                        </svg>
-                    </div>
-                </div>
-            </div> <!--bg-purple-->
-            <div class="col-xl-4 col-md-4 mb-4">
-                <div class="bg-success rounded overflow-hidden">
-                    <div class="px-4 pt-4 d-flex align-items-center">
-                        <i class="bi bi-cash text-white display-3"></i>
-                        <div class="ml-4">
-                            <p class="text-white text-uppercase small mb-2">Self Commision</p>
-                            <h3 class="text-white h4 font-weight-bold" *ngIf="assMobile">₹ 285000</h3>
-                            <h3 class="text-white h4 font-weight-bold" *ngIf="!assMobile">0.00</h3>
-                            <p class="text-white small" *ngIf="assMobile">2% Higher than last month</p>
-                            <p class="text-white small" *ngIf="!assMobile">0% higher than last month</p>
-                       
-                          </div>
-                    </div>
-                    
-                    <div class="bg-boxes">
-                        <svg width="420" height="50">
-                          <rect x="0" y="30" width="130" height="20" fill="rgba(255, 255, 255, 0.5)"></rect>
-                          <rect x="138" y="19" width="130" height="31" fill="rgba(255, 255, 255, 0.5)"></rect>
-                          <rect x="280" y="0" width="130" height="50" fill="rgba(255, 255, 255, 0.5)"></rect>
-                        </svg>
-                    </div>
-                </div>
-            </div> <!--bg-success-->
-            <div class="col-xl-4 col-md-4 mb-4">
-                <div class="bg-ornage rounded overflow-hidden">
-                    <div class="px-4 pt-4 d-flex align-items-center">
-                        <i class="ri-medal-line text-white display-3"></i>
-                        <div class="ml-4">
-                            <p class="text-white text-uppercase small mb-2">Team Commision</p>
-                            <h3 class="text-white h4 font-weight-bold" *ngIf="assMobile">₹ 180000</h3>
-                            <h3 class="text-white h4 font-weight-bold" *ngIf="!assMobile">0.00</h3>
-                            <p class="text-white small" *ngIf="assMobile">13% Higher than last month</p>
-                            <p class="text-white small" *ngIf="!assMobile">0% higher than last month</p>
-                       
-                          </div>
-                    </div>
-                    
-                    <div class="bg-boxes">
-                        <svg width="420" height="50">
-                          <rect x="0" y="30" width="130" height="20" fill="rgba(255, 255, 255, 0.5)"></rect>
-                          <rect x="138" y="19" width="130" height="31" fill="rgba(255, 255, 255, 0.5)"></rect>
-                          <rect x="280" y="0" width="130" height="50" fill="rgba(255, 255, 255, 0.5)"></rect>
-                        </svg>
-                    </div>
-                </div>
-            </div> <!--bg-success-->
-        </div>
-
-
-        <!-- Page Heading -->
-        <!-- <div class="d-sm-flex align-items-center justify-content-between mb-4">
-            <h2 class="mb-0">Dashboard</h2>
-
-        </div> -->
-        <!-- <p *ngIf="lastLoginTime">Last Login: {{ lastLoginTime | date:'short' }}</p>
-        <p *ngIf="lastLoginTime">Last Login Time: {{ lastLoginTime | date:'shortTime' }}</p> -->
-
-
-
-
-        <!-- Content Row -->
-       
-        <div class="row pb-top-layout">
-            <ng-container *ngFor="let countDash of countData">
-                <div class="col-xl-3 col-md-6 mb-4">
-                    <div class="h-100 py-2" [ngClass]="getDynamicClass(countDash)">
-                        <div class="card-body">
-
-                            <div class="row no-gutters align-items-center">
-                            
-                              <img class="card-img-top" style="max-width: 50%;height:78px" [src]="getImage(countDash.moduleName)" alt="Card image">
-                            
-                              <div class="col mr-2">
-                                <h6 class="mb-1"><b>{{countDash.moduleName}}</b></h6>
-                                <h5>{{countDash.property_count ? countDash.property_count : countDash.projects_count ?
-                                  countDash.projects_count : countDash.pg_count ? countDash.pg_count : 0 }}</h5>
-                            
-                              </div>
-                            </div>
-                            
-                           
-                        </div>
-                    </div>
-                </div>
-            </ng-container>
-
-            <div class="col-xl-3 col-md-6 mb-4">
-                <div class="h-100 py-2 pb-leads">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                          <img class="card-img-top" style="max-width: 50%;height:78px" src="assets/mobile/img/leader.png" alt="Card image">
-
-                            <div class="col mr-2">
-                                <h6 class="mb-1"><b>Total Leads</b></h6>
-                                <h5>{{leadsCount}}</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="icon-circle-window circle-rent">
+              <i class="ri-home-4-line"></i>
             </div>
-            <div class="col-xl-3 col-md-6 mb-4">
-              <div class="h-100 py-2 pb-leads" style="background:rgb(159, 238, 248)">
-                  <div class="card-body">
-                      <div class="row no-gutters align-items-center">
-                        <div class="col mr-2" *ngIf="renewalDate">
-                          <h4 class="mb-1">My Current Plan</h4>
-                          <h5>Renewal Date :</h5>
-                          <h5>{{renewalDate}}</h5>
-                      </div>
-                      <div class="col mr-2"  *ngIf="!renewalDate">
-                          <h5 class="mb-1">My Current Plan</h5>
-                          <h6>Renewal Date :<button (click)="gotoChoosePlan()" style="background-color: rgb(219, 86, 130);width: 200px;height: auto; color:white">Buy A Plan</button> </h6>
-                      </div>
-                      </div>
-                  </div>
-              </div>
           </div>
-           
-            <!-- <div class="col-xl-4 col-md-4 mb-4">
-                <div class="h-100 py-2 pb-current">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2" *ngIf="renewalDate">
-                                <h4 class="mb-1">My Current Plan</h4>
-                                <h5>Renewal Date : {{renewalDate}}</h5>
-                            </div>
-                            <div class="col mr-2" *ngIf="!renewalDate">
-                                <h4 class="mb-1">My Current Plan</h4>
-                                <h5>Renewal Date :<span (click)="gotoChoosePlan()" style="background-color: rgb(219, 86, 130);width: 200px;height: auto; color:white">Buy A Plan</span> </h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-            <!-- <div class="col-xl-4 col-md-4 mb-4" *ngIf="lastLoginDate">
-                <div class="h-100 py-2 pb-current">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <h4 class="mb-1">Last Login Time</h4>
-                                <h5>{{ lastLoginDate | date: 'fullDate' }} {{ lastLoginDate | date: 'shortTime' }}</h5>
-            
-                            </div>
-                          
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-          
-           
+          <div class="card-bottom-status">
+            <span class="live-dot dot-rent">
+              <span class="ping-ring"></span>
+            </span>
+            <span class="status-label">Last 24 hours</span>
+          </div>
         </div>
-        <!-- Content Row -->
-        <div class="row">
-            <div class="col-xl-12 col-lg-12">
-                <div class="all-leads mt-5">
-                    <div class="card shadow mb-4">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <form>
-                                    <h3 class="d-inline-block mr-3 mb-0">
-                                      All Leads <span class="badge badge-pill badge-secondary">{{leadsCount}}</span>
-                                    </h3>
-                                    <div class="custom-control custom-control-inline">
-                                      <select class="form-control" [(ngModel)]="selectedModule" id="moduleSelect" (change)="changeMainModule($event.target.value)">
-                                        <option value="properties">Properties</option>
-                                        <option value="projects">Projects</option>
-                                        <option value="pg/hostels">PG/Hostels</option>
-                                      </select>
-                                      <i class="bi bi-chevron-down position-absolute" style="right: 5px; top: 10px;"></i> 
+      </div>
 
-                                    </div>
-                                  
-                                    <div class="custom-control custom-radio custom-control-inline">
-                                      <input type="radio" id="leadsRadio" name="leads" value="leads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                      Leads
-                                    </div>
-                                    <div class="custom-control custom-radio custom-control-inline">
-                                      <input type="radio" id="dealLeadsRadio" name="leads" value="dealLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                      Deal Leads
-                                    </div>
-                                    <div class="custom-control custom-radio custom-control-inline">
-                                      <input type="radio" id="siteVisitLeadsRadio" name="leads" value="siteVisitLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                      Site Visit Leads
-                                    </div>
-                                    <div class="custom-control custom-radio custom-control-inline">
-                                      <input type="radio" id="emiLeadsRadio" name="leads" value="emiLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                      EMI Leads
-                                    </div>
-                                    <div class="custom-control custom-radio custom-control-inline mr-1">
-                                        <input type="radio" id="videoCallRadio" name="leads" value="videoCall" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                        Video Call
-                                      </div>
+      <!-- Sale 24h Card -->
+      <div class="col-6 pr-0 pl-2">
+        <div class="metric-24h-card pb-sale-card">
+          <div class="card-top-content">
+            <div class="metric-text-group">
+              <span class="metric-title text-muted">Sale</span>
+              <h2 class="metric-value font-weight-bold mb-0">10</h2>
+            </div>
+            <div class="icon-circle-window circle-sale">
+              <i class="ri-price-tag-3-line"></i>
+            </div>
+          </div>
+          <div class="card-bottom-status">
+            <span class="live-dot dot-sale">
+              <span class="ping-ring"></span>
+            </span>
+            <span class="status-label">Last 24 hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-                                
-                                  </form>
-                                  <input type="text" class="form-control d-inline-block" style="width: 100px;" placeholder="Search">
 
-                                  
-                           
-                            </div>
-                            <div class="table-responsive">
-                                <table class="table table-hover table-responsive agent-table">
-                                <thead class="">
-                                    <tr>
-                                        <th>S.No</th>
-                                        <th>Property Id</th>
 
-                                        <th>Client Name</th>
-                                        <th>Mobile Number</th>
-                                        <th>Email ID</th>
-                                        <th>Date Added</th>
-                                        <th>Property Type</th>
-                                        <th>Property Value</th>
+    <!-- Header Row: Aligns Title Left and Refer Pill Button Right -->
+    <div class="earn-header-line mb-3">
+      <h3 class="section-title mb-0 font-weight-bold">Earn Commission</h3>
+      <button class="refer-pill-button ripple-active-btn" [routerLink]="['/referrals']">
+        <span class="currency-badge">₹</span>
+        <span class="button-label">Refer &rarr; ₹500</span>
+        <span class="ripple-wave wave-1"></span>
+        <span class="ripple-wave wave-2"></span>
+      </button>
+    </div>
 
-                                        <th>Follow up Date</th>
-                                        <th>Status</th>
-                                        <!-- <th>Remarks</th>
+    <!-- 4 Compact Side-by-Side Static Cards Grid Row -->
+    <div class="row mx-0 px-0 match-container-grid">
+
+      <!-- Buy Commission Card -->
+      <div class="col-6 col-md-3 pl-0 pr-2 mb-3 px-md-2">
+        <div class="compact-commission-item border-buy">
+          <div class="item-inner-content">
+            <div class="small-circle-box circle-buy">
+              <span style="font-style: normal; font-size: 1.15rem;">🏠</span>
+            </div>
+            <div class="item-text-details">
+              <span class="item-label text-muted">Buy Commission</span>
+              <h5 class="item-status mb-0 font-weight-bold text-truncate">Details Unavailable</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rent Commission Card -->
+      <div class="col-6 col-md-3 pr-0 pl-2 mb-3 px-md-2">
+        <div class="compact-commission-item border-rent">
+          <div class="item-inner-content">
+            <div class="small-circle-box circle-rent">
+              <span style="font-style: normal; font-size: 1.15rem;">🔑</span>
+            </div>
+            <div class="item-text-details">
+              <span class="item-label text-muted">Rent Commission</span>
+              <h5 class="item-status mb-0 font-weight-bold text-truncate">Details Unavailable</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plot & Land Commission Card -->
+      <div class="col-6 col-md-3 pl-0 pr-2 mb-3 px-md-2 pl-md-2">
+        <div class="compact-commission-item border-plot">
+          <div class="item-inner-content">
+            <div class="small-circle-box circle-plot">
+              <span style="font-style: normal; font-size: 1.15rem;">🏞️</span>
+            </div>
+            <div class="item-text-details">
+              <span class="item-label text-muted">Plot & Land</span>
+              <h5 class="item-status mb-0 font-weight-bold text-truncate">Details Unavailable</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commercial Commission Card -->
+      <div class="col-6 col-md-3 pr-0 pl-2 mb-3 px-md-2 pr-md-0">
+        <div class="compact-commission-item border-commercial">
+          <div class="item-inner-content">
+            <div class="small-circle-box circle-commercial">
+              <span style="font-style: normal; font-size: 1.15rem;">🏢</span>
+            </div>
+            <div class="item-text-details">
+              <span class="item-label text-muted">Commercial</span>
+              <h5 class="item-status mb-0 font-weight-bold text-truncate">Details Unavailable</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="row pb-top-layout">
+    <div class="col-xl-4 col-md-4 mb-4">
+      <div class="bg-purple rounded overflow-hidden">
+        <div class="px-4 pt-4 d-flex align-items-center">
+          <i class="ri-shopping-bag-line text-white display-3"></i>
+          <div class="ml-4">
+            <p class="text-white text-uppercase small mb-2">Sales</p>
+            <h3 class="text-white h4 font-weight-bold" *ngIf="assMobile">₹ 46500000</h3>
+            <h3 class="text-white h4 font-weight-bold" *ngIf="!assMobile">0.00</h3>
+            <p class="text-white small" *ngIf="assMobile">3.5% Higher than last month</p>
+            <p class="text-white small" *ngIf="!assMobile">0% higher than last month</p>
+
+          </div>
+        </div>
+
+        <div class="bg-boxes">
+          <svg width="420" height="50">
+            <rect x="0" y="30" width="130" height="20" fill="rgba(255, 255, 255, 0.5)"></rect>
+            <rect x="138" y="19" width="130" height="31" fill="rgba(255, 255, 255, 0.5)"></rect>
+            <rect x="280" y="0" width="130" height="50" fill="rgba(255, 255, 255, 0.5)"></rect>
+          </svg>
+        </div>
+      </div>
+    </div> <!--bg-purple-->
+    <div class="col-xl-4 col-md-4 mb-4">
+      <div class="bg-success rounded overflow-hidden">
+        <div class="px-4 pt-4 d-flex align-items-center">
+          <i class="bi bi-cash text-white display-3"></i>
+          <div class="ml-4">
+            <p class="text-white text-uppercase small mb-2">Self Commision</p>
+            <h3 class="text-white h4 font-weight-bold" *ngIf="assMobile">₹ 285000</h3>
+            <h3 class="text-white h4 font-weight-bold" *ngIf="!assMobile">0.00</h3>
+            <p class="text-white small" *ngIf="assMobile">2% Higher than last month</p>
+            <p class="text-white small" *ngIf="!assMobile">0% higher than last month</p>
+
+          </div>
+        </div>
+
+        <div class="bg-boxes">
+          <svg width="420" height="50">
+            <rect x="0" y="30" width="130" height="20" fill="rgba(255, 255, 255, 0.5)"></rect>
+            <rect x="138" y="19" width="130" height="31" fill="rgba(255, 255, 255, 0.5)"></rect>
+            <rect x="280" y="0" width="130" height="50" fill="rgba(255, 255, 255, 0.5)"></rect>
+          </svg>
+        </div>
+      </div>
+    </div> <!--bg-success-->
+    <div class="col-xl-4 col-md-4 mb-4">
+      <div class="bg-ornage rounded overflow-hidden">
+        <div class="px-4 pt-4 d-flex align-items-center">
+          <i class="ri-medal-line text-white display-3"></i>
+          <div class="ml-4">
+            <p class="text-white text-uppercase small mb-2">Team Commision</p>
+            <h3 class="text-white h4 font-weight-bold" *ngIf="assMobile">₹ 180000</h3>
+            <h3 class="text-white h4 font-weight-bold" *ngIf="!assMobile">0.00</h3>
+            <p class="text-white small" *ngIf="assMobile">13% Higher than last month</p>
+            <p class="text-white small" *ngIf="!assMobile">0% higher than last month</p>
+
+          </div>
+        </div>
+
+        <div class="bg-boxes">
+          <svg width="420" height="50">
+            <rect x="0" y="30" width="130" height="20" fill="rgba(255, 255, 255, 0.5)"></rect>
+            <rect x="138" y="19" width="130" height="31" fill="rgba(255, 255, 255, 0.5)"></rect>
+            <rect x="280" y="0" width="130" height="50" fill="rgba(255, 255, 255, 0.5)"></rect>
+          </svg>
+        </div>
+      </div>
+    </div> <!--bg-success-->
+  </div>
+  <!-- Content Row -->
+
+  <div class="row pb-top-layout">
+    <ng-container *ngFor="let countDash of countData">
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="h-100 py-2" [ngClass]="getDynamicClass(countDash)">
+          <div class="card-body">
+
+            <div class="row no-gutters align-items-center">
+
+              <img class="card-img-top" style="max-width: 50%;height:78px" [src]="getImage(countDash.moduleName)"
+                alt="Card image">
+
+              <div class="col mr-2">
+                <h6 class="mb-1"><b>{{countDash.moduleName}}</b></h6>
+                <h5>{{countDash.property_count ? countDash.property_count : countDash.projects_count ?
+                  countDash.projects_count : countDash.pg_count ? countDash.pg_count : 0 }}</h5>
+
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="h-100 py-2 pb-leads">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <img class="card-img-top" style="max-width: 50%;height:78px" src="assets/mobile/img/leader.png"
+              alt="Card image">
+
+            <div class="col mr-2">
+              <h6 class="mb-1"><b>Total Leads</b></h6>
+              <h5>{{leadsCount}}</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="h-100 py-2 pb-leads" style="background:rgb(159, 238, 248)">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+
+            <!-- Displayed when user has an active paid plan -->
+            <div class="col mr-2" *ngIf="hasPaidPlan">
+              <h4 class="mb-1">My Current Plan</h4>
+              <!-- Added Plan Name display line here -->
+              <h5 class="font-weight-bold text-dark">{{currentPlanName}}</h5>
+
+              <h5>Renewal Date :</h5>
+              <h5>{{renewalDate}}</h5>
+            </div>
+
+            <!-- Displayed when user does NOT have a plan -->
+            <div class="col mr-2" *ngIf="!hasPaidPlan">
+              <h5 class="mb-1">My Current Plan</h5>
+              <!-- Added Plan Name fallback line here -->
+              <h6 class="text-muted">{{currentPlanName}}</h6>
+
+              <h6>Renewal Date :
+                <button (click)="gotoChoosePlan()"
+                  style="background-color: rgb(219, 86, 130); width: 200px; height: auto; color:white">
+                  Buy A Plan
+                </button>
+              </h6>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  <!-- Content Row -->
+  <div class="row">
+    <div class="col-xl-12 col-lg-12">
+      <div class="all-leads mt-5">
+        <div class="card shadow mb-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <form>
+                <h3 class="d-inline-block mr-3 mb-0">
+                  All Leads <span class="badge badge-pill badge-secondary">{{leadsCount}}</span>
+                </h3>
+                <div class="custom-control custom-control-inline">
+                  <select class="form-control" [(ngModel)]="selectedModule" id="moduleSelect"
+                    (change)="changeMainModule($event.target.value)">
+                    <option value="properties">Properties</option>
+                    <option value="projects">Projects</option>
+                    <option value="pg/hostels">PG/Hostels</option>
+                  </select>
+                  <i class="bi bi-chevron-down position-absolute" style="right: 5px; top: 10px;"></i>
+
+                </div>
+
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="leadsRadio" name="leads" value="leads" [(ngModel)]="selectedLeadType"
+                    (change)="onRadioChange($event)">
+                  Leads
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="dealLeadsRadio" name="leads" value="dealLeads" [(ngModel)]="selectedLeadType"
+                    (change)="onRadioChange($event)">
+                  Deal Leads
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="siteVisitLeadsRadio" name="leads" value="siteVisitLeads"
+                    [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
+                  Site Visit Leads
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="emiLeadsRadio" name="leads" value="emiLeads" [(ngModel)]="selectedLeadType"
+                    (change)="onRadioChange($event)">
+                  EMI Leads
+                </div>
+                <div class="custom-control custom-radio custom-control-inline mr-1">
+                  <input type="radio" id="videoCallRadio" name="leads" value="videoCall" [(ngModel)]="selectedLeadType"
+                    (change)="onRadioChange($event)">
+                  Video Call
+                </div>
+
+
+              </form>
+              <input type="text" class="form-control d-inline-block" style="width: 100px;" placeholder="Search">
+
+
+
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover table-responsive agent-table">
+                <thead class="">
+                  <tr>
+                    <th>S.No</th>
+                    <th>Property Id</th>
+
+                    <th>Client Name</th>
+                    <th>Mobile Number</th>
+                    <th>Email ID</th>
+                    <th>Date Added</th>
+                    <th>Property Type</th>
+                    <th>Property Value</th>
+
+                    <th>Follow up Date</th>
+                    <th>Status</th>
+                    <!-- <th>Remarks</th>
                                         <th>Edit/Save</th> -->
 
 
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr  *ngFor="let lead of tableRecords;let i= index"> 
-                                        <td>{{i+1}}</td>
-                                        <td>{{lead.propertyId}}</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let lead of tableRecords;let i= index">
+                    <td>{{i+1}}</td>
+                    <td>{{lead.propertyId}}</td>
 
-                                        <td>{{lead.personalDetails?.firstName?lead.personalDetails?.firstName : lead?.customerName  }}</td>
-                                        <td>{{lead.personalDetails?.mobile ? lead.personalDetails?.mobile : lead?.cmobile}}</td>
-                                        <td>{{lead.personalDetails?.email ? lead.personalDetails?.email : lead?.cemail }}</td>
-                                        <td>{{lead.createdAt | date: 'short'}}</td>
-                                        <td></td>
-                                        <td></td>
-                                        <td>{{lead.createdAt | date: 'short'}}</td>
-                                       
-                                        <td><input type="text" style="text-align: center;width:100px"  class="text text-success"  value="Success"  readonly></td>
-                                        <!-- <td></td>
+                    <td>{{lead.personalDetails?.firstName?lead.personalDetails?.firstName : lead?.customerName }}</td>
+                    <td>{{lead.personalDetails?.mobile ? lead.personalDetails?.mobile : lead?.cmobile}}</td>
+                    <td>{{lead.personalDetails?.email ? lead.personalDetails?.email : lead?.cemail }}</td>
+                    <td>{{lead.createdAt | date: 'short'}}</td>
+                    <td></td>
+                    <td></td>
+                    <td>{{lead.createdAt | date: 'short'}}</td>
+
+                    <td><input type="text" style="text-align: center;width:100px" class="text text-success"
+                        value="Success" readonly></td>
+                    <!-- <td></td>
                                         <td></td> -->
 
-                                        
-                                    </tr>
-                                   
-                                </tbody>
-                                </table>
-                            </div>
-                            <!-- <nav>
-                              <ul class="pagination">
-                                <li class="page-item">
-                                  <a class="page-link">Previous</a>
-                                </li>
-                                <li class="page-item" *ngFor="let page of getPageNumbers()">
-                                  <a class="page-link">{{page}}</a>
-                                </li>
-                                <li class="page-item">
-                                  <a class="page-link">Next</a>
-                                </li>
-                              </ul>
-                            </nav> -->
-                           
-                        </div>
-                    </div>
-                </div>
+
+                  </tr>
+
+                </tbody>
+              </table>
             </div>
+
+
+
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
 
 </div>
 <ng-container *ngIf="isMobileLayout">
-    <!-- <div class="mb-dashboard">
-        <div class="container">
-            <div class="row">
-                <ng-container *ngFor="let countDash of countData">
-                    <div class="col-6 col-md-4 col-xl-3">
-                        <div class="card order-card"  [ngClass]="getDynamicClass(countDash)">
-
-                            <img class="card-img-top" [src]="getImage(countDash.moduleName)" alt="Card image">
-                           
-                            <div class="card-img-overlay card-block">
-                                <h6>{{countDash.moduleName}}</h6>
-                                <h2>{{countDash.property_count ? countDash.property_count : countDash.projects_count ?
-                                        countDash.projects_count : countDash.pg_count ? countDash.pg_count : 0 }}</h2>
-                            </div>
-                        </div>
-                    </div>
-                </ng-container>
 
 
-                <div class="col-6 col-md-4 col-xl-3">
-                    <div class="card bg-c-pink order-card">
-                        <img class="card-img-top" src="assets/img/total-leads.png" alt="Card image">
-                        <div class="card-img-overlay card-block">
-                            <h6>Total Leads</h6>
-                            <h2>{{leadsCount}}</h2>
-                        </div>
-                    </div>
-                </div>
+  <div class="mb-bg-body pt-3">
 
-                <div class="col-12 col-md-12 col-xl-3">
-                    <div class="card bg-c-forest order-card">
-                        <img class="card-img-top" src="assets/img/plan.png" alt="Card image">
-                        <div class="card-img-overlay card-block" *ngIf="renewalDate">
-                            <h4>My Current Plan</h4>
-                            <h5>Renewal Date : {{renewalDate}}</h5>
-                        </div>
-                        <div class="card-img-overlay card-block" *ngIf="!renewalDate">
-                            <h4>My Current Plan</h4>
-                            <h5>Renewal Date : <span (click)="gotoChoosePlan()" style="background-color: rgb(219, 86, 130); color:white">Buy A Plan</span></h5>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="mb-dashboard">
 
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-12 col-lg-12">
-                    <div class="all-leads">
-                        <div class="card shadow mb-4">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <form>
-                                        <h3 class="d-inline-block mr-3 mb-0">All Leads <span class="badge badge-pill badge-secondary">{{leadsCount}}</span></h3>
-                              
-                                        <div class="custom-control custom-control-inline custom-select-wrapper">
-                                            <select class="form-control custom-select-icon" [(ngModel)]="selectedModule" id="moduleSelect" (change)="changeMainModule($event.target.value)">
-                                                <option [value]="properties">Properties</option>
-                                                <option value="projects">Projects</option>
-                                              <option value="pg/hostels">PG/Hostels</option>
-                                            </select>
-                                          </div>
-                                          
+      <!-- Android Membership Banner -->
 
-                                          <ng-container>
-                                            <span class="radio-group">
-                                              <label>
-                                                <input type="radio" id="leadsRadio" name="leads" value="leads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                                Leads
-                                              </label>
-                                              
-                                              <label>
-                                                <input type="radio" id="dealLeadsRadio" name="leads" value="dealLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                                Deal Leads
-                                              </label>
-                                              
-                                              <label>
-                                                <input type="radio" id="siteVisitLeadsRadio" name="leads" value="siteVisitLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                                Site Visit Leads
-                                              </label>
-                                              
-                                              <label>
-                                                <input type="radio" id="emiLeadsRadio" name="leads" value="emiLeads" [(ngModel)]="selectedLeadType" (change)="onRadioChange($event)">
-                                                EMI Leads
-                                              </label>
-                                            </span>
-                                          </ng-container>
-                                          
-                                       
-                                    </form>
-                         
-                                </div>
-    
-                                <div class="table-head-fixed" *ngIf="isMobileLayout">
-                                    <table class="table table-striped">
-                                        <thead class="table-dark">
-                                            <tr>
-                                                <th>Client Name</th>
-                                                <th>Mobile Number</th>
-                                                <th>Email ID</th>
-                                                <th>Date Added</th>
-                                                <th>Follow up Date</th>
-                                                <th>Status</th>
-                                            </tr>
-                                             
-                                        </thead>
-                                        <tbody>
-                                            <tr  *ngFor="let lead of tableRecords"> 
-                                                <td>{{lead.personalDetails?.firstName?lead.personalDetails?.firstName : lead?.customerName  }}</td>
-                                                <td>{{lead.personalDetails?.mobile ? lead.personalDetails?.mobile : lead?.cmobile}}</td>
-                                                <td>{{lead.personalDetails?.email ? lead.personalDetails?.email : lead?.cemail }}</td>
-                                                <td>{{lead.createdAt| date: 'dd-MM-yyyy'}}</td>
-                                                <td>{{lead.createdAt| date: 'dd-MM-yyyy'}}</td>
-                                               
-                                                    <td><input type="text" style="text-align: center;width:100px"  class="text text-success"  value="Success"  readonly></td>
-        
-                                                
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-    
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 pb-4 text-center">
-                    <small>All trademarks, logos and names are properties of their respective owners. Copyright © 2024 -
-                        All rights reserved.</small>
-                </div>
-            </div>
 
-        </div>
+      <!-- Android Membership Banner -->
 
-        <footer>
-            <nav class="navbar fixed-bottom bg-secondary">
-                <div class="container-fluid">
-                    <ul class="nav justify-content-center">
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="#">Terms & Conditions </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="#">Policy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="#">Home</a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </footer>
-    </div> -->
-    <!-- <header>
-        <div class="container-fluid bg-white fixed-top">
-          <div class="d-flex align-items-center justify-content-between py-3">
-              <img src="assets/img/icon/nexus-logo.png" alt="Pillar Blocks Logo">
-              <div>
-                  <i class="bi bi-bell-fill me-3"></i>
-                  <i class="bi bi-question-circle"></i>
-              </div>
-          </div>
-          </div>
-    </header> -->
-    
+      <div class="mobile-membership-banner" *ngIf="!hasPaidPlan">
 
-    <div class="mb-bg-body pt-3">
-        <div class="mb-dashboard">
-          <!-- Nexus my dashboard -->
-           <div class="nexus-dashboard mt-4 card">
-            <div class="container">
-              <h5 class="text-uppercase fw-bold">MY DASHBOARD</h5>
-              
-              
-              <div class="swiper my-dashboard-slider mb-nexus-container d-flex flex-wrap">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <ng-container *ngFor="let countDash of countData">
+        <i class="ri-sparkling-2-line"></i>
 
-                    <div class="mb-nexus-box" [ngClass]="getDynamicClassForMobile(countDash)">
-                      <img class="card-img-top" style="max-width: 70%;height:58px" [src]="getImage(countDash.moduleName)" alt="Card image">
+        <span class="membership-banner-text">
+          Hurry! Limited-time membership offer
+        </span>
 
-                      <h2>{{countDash.moduleName}}</h2>
-                      <p>{{countDash.property_count ? countDash.property_count : countDash.projects_count ?
-                        countDash.projects_count : countDash.pg_count ? countDash.pg_count : 0 }}</p>
-                    </div>
-                    </ng-container>
-                    <div class="mb-nexus-box full-green">
-                      <img class="card-img-top" style="max-width: 70%;height:48px" src="assets/mobile/img/leader.png" alt="Card image">
+        <button type="button" class="membership-buy-btn" (click)="gotoChoosePlan()">
+          Buy
+        </button>
 
-                      <h2>Leads</h2>
-                      <p>{{leadsCount}}</p>
-                    </div>          
-                    <div class="mb-nexus-box light-green" *ngIf="renewalDate">
-                      <h2>Plan Expiry</h2>
-                      <p class="text-primary"><strong>{{renewalDate}}</strong></p>
-                    </div>
-                    <div class="mb-nexus-box light-green" *ngIf="!renewalDate">
-                        <h2>Plan Expiry</h2>
-                        <h5>Renewal Date : <span (click)="gotoChoosePlan()" style="background-color: rgb(219, 86, 130); color:white">Buy A Plan</span></h5>
-                      </div>
-                  </div>
-                  <!-- <div class="swiper-slide">
-                    <div class="mb-nexus-box light-blue">
-                      <h2>Sale</h2>
-                      <p>(10)</p>
-                    </div>
-                    <div class="mb-nexus-box light-green">
-                      <h2>Rent</h2>
-                      <p>(06)</p>
-                    </div>
-                    <div class="mb-nexus-box light-red">
-                      <h2>Plot/Land</h2>
-                      <p>(14)</p>
-                    </div>
-                    <div class="mb-nexus-box light-pink">
-                      <h2>Commercial</h2>
-                      <p>(04)</p>
-                    </div> 
-                  </div> -->
-                </div>
-                <div class="swiper-pagination"></div>
-              </div>
-            </div>
-           </div>
-          <!-- Nexus Elite -->
-          <div class="nexus-elite m-2 mt-4 card">
-            <div class="container">
-            <h5 class="text-uppercase fw-bold">NEXUS ELITE</h5>
-              <div class="row text-center">
-                <div class="col-3" (click)="navigateToLoan()">
-                    <div class="icon">
-                      <img src="assets/img/icon/loan.png" alt="Loan">
-                    </div>
-                    <p>Loan</p>
-                </div>
-                <div class="col-3" (click)="navigateToProjectFinance()">
-                    <div class="icon">
-                      <img src="assets/img/icon/project-finance.png" alt="Project Finance">
-                    </div>
-                    <p>Project Finance</p>
-                </div>
-                <div class="col-3" (click)="navigateToCreditScore()">
-                    <div class="icon">
-                      <img src="assets/img/icon/credit-score.png" alt="Credit Score">
-                    </div>
-                    <p>Credit Score</p>
-                </div>
-                <div class="col-3" (click)="navigateToCreditCard()">
-                    <div class="icon">
-                      <img src="assets/img/icon/card.png" alt="Credit Card">
-                    </div>
-                    <p>Credit Card</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Nexus Prime -->
-          <!-- <div class="my-slider">
-            <div><img src="assets/img/bank1.png" alt="Image 1"></div>
-            <div><img src="assets/img/bank2.png" alt="Image 1"></div>
-            <div><img src="assets/img/bank1.png" alt="Image 1"></div>
-          </div>
-          
-          
-          <div class="slider-container">
-            <button class="prev" (click)="prevSlide()">‹</button>
-          
-            <div class="slider">
-              <img [src]="images[currentIndex$ | async]" alt="Image Slide">
-            </div>
-          
-            <button class="next" (click)="nextSlide()">›</button>
-          </div> -->
-          
-          <div class="nexus-prime m-2 mt-4 card">
-            <div class="container">
-            <h5 class="text-uppercase fw-bold">NEXUS PRIME</h5>
-            <div>
-              <h1>Hello</h1>
-              <swiper [navigation]="true" [pagination]="{ clickable: true }" class="mySwiper">
-                <ng-template swiperSlide *ngFor="let img of images">
-                  <img [src]="img" class="img-fluid" alt="Image" />
-                </ng-template>
-              </swiper>
-            </div>
-            
-              <div class="row text-center">
-                  <div class="col-4" (click)="navigateToInteriorDesign()">
-                      <div class="icon">
-                        <img src="assets/img/icon/interior-design.png" alt="Interior Design">
-                      </div>
-                      <p>Interior Design</p>
-                  </div>
-                  <div class="col-4" (click)="navigateToFurnishing()">
-                      <div class="icon">
-                        <img src="assets/img/icon/furnishing.png" alt="Furnishing">
-                      </div>
-                      <p>Furnishing</p>
-                  </div>
-                  <div class="col-4" (click)="navigateToHomeAutomation()">
-                      <div class="icon">
-                        <img src="assets/img/icon/home-automation.png" alt="Home Automation">
-                      </div>
-                      <p>Home Automation</p>
-                  </div>
-                  <div class="col-4" (click)="navigateToPackers()">
-                      <div class="icon">
-                        <img src="assets/img/icon/packers-movers.png" alt="Packers & Movers">
-                      </div>
-                      <p>Packers & Movers</p>
-                  </div>
-                  <div class="col-4" (click)="navigateToSolar()">
-                    <div class="icon">
-                      <img src="assets/img/icon/solar.png" alt="Solar">
-                    </div>
-                    <p>Solar</p>
-                  </div>
-                  <div class="col-4" (click)="navigateToCCtv()">
-                    <div class="icon">
-                      <img src="assets/img/icon/cctv.png" alt="CCTV">
-                    </div>
-                    <p>CCTV</p>
-                  </div>
-                  <div class="col-4" (click)="navigateToDigitalSurvery()">
-                    <div class="icon">
-                      <img src="assets/img/icon/digital-survey.png" alt="Digital Survery">
-                    </div>
-                    <p>Digital Survery</p>
-                  </div>            
-                  <div class="col-4" (click)="navigateToLandFencing()">
-                    <div class="icon">
-                      <img src="assets/img/icon/land-fencing.png" alt="Land Fencing">
-                    </div>
-                    <p>Land Fencing</p>
-                  </div>            
-                  <div class="col-4" (click)="navigateToPestControl()">
-                    <div class="icon">
-                      <img src="assets/img/icon/pest-control.png" alt="Pest Control">
-                    </div>
-                    <p>Pest Control</p>
-                  </div>            
-                  <div class="col-4" (click)="navigateToDrones()">
-                    <div class="icon">
-                      <img src="assets/img/icon/drones.png" alt="Drones">
-                    </div>
-                    <p>Drones</p>
-                  </div>                        
-                  <div class="col-4" (click)="navigateToPropertyinsurance()">
-                    <div class="icon">
-                      <img src="assets/img/icon/property-insurance.png" alt="Property insurance">
-                    </div>
-                    <p>Property insurance</p>
-                  </div>                        
-                  <div class="col-4" (click)="navigateToPrefabProperty()">
-                    <div class="icon">
-                      <img src="assets/img/icon/pre-fab-property.png" alt="Pre fab Property">
-                    </div>
-                    <p>Pre fab Property</p>
-                  </div>
-              </div>
-            </div>
-          </div>
-          <!-- Bottom Navigation -->
-          <div class="mb-bottom-menu fixed-bottom bg-white rounded d-flex justify-content-around py-2" *ngIf="bottomNav">
-            <a class="toggle position-relative" (click)="openSidebar()">
-              <img src="assets/img/icon/menu-line.png" class="img-fluid d-block" alt="menu-icon">
-              Menu
-            </a>
-            <a (click)="navigateToSearchProp()">
-              <img src="assets/img/icon/search-property-icon.png" class="img-fluid d-block" alt="search property">
-              Search Property
-            </a>
-            <a (click)="navigateToPostProp()">
-              <img src="assets/img/icon/add-property.png" class="img-fluid d-block" alt="Add property">
-              Ad Property
-            </a>
-            <a (click)="navigateToLeads()">
-              <img src="assets/img/icon/leads.png" class="img-fluid d-block" alt="Leads">
-              Leads
-            </a>
-            <a (click)="navigateToFavourite()">
-              <img src="assets/img/icon/favourite.png" class="img-fluid d-block" alt="Favourite">
-              Favourite
-            </a>
-          </div>
-          <div id="main-nav">
-            <ul class="nav">
-              <li class="head-nav">
-                <h5>Sign in <span class="badge rounded-pill bg-danger">Login in</span></h5>
-                <div class="d-flex align-items-center my-2">
-                  <img src="img/photo1.png" width="50px" alt="profile image pillarBlock" class="rounded-4 p-1 bg-white me-2">
-                  <h5>Sakshi G</h5>
-                </div>
-              </li>
-              <li class="nav-item active">
-                <a class="nav-link" href="dashboard.html">
-                    <img src="img/dashboard.svg" alt="Dashboard">
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/myproperty.svg" alt="myproperty">
-                    <span>My Properties</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/myproject.svg" alt="myproject">
-                    <span>My Projects</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/Viewed Leads.svg" alt="My Leads">
-                    <span>My Leads</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/Viewed Leads.svg" alt="Viewed Leads">
-                    <span>Viewed Leads</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/sale.svg" alt="Sales">
-                    <span>Sales</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/loan.svg" alt="Loans">
-                    <span>Loans</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/cibil.svg" alt="CIBIL Score">
-                    <span>CIBIL Score</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/projectfinance.svg" alt="Project Finance">
-                    <span>Project Finance</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/cctv.svg" alt="CCTV Enquiry">
-                    <span>CCTV Enquiry</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/Interior Design Enquiry.svg" alt="Interior Design Enquiry">
-                    <span>Interior Design Enquiry</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/Solar Enquiry.svg" alt="Solar Enquiry">
-                    <span>Solar Enquiry</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <img src="img/Reviews.svg" alt="Reviews & Ratings">
-                    <span>Reviews & Ratings</span>
-                </a>
-            </li>
-            </ul>
-            <ul class="bottom-nav">
-              <li class="notification-icon">
-                <a href="#">
-                  <i class="ri-notification-2-line"></i>
-                </a>
-              </li>
-              <li class="email-icon">
-                <a href="#">
-                  <i class="ri-question-line"></i>
-                </a>
-              </li>
-              <li class="setting-icon">
-                <a href="#">
-                  <i class="ri-settings-3-line"></i>
-                </a>
-              </li>
-              
-            </ul>
-          </div>
-          <!-- <footer>
-            <nav class="navbar bg-white fixed-bottom p-3 mb-home-bottom card">
-                
-                <ul class="nav">
-                  <li class="nav-item">
-                    <a class="toggle position-relative">
-                      <img src="assets/img/icon/menu-line.png" class="img-fluid d-block" alt="menu-icon">
-                      Home
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#">
-                      <img src="assets/img/icon/search-property-icon.png" class="img-fluid d-block" alt="search property">
-                      Search Property
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#">
-                      <img src="assets/img/icon/add-property.png" class="img-fluid d-block" alt="Add property">
-                      Add Property
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#">
-                      <img src="assets/img/icon/leads.png" class="img-fluid d-block" alt="Leads">
-                      Leads
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#">
-                      <img src="assets/img/icon/favourite.png" class="img-fluid d-block" alt="Favourite">
-                      Favourite
-                    </a>
-                  </li>
-                </ul>
-            </nav>
-          </footer> -->
-        </div>
       </div>
+
+      <section class="android-recent-listings">
+
+        <div class="recent-listings-heading">
+
+          <div class="recent-title">
+            Recent Listings
+            <span class="recent-new-badge">NEW</span>
+          </div>
+
+          <button type="button" class="recent-see-all" (click)="navigateToSearchProp()">
+            See all
+          </button>
+
+        </div>
+
+        <div class="recent-listings-grid">
+
+          <div class="recent-property-card" *ngFor="let card of recentListingCards">
+
+            <img *ngIf="card.images.length > 0" class="recent-property-image" [src]="card.images[card.activeIndex]"
+              [alt]="card.name">
+
+            <div class="recent-image-placeholder" *ngIf="card.images.length === 0">
+
+              <i class="ri-home-4-line"></i>
+
+            </div>
+
+            <div class="recent-slider-dots" *ngIf="card.images.length > 1">
+
+              <span *ngFor="let image of card.images; let i = index" [class.active]="i === card.activeIndex">
+              </span>
+
+            </div>
+
+            <div class="recent-property-label">
+              {{ card.name }} ({{ card.count }})
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Android Style Referral Banner -->
+      <!-- Android Style Referral Banner -->
+
+      <div class="android-referral-banner" *ngIf="showMobileReferralBanner">
+
+        <div class="android-referral-icon">
+          <i class="ri-gift-line"></i>
+        </div>
+
+        <div class="android-referral-content">
+          <h5>
+            {{ referralSlides[activeReferralIndex].title }}
+          </h5>
+
+          <p>
+            {{ referralSlides[activeReferralIndex].description }}
+          </p>
+
+          <!-- Referral carousel indicators -->
+
+          <div class="android-referral-dots">
+
+            <button type="button" *ngFor="let slide of referralSlides; let i = index" class="android-referral-dot"
+              [class.active]="i === activeReferralIndex" [attr.aria-label]="'Show referral slide ' + (i + 1)"
+              [attr.aria-pressed]="i === activeReferralIndex" (click)="activeReferralIndex = i">
+
+            </button>
+
+          </div>
+
+          <div class="android-referral-actions">
+
+            <button type="button" class="android-referral-later" (click)="showMobileReferralBanner = false">
+              Later
+            </button>
+
+            <button type="button" class="android-referral-button" [routerLink]="['/referrals']">
+              Refer now
+              <i class="ri-arrow-right-line"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+        <button type="button" class="android-referral-close" aria-label="Close referral banner"
+          (click)="showMobileReferralBanner = false">
+          <i class="ri-close-line"></i>
+        </button>
+
+      </div>
+
+      <!-- Android Style Earn Commission -->
+
+      <section class="mobile-earn-commission">
+
+        <h3 class="mobile-commission-heading">
+          Earn Commission
+        </h3>
+
+        <div class="mobile-commission-card">
+
+          <div class="mobile-commission-row">
+
+            <!-- Commission category icon -->
+
+            <div class="mobile-commission-icon" [style.background]="
+             mobileCommissionSlides[mobileCommissionIndex]
+               .iconBackground">
+
+              <div class="mobile-commission-icon-inner">
+
+                <i [ngClass]="
+            mobileCommissionSlides[mobileCommissionIndex]
+              .iconClass">
+                </i>
+
+              </div>
+
+            </div>
+
+            <!-- Commission information -->
+
+            <div class="mobile-commission-content">
+
+              <h5>
+                {{
+                mobileCommissionSlides[mobileCommissionIndex]
+                .title
+                }}
+              </h5>
+
+              <h4>
+                {{
+                mobileCommissionSlides[mobileCommissionIndex]
+                .amount || 'Commission details unavailable'
+                }}
+              </h4>
+
+              <p>*Per listing</p>
+
+            </div>
+
+          </div>
+
+          <!-- Commission indicator dots -->
+
+          <div class="mobile-commission-dots">
+
+            <button type="button" *ngFor="
+          let slide of mobileCommissionSlides;
+          let i = index
+        " class="mobile-commission-dot" [class.active]="i === mobileCommissionIndex"
+              [attr.aria-label]="'Show commission slide ' + (i + 1)" [attr.aria-pressed]="i === mobileCommissionIndex"
+              (click)="mobileCommissionIndex = i">
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+      <!-- End Earn Commission -->
+
+      <!-- Android Style Nexus Elite -->
+
+      <section class="android-nexus-elite">
+
+        <h3 class="android-section-heading">
+          Nexus Elite
+        </h3>
+
+        <div class="android-elite-grid">
+
+          <!-- Loan -->
+
+          <button type="button" class="android-elite-item" (click)="navigateToLoan()">
+
+            <img src="assets/img/icon/loan.png" alt="Loan">
+
+            <span>Loan</span>
+
+          </button>
+
+          <!-- Project Finance -->
+
+          <button type="button" class="android-elite-item" (click)="navigateToProjectFinance()">
+
+            <img src="assets/img/icon/project-finance.png" alt="Project Finance">
+
+            <span>Project Finance</span>
+
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- End Android Style Nexus Elite -->
+      <!-- Android Style Nexus Prime -->
+
+      <section class="android-nexus-prime">
+
+        <!-- Nexus Prime heading -->
+
+        <button type="button" class="android-prime-header" [attr.aria-expanded]="isMobilePrimeOpen"
+          (click)="isMobilePrimeOpen = !isMobilePrimeOpen">
+
+          <h3 class="android-section-heading">
+            Nexus Prime
+          </h3>
+
+          <i [ngClass]="isMobilePrimeOpen
+         ? 'ri-arrow-up-s-line'
+         : 'ri-arrow-down-s-line'">
+          </i>
+
+        </button>
+
+        <!-- Nexus Prime content -->
+
+        <div *ngIf="isMobilePrimeOpen">
+
+          <div class="android-prime-grid">
+
+            <!-- 1. Interior Design -->
+
+            <button type="button" class="android-prime-item" (click)="navigateToInteriorDesign()">
+
+              <img src="assets/img/icon/interior-design.png" alt="Interior Design">
+
+              <span>Interior<br>Design</span>
+
+            </button>
+
+            <!-- 2. Furnishing -->
+
+            <button type="button" class="android-prime-item" (click)="navigateToFurnishing()">
+
+              <img src="assets/img/icon/furnishing.png" alt="Furnishing">
+
+              <span>Furnishing</span>
+
+            </button>
+
+            <!-- 3. Home Automation -->
+
+            <button type="button" class="android-prime-item" (click)="navigateToHomeAutomation()">
+
+              <img src="assets/img/icon/home-automation.png" alt="Home Automation">
+
+              <span>Home<br>Automation</span>
+
+            </button>
+
+            <!-- Remaining nine services -->
+
+            <ng-container *ngIf="showAllMobilePrimeServices">
+
+              <!-- 4. Packers & Movers -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToPackers()">
+
+                <img src="assets/img/icon/packers-movers.png" alt="Packers and Movers">
+
+                <span>Packers &amp;<br>Movers</span>
+
+              </button>
+
+              <!-- 5. Solar -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToSolar()">
+
+                <img src="assets/img/icon/solar.png" alt="Solar">
+
+                <span>Solar</span>
+
+              </button>
+
+              <!-- 6. CCTV -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToCCtv()">
+
+                <img src="assets/img/icon/cctv.png" alt="CCTV">
+
+                <span>CCTV</span>
+
+              </button>
+
+              <!-- 7. Digital Survey -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToDigitalSurvery()">
+
+                <img src="assets/img/icon/digital-survey.png" alt="Digital Survey">
+
+                <span>Digital<br>Survey</span>
+
+              </button>
+
+              <!-- 8. Land Fencing -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToLandFencing()">
+
+                <img src="assets/img/icon/land-fencing.png" alt="Land Fencing">
+
+                <span>Land<br>Fencing</span>
+
+              </button>
+
+              <!-- 9. Pest Control -->
+
+              <button type="button" class="android-prime-item prime-muted" (click)="navigateToPestControl()">
+
+                <img src="assets/img/icon/pest-control.png" alt="Pest Control">
+
+                <span>Pest Control</span>
+
+              </button>
+
+              <!-- 10. Drone -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToDrones()">
+
+                <img src="assets/img/icon/drones.png" alt="Drone">
+
+                <span>Drone</span>
+
+              </button>
+
+              <!-- 11. Property Insurance -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToPropertyinsurance()">
+
+                <img src="assets/img/icon/property-insurance.png" alt="Property Insurance">
+
+                <span>Property<br>Insurance</span>
+
+              </button>
+
+              <!-- 12. Pre Fab Property -->
+
+              <button type="button" class="android-prime-item" (click)="navigateToPrefabProperty()">
+
+                <img src="assets/img/icon/pre-fab-property.png" alt="Pre Fab Property">
+
+                <span>Pre Fab<br>Property</span>
+
+              </button>
+
+            </ng-container>
+
+          </div>
+
+          <!-- Show More / Show Less -->
+
+          <div class="android-prime-footer">
+
+            <button type="button" class="android-prime-toggle" [attr.aria-expanded]="showAllMobilePrimeServices"
+              (click)="showAllMobilePrimeServices =
+                       !showAllMobilePrimeServices">
+
+              {{ showAllMobilePrimeServices
+              ? 'Show Less'
+              : 'Show More (9 more)' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- End Android Style Nexus Prime -->
+
+
+
+      <!-- Android Recently Added Properties -->
+
+      <section class="android-recent-properties">
+
+        <!-- Section heading -->
+
+        <h3 class="android-recent-properties-heading">
+          Recently Added Properties
+        </h3>
+
+        <!-- Property list -->
+
+        <div class="android-recent-properties-list">
+
+          <article class="android-recent-property-card" *ngFor="let property of mobileRecentProperties">
+
+            <!-- Left side: property image -->
+
+            <div class="android-property-image">
+
+              <img [src]="property.image" [alt]="property.title" loading="lazy">
+
+              <!-- Commission percentage -->
+
+              <span class="android-property-commission" *ngIf="property.commission">
+
+                {{ property.commission }}
+
+              </span>
+
+            </div>
+
+            <!-- Right side: property information -->
+
+            <div class="android-property-details">
+
+              <div class="android-property-top-row">
+
+                <!-- Property price -->
+
+                <span class="android-property-price">
+                  {{ property.price }}
+                </span>
+
+                <!-- Action buttons -->
+
+                <div class="android-property-actions">
+
+                  <!-- Share button -->
+
+                  <button type="button" class="android-property-action share-action" aria-label="Share property"
+                    (click)="shareMobileRecentProperty(property)">
+
+                    <i class="ri-share-line"></i>
+
+                  </button>
+
+                  <!-- Favorite button -->
+
+                  <button type="button" class="android-property-action favorite-action" aria-label="Favorite property"
+                    [attr.aria-pressed]="property.isFavorite" (click)="toggleMobilePropertyFavorite(property)">
+
+                    <i [ngClass]="property.isFavorite
+                   ? 'ri-heart-fill'
+                   : 'ri-heart-line'">
+                    </i>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+              <!-- Property title -->
+
+              <h4 class="android-property-title">
+                {{ property.title }}
+              </h4>
+
+              <!-- Property location -->
+
+              <p class="android-property-location">
+                {{ property.location }}
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- End Android Recently Added Properties -->
+      <!-- Bottom Navigation -->
+
+      <!-- Android Style Bottom Navigation -->
+      <nav class="android-bottom-nav" *ngIf="bottomNav">
+
+        <!-- Menu -->
+        <button type="button" class="android-nav-item" (click)="openSidebar()">
+
+          <span class="android-nav-icon">
+            <img src="assets/img/icon/menu-line.png" alt="Menu">
+          </span>
+
+          <span>Menu</span>
+        </button>
+
+        <!-- Search -->
+        <button type="button" class="android-nav-item" (click)="navigateToSearchProp()">
+
+          <span class="android-nav-icon">
+            <img src="assets/img/icon/search-property-icon.png" alt="Search">
+          </span>
+
+          <span>Search</span>
+        </button>
+
+        <!-- Center Property Button -->
+        <!-- Animated Add Property Button -->
+
+        <button type="button" class="android-nav-item android-property-btn" aria-label="Add Property"
+          (click)="navigateToPostProp()">
+
+          <div class="android-nav-icon android-add-logo">
+
+            <img src="assets/img/icon/add-property.png" alt="Add Property">
+
+          </div>
+
+          <div class="android-add-labels" aria-hidden="true">
+
+            <span class="android-add-text">
+              Add
+            </span>
+
+            <span class="android-property-text">
+              Property
+            </span>
+
+          </div>
+
+        </button>
+
+        <!-- Leads -->
+        <button type="button" class="android-nav-item" (click)="navigateToLeads()">
+
+          <span class="android-nav-icon">
+            <img src="assets/img/icon/leads.png" alt="Leads">
+          </span>
+
+          <span>Leads</span>
+        </button>
+
+        <!-- Refer Friend -->
+        <button type="button" class="android-nav-item android-refer-btn" [routerLink]="['/referrals']"
+          aria-label="Refer a friend">
+
+          <div class="android-nav-icon android-gift-animation">
+
+            <i class="ri-gift-line"></i>
+
+          </div>
+
+          <div class="android-refer-labels" aria-hidden="true">
+
+            <span class="android-refer-text">
+              Refer Friend
+            </span>
+
+            <span class="android-earn-text">
+              Earn ₹500
+            </span>
+          </div>
+        </button>
+      </nav>
+    </div>
+  </div>
 </ng-container>
-
-

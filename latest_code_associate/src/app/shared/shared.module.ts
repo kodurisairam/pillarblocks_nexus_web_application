@@ -21,6 +21,7 @@ import { UploadVideoProgressComponent } from './components/upload-video-progress
 
 
 
+
 @NgModule({
   declarations: [
     HeaderComponent,
@@ -37,6 +38,7 @@ import { UploadVideoProgressComponent } from './components/upload-video-progress
     MobileHeaderComponent,
     SearchFilterPipe,
     UploadVideoProgressComponent,
+    
     
   ],
   imports: [
